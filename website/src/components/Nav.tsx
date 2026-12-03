@@ -4,20 +4,28 @@ import { GITHUB_URL } from "../lib/links";
 import { href, type Route } from "../lib/router";
 import { CloseIcon, GitHubIcon, Glyph, MenuIcon } from "./Icons";
 
-type NavId = "overview" | "domains" | "leaderboard" | "evidence" | "maintain";
+type NavId = "overview" | "domains" | "leaderboard" | "evidence" | "contributors" | "maintain";
 
 const LINKS: { id: NavId; href: string; key: StringKey }[] = [
   { id: "overview", href: href.home, key: "nav.overview" },
   { id: "domains", href: href.domains, key: "nav.domains" },
   { id: "leaderboard", href: href.leaderboard, key: "nav.leaderboard" },
   { id: "evidence", href: href.evidence, key: "nav.evidence" },
+  { id: "contributors", href: href.contributors, key: "nav.contributors" },
   { id: "maintain", href: href.maintain, key: "nav.maintain" },
 ];
 
 function activeId(route: Route, onDomains: boolean): NavId | null {
   if (route.page === "domain") return "domains";
   if (route.page === "home") return onDomains ? "domains" : "overview";
-  if (route.page === "leaderboard" || route.page === "evidence" || route.page === "maintain") return route.page;
+  if (
+    route.page === "leaderboard" ||
+    route.page === "evidence" ||
+    route.page === "contributors" ||
+    route.page === "maintain"
+  ) {
+    return route.page;
+  }
   return null;
 }
 

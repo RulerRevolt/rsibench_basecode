@@ -34,6 +34,7 @@ export function Footer() {
           <a href={href.domains}>{t("nav.domains")}</a>
           <a href={href.leaderboard}>{t("nav.leaderboard")}</a>
           <a href={href.evidence}>{t("nav.evidence")}</a>
+          <a href={href.contributors}>{t("nav.contributors")}</a>
           <a href={href.maintain}>{t("nav.maintain")}</a>
         </nav>
         <nav className="footer-col" aria-label={t("footer.resources")}>

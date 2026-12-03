@@ -4,6 +4,7 @@ import { Nav } from "./components/Nav";
 import { TooltipProvider } from "./components/Tooltip";
 import { LangProvider, useLang } from "./i18n";
 import { useRoute } from "./lib/router";
+import { ContributorsPage } from "./pages/ContributorsPage";
 import { DomainPage } from "./pages/Domain";
 import { EvidencePage } from "./pages/Evidence";
 import { Home } from "./pages/Home";
@@ -45,6 +46,7 @@ function Shell() {
       leaderboard: `${t("lb.kicker")} · RSI-Bench`,
       evidence: `${t("ev.kicker")} · RSI-Bench`,
       maintain: `${t("maintain.kicker")} · RSI-Bench`,
+      contributors: `${t("contrib.kicker")} · RSI-Bench`,
       notfound: "404 · RSI-Bench",
     };
     if (route.page !== "domain") document.title = titles[route.page];
@@ -66,6 +68,9 @@ function Shell() {
       break;
     case "maintain":
       page = <MaintainPage />;
+      break;
+    case "contributors":
+      page = <ContributorsPage />;
       break;
     default:
       page = <NotFound />;

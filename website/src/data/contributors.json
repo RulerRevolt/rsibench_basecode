@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-03",
+  "groups": [
+    {
+      "id": "core",
+      "title": {
+        "en": "Core Maintainers",
+        "zh": "核心维护者"
+      },
+      "members": []
+    },
+    {
+      "id": "domain_leads",
+      "title": {
+        "en": "Domain Leads",
+        "zh": "方向负责人"
+      },
+      "members": []
+    },
+    {
+      "id": "community",
+      "title": {
+        "en": "Community Contributors",
+        "zh": "社区贡献者"
+      },
+      "members": []
+    }
+  ]
+}

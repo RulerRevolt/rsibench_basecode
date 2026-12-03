@@ -7,6 +7,7 @@ const STRINGS = {
     "nav.domains": "Directions",
     "nav.leaderboard": "Leaderboard",
     "nav.evidence": "Evidence",
+    "nav.contributors": "Contributors",
     "nav.maintain": "Maintain",
     "nav.github": "GitHub",
     "nav.blog": "Blog",
@@ -290,6 +291,13 @@ const STRINGS = {
     "maintain.copy": "Copy",
     "maintain.copied": "Copied",
 
+    "contrib.kicker": "Contributors",
+    "contrib.title": "People behind RSI-Bench",
+    "contrib.dek": "Maintainers, domain leads and community contributors will be listed here as benchmark verticals and verified runs land.",
+    "contrib.empty": "To be announced — open for collaborators.",
+    "contrib.join": "Want to claim a domain or submit verified results? Open a PR and add your name to src/data/contributors.json.",
+    "contrib.cta": "Contribution guide",
+
     "footer.tagline": "A self-evolving benchmark engine with deterministic verifiers and a harness-coupled gate.",
     "footer.explore": "Explore",
     "footer.resources": "Resources",
@@ -303,6 +311,7 @@ const STRINGS = {
     "nav.domains": "研究方向",
     "nav.leaderboard": "排行榜",
     "nav.evidence": "证据",
+    "nav.contributors": "贡献者",
     "nav.maintain": "维护",
     "nav.github": "GitHub",
     "nav.blog": "博客",
@@ -580,6 +589,13 @@ const STRINGS = {
     "maintain.schema": "sync_run.py 写入的内容",
     "maintain.copy": "复制",
     "maintain.copied": "已复制",
+
+    "contrib.kicker": "贡献者",
+    "contrib.title": "RSI-Bench 贡献者名单",
+    "contrib.dek": "核心维护者、各方向负责人与社区贡献者将随各赛道和验证结果陆续在此列出。",
+    "contrib.empty": "暂未公开 · 欢迎合作者加入。",
+    "contrib.join": "想认领研究方向或提交验证结果？提 PR 时顺手把名字加入 src/data/contributors.json 即可。",
+    "contrib.cta": "查看贡献指南",
 
     "footer.tagline": "带确定性验证器和 harness 耦合门控的自演化基准引擎。",
     "footer.explore": "浏览",

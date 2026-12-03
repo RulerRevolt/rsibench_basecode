@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
  * static build never 404s on Cloudflare Pages or GitHub Pages. A second `#` carries
  * an in-page anchor, e.g. `#/#domains`.
  */
-export type Page = "home" | "domain" | "leaderboard" | "evidence" | "maintain" | "notfound";
+export type Page = "home" | "domain" | "leaderboard" | "evidence" | "maintain" | "contributors" | "notfound";
 
 export interface Route {
   page: Page;
@@ -21,9 +21,10 @@ const LEGACY: Record<string, Route> = {
   proof: { page: "evidence" },
   method: { page: "evidence", anchor: "method" },
   maintain: { page: "maintain" },
+  contributors: { page: "contributors" },
 };
 
-const PAGES: Page[] = ["leaderboard", "evidence", "maintain"];
+const PAGES: Page[] = ["leaderboard", "evidence", "maintain", "contributors"];
 
 function decode(s: string): string {
   try {
@@ -57,6 +58,7 @@ export const href = {
   evidence: "#/evidence",
   method: "#/evidence#method",
   maintain: "#/maintain",
+  contributors: "#/contributors",
   quickstart: "#/#get-started",
 };
 
