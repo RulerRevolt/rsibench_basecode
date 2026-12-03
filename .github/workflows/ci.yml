@@ -1,0 +1,52 @@
+name: RSI-Bench PR CI
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+
+jobs:
+  python-tests-and-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run full offline pytest suite
+        run: pytest -v tests/
+      - name: Validate v1 G0 seeds (20/20)
+        run: python seeds/validate_seeds.py
+      - name: Validate Harbor starter seeds with 7-stage coupled gate
+        run: |
+          python -m rsi_harbor init-seeds --out /tmp/ci_harbor_g0
+          python -m rsi_harbor validate --dataset /tmp/ci_harbor_g0 --backend local
+          rm -rf /tmp/ci_harbor_g0
+
+  website-validation:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate website JSON data
+        run: python3 scripts/validate_data.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: website/package-lock.json
+      - name: Typecheck & build website
+        run: |
+          npm ci
+          npm exec -- tsc --noEmit
+          npm run build

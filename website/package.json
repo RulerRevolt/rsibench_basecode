@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "sync": "python3 scripts/sync_run.py"
+    "sync": "python3 scripts/sync_run.py",
+    "validate": "python3 scripts/validate_data.py"
   },
   "dependencies": {
     "react": "^19.3.1",

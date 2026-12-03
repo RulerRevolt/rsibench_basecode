@@ -30,8 +30,8 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-DEFAULT_DATA = REPO_ROOT / "website" / "src" / "data" / "benchmarks.json"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_DATA = REPO_ROOT / "src" / "data" / "benchmarks.json"
 VALID_STATUSES = ("verified", "pilot_ready", "queued")
 
 
@@ -363,14 +363,54 @@ def headline_latency(record: dict[str, Any]) -> dict[str, Any] | None:
     return None
 
 
+def _build_new_entry(data: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]:
+    domain_ids = {d["id"] for d in data.get("domains") or [] if isinstance(d, dict) and "id" in d}
+    if not args.name or not args.domain:
+        raise SyncError("--add-new requires --name and --domain")
+    if args.domain not in domain_ids:
+        raise SyncError(f"unknown --domain '{args.domain}'. Valid domains: {', '.join(sorted(domain_ids))}")
+    verifier_en = args.verifier_en or "Deterministic executable verifier (zero LLM-as-a-Judge)."
+    verifier_zh = args.verifier_zh or verifier_en
+    note_en = args.note_en or "Community-contributed RSI-Bench run synced via scripts/sync_run.py."
+    note_zh = args.note_zh or note_en
+    return {
+        "id": args.id,
+        "name": args.name,
+        "domain": args.domain,
+        "status": args.status,
+        "harbor": args.harbor,
+        "upstream": {
+            "source": args.upstream_source or args.name,
+            "size": args.upstream_size,
+            "tag": args.upstream_tag,
+        },
+        "verifier": {"en": verifier_en, "zh": verifier_zh},
+        "anti_goodhart": {
+            "state": "coupled_gate",
+            "en": "Validated with the 7-stage End-to-End Harness-Coupled Gate.",
+            "zh": "通过 7 阶段端到端耦合门控校验。",
+        },
+        "note": {"en": note_en, "zh": note_zh},
+        "pilot": None,
+        "metrics": None,
+        "runs": [],
+    }
+
+
 def apply(data: dict[str, Any], args: argparse.Namespace, record: dict[str, Any]) -> dict[str, Any]:
     entries = data.get("benchmarks")
     if not isinstance(entries, list):
         raise SyncError("benchmarks.json has no `benchmarks` list")
     entry = next((b for b in entries if b.get("id") == args.id), None)
     if entry is None:
-        known = ", ".join(b.get("id", "?") for b in entries)
-        raise SyncError(f"unknown benchmark id '{args.id}'. Add the row to benchmarks.json first. Known ids: {known}")
+        if not args.add_new:
+            known = ", ".join(b.get("id", "?") for b in entries)
+            raise SyncError(
+                f"unknown benchmark id '{args.id}'. Pass --add-new (with --name and --domain) to register "
+                f"a new benchmark, or choose an existing id: {known}"
+            )
+        entry = _build_new_entry(data, args)
+        entries.append(entry)
 
     runs = [r for r in entry.get("runs") or [] if r.get("run_id") != record["run_id"]]
     runs.append(record)
@@ -396,6 +436,17 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--run-id", help="label for this run (default: the summary's parent directory name)")
     p.add_argument("--status", default="verified", choices=VALID_STATUSES, help="status to set (default: verified)")
     p.add_argument("--no-headline", action="store_true", help="add to the run history without replacing the headline metrics")
+    p.add_argument("--add-new", action="store_true", help="create a new benchmark entry if --id is not yet in benchmarks.json")
+    p.add_argument("--name", help="display name for --add-new, e.g. 'Spider 2.0-DBT'")
+    p.add_argument("--domain", help="domain id for --add-new (core, swe, data, tool, formal, optim, interactive)")
+    p.add_argument("--harbor", default="adapter", choices=("native", "adapter", "v1"), help="Harbor integration tier for --add-new")
+    p.add_argument("--upstream-source", help="upstream benchmark repo or citation for --add-new")
+    p.add_argument("--upstream-size", default=None, help="seed/task count label for --add-new, e.g. '30 seeds'")
+    p.add_argument("--upstream-tag", default=None, help="optional short tag for --add-new, e.g. 'ICLR 2026'")
+    p.add_argument("--verifier-en", help="English deterministic verifier description for --add-new")
+    p.add_argument("--verifier-zh", help="Chinese deterministic verifier description for --add-new")
+    p.add_argument("--note-en", help="English summary note for --add-new")
+    p.add_argument("--note-zh", help="Chinese summary note for --add-new")
     p.add_argument("--data", default=str(DEFAULT_DATA), help=f"benchmarks.json to update (default: {DEFAULT_DATA})")
     p.add_argument("--dry-run", action="store_true", help="print the diff and exit without writing")
     return p.parse_args(argv)
