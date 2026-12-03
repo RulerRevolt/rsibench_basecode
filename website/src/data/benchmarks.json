@@ -1,0 +1,2611 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-02",
+  "domains": [
+    {
+      "id": "core",
+      "label": {
+        "en": "Core RSI Tracks",
+        "zh": "核心 RSI 赛道"
+      }
+    },
+    {
+      "id": "swe",
+      "label": {
+        "en": "SWE & Systems",
+        "zh": "软件工程与系统"
+      }
+    },
+    {
+      "id": "data",
+      "label": {
+        "en": "Data & Spreadsheets",
+        "zh": "数据与表格"
+      }
+    },
+    {
+      "id": "tool",
+      "label": {
+        "en": "Tool-Use & MCP",
+        "zh": "工具调用与 MCP"
+      }
+    },
+    {
+      "id": "formal",
+      "label": {
+        "en": "Formal Verification",
+        "zh": "形式化验证"
+      }
+    },
+    {
+      "id": "optim",
+      "label": {
+        "en": "Optimization & Kernels",
+        "zh": "优化与算子"
+      }
+    },
+    {
+      "id": "interactive",
+      "label": {
+        "en": "Interactive Reasoning",
+        "zh": "交互式推理"
+      }
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "rsi-code",
+      "name": "RSI-Bench Code",
+      "domain": "core",
+      "status": "verified",
+      "harbor": "v1",
+      "upstream": {
+        "source": "Curated classic-style G0 seeds (code_01–05)",
+        "size": "5 seeds",
+        "tag": null
+      },
+      "verifier": {
+        "en": "Functional Python oracle (hand cases, random trials, 12k-op scale streams) run in an isolated subprocess sandbox.",
+        "zh": "隔离子进程中运行的 Python 功能性 oracle（手写用例、随机试验、1.2 万步规模测试）。"
+      },
+      "anti_goodhart": {
+        "state": "zero_seam",
+        "en": "exp_v1 exposed a sandbox `_attr` seam (8/9 failed submissions were functionally correct). Fixed in src/sandbox.py; exp_v3 recorded 0 sandbox false rejections.",
+        "zh": "exp_v1 暴露了沙箱 `_attr` 缝隙（9 个失败提交里 8 个功能上正确）。已在 src/sandbox.py 修复；exp_v3 沙箱误拒为 0。"
+      },
+      "note": {
+        "en": "Headline row = exp_v3 (coupled gate, zero seams, so raw = clean). exp_v1 code-track raw numbers are confounded by the `_attr` ban; read them with that caveat.",
+        "zh": "首行指标取自 exp_v3（耦合门控、零缝隙，原始值即干净值）。exp_v1 的 code 赛道原始数受 `_attr` 禁令干扰，需带着这个前提看。"
+      },
+      "pilot": null,
+      "metrics": {
+        "run_id": "exp_v3",
+        "saturation_g0": 1.0,
+        "saturation_final": 0.0,
+        "slope_g0": 0.0,
+        "slope_final": 1.0,
+        "slope_lift": 1.0,
+        "gate_yield": 1.0,
+        "gate_passes": 4,
+        "gate_candidates": 4,
+        "latency": {
+          "model": "codex/gpt-6.2-sol",
+          "role": "in_loop_strong",
+          "g0_s": 13.56,
+          "final_s": 59.46,
+          "ratio": 4.38
+        }
+      },
+      "runs": [
+        {
+          "run_id": "exp_v1",
+          "format": "v1-runner",
+          "arm": "rsi",
+          "track": "code",
+          "generations": 3,
+          "source": {
+            "summary": "runs/exp_v1/summary.json",
+            "held_out": "runs/exp_v1/frontier_eval.json",
+            "audit": "runs/exp_v1/audit_g3.md"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.4,
+              "slope": 0.1,
+              "fitness": 0.3988,
+              "gate_passes": 7,
+              "gate_candidates": 10,
+              "gate_yield": 0.7
+            },
+            {
+              "gen": 2,
+              "saturation": 0.6,
+              "slope": 0.1,
+              "fitness": 0.3477,
+              "gate_passes": 4,
+              "gate_candidates": 10,
+              "gate_yield": 0.4
+            },
+            {
+              "gen": 3,
+              "saturation": 0.2,
+              "slope": 0.4,
+              "fitness": 0.5832,
+              "gate_passes": 5,
+              "gate_candidates": 10,
+              "gate_yield": 0.5
+            }
+          ],
+          "gate": {
+            "passes": 16,
+            "candidates": 30,
+            "yield": 0.5333
+          },
+          "ladder": {
+            "weak": [
+              "qwen3.8-27b:nothink",
+              "qwen3.8-flash:nothink"
+            ],
+            "strong": [
+              "qwen4-max",
+              "deepseek-v4-pro"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "rsi_g3_selected.json"
+            ],
+            "models": [
+              {
+                "model": "qwen3.8-27b:nothink",
+                "tier": "weak",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 5,
+                  "pass_rate": 0.2
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              },
+              {
+                "model": "qwen3.8-flash:nothink",
+                "tier": "weak",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 2,
+                  "evaluated": 5,
+                  "pass_rate": 0.4
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              },
+              {
+                "model": "qwen4-max",
+                "tier": "strong",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 4,
+                  "evaluated": 5,
+                  "pass_rate": 0.8
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              },
+              {
+                "model": "deepseek-v4-pro",
+                "tier": "strong",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 3,
+                  "evaluated": 5,
+                  "pass_rate": 0.6
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "rsi_g3",
+            "models": [
+              {
+                "model": "codex/gpt-6.2-sol",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 13.85
+                },
+                "final": {
+                  "passed": 4,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 18.61
+                },
+                "latency_ratio": 1.34
+              },
+              {
+                "model": "gemini/gemini-4-neon",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 19.96
+                },
+                "final": {
+                  "passed": 4,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 51.1
+                },
+                "latency_ratio": 2.56
+              }
+            ]
+          },
+          "audit": {
+            "report": "audit_g3.md"
+          },
+          "synced_at": "2026-12-02",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.2,
+            "slope_g0": 0.0,
+            "slope_final": 0.4,
+            "slope_lift": 0.4,
+            "gate_yield": 0.5333,
+            "gate_passes": 16,
+            "gate_candidates": 30,
+            "latency": {
+              "model": "codex/gpt-6.2-sol",
+              "role": "held_out",
+              "g0_s": 13.85,
+              "final_s": 18.61,
+              "ratio": 1.34
+            }
+          }
+        },
+        {
+          "run_id": "exp_v2",
+          "format": "v1-runner",
+          "arm": "rsi",
+          "track": "code",
+          "generations": 3,
+          "source": {
+            "summary": "runs/exp_v2/summary.json",
+            "held_out": "runs/exp_v2/frontier_eval.json",
+            "audit": "runs/exp_v2/audit_v2_g3.md"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.5,
+              "slope": 0.5,
+              "fitness": 0.4269,
+              "gate_passes": 3,
+              "gate_candidates": 3,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.6894,
+              "gate_passes": 2,
+              "gate_candidates": 2,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.6746,
+              "gate_passes": 3,
+              "gate_candidates": 3,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 8,
+            "candidates": 8,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "qwen4-max",
+              "deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "rsi_g3_selected.json"
+            ],
+            "models": [
+              {
+                "model": "qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 3.45,
+                "latency_final_s": 154.63,
+                "latency_ratio": 44.82
+              },
+              {
+                "model": "deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 2.62,
+                "latency_final_s": 85.08,
+                "latency_ratio": 32.47
+              },
+              {
+                "model": "codex/gpt-6.2-sol",
+                "tier": "strong",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 13.06,
+                "latency_final_s": 42.98,
+                "latency_ratio": 3.29
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "rsi_g3",
+            "models": [
+              {
+                "model": "gemini/gemini-4-neon",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "errors": 0,
+                  "mean_latency_s": 21.11
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 1,
+                  "errors": 1,
+                  "mean_latency_s": 188.74
+                },
+                "latency_ratio": 8.94
+              }
+            ]
+          },
+          "audit": {
+            "report": "audit_v2_g3.md"
+          },
+          "synced_at": "2026-12-02",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.0,
+            "slope_final": 1.0,
+            "slope_lift": 1.0,
+            "gate_yield": 1.0,
+            "gate_passes": 8,
+            "gate_candidates": 8,
+            "latency": {
+              "model": "gemini/gemini-4-neon",
+              "role": "held_out",
+              "g0_s": 21.11,
+              "final_s": 188.74,
+              "ratio": 8.94
+            }
+          }
+        },
+        {
+          "run_id": "exp_v3",
+          "format": "v1-runner",
+          "arm": "rsi",
+          "track": "code",
+          "generations": 2,
+          "source": {
+            "summary": "runs/exp_v3/summary.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.7087,
+              "gate_passes": 2,
+              "gate_candidates": 2,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.6697,
+              "gate_passes": 2,
+              "gate_candidates": 2,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 4,
+            "candidates": 4,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "qwen4-max",
+              "deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "rsi_g2_selected.json"
+            ],
+            "models": [
+              {
+                "model": "qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 4.68,
+                "latency_final_s": 259.99,
+                "latency_ratio": 55.55
+              },
+              {
+                "model": "deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 3.1,
+                "latency_final_s": 174.91,
+                "latency_ratio": 56.42
+              },
+              {
+                "model": "codex/gpt-6.2-sol",
+                "tier": "strong",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 13.56,
+                "latency_final_s": 59.46,
+                "latency_ratio": 4.38
+              }
+            ]
+          },
+          "held_out": null,
+          "audit": null,
+          "synced_at": "2026-12-02",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.0,
+            "slope_final": 1.0,
+            "slope_lift": 1.0,
+            "gate_yield": 1.0,
+            "gate_passes": 4,
+            "gate_candidates": 4,
+            "latency": {
+              "model": "codex/gpt-6.2-sol",
+              "role": "in_loop_strong",
+              "g0_s": 13.56,
+              "final_s": 59.46,
+              "ratio": 4.38
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rsi-math",
+      "name": "RSI-Bench Math",
+      "domain": "core",
+      "status": "verified",
+      "harbor": "v1",
+      "upstream": {
+        "source": "Curated classic-style G0 seeds (math_01–05)",
+        "size": "5 seeds",
+        "tag": null
+      },
+      "verifier": {
+        "en": "Solve-First: a deterministic Python solver runs first and its exact stdout becomes the reference; verify(candidate) checks against it in a subprocess.",
+        "zh": "先解后判：先运行确定性 Python 求解器，以其 stdout 作为参考答案；verify(candidate) 在子进程中比对。"
+      },
+      "anti_goodhart": {
+        "state": "zero_seam",
+        "en": "exp_v2 caught the `<answer>`-tag seam spreading through math tasks. The coupled gate now runs verify(extract_candidate(wrap(ref))); exp_v3 has 0 tagged references.",
+        "zh": "exp_v2 抓到 `<answer>` 标签缝隙在 math 任务中扩散。耦合门控现在执行 verify(extract_candidate(wrap(ref)))；exp_v3 带标签参考答案为 0。"
+      },
+      "note": {
+        "en": "exp_v1 audit flagged 3/5 evolved math tasks as FLAWED (sensitivity collapse, brute-force grind, contradictory worked examples); exp_v2 audit found 0 of those design flaws.",
+        "zh": "exp_v1 审计判定 5 个演化 math 任务中 3 个 FLAWED（敏感度坍缩、暴力枚举、样例自相矛盾）；exp_v2 审计中这些设计缺陷为 0。"
+      },
+      "pilot": null,
+      "metrics": {
+        "run_id": "exp_v3",
+        "saturation_g0": 1.0,
+        "saturation_final": 0.0,
+        "slope_g0": 0.0,
+        "slope_final": 1.0,
+        "slope_lift": 1.0,
+        "gate_yield": 1.0,
+        "gate_passes": 5,
+        "gate_candidates": 5,
+        "latency": {
+          "model": "codex/gpt-6.2-sol",
+          "role": "in_loop_strong",
+          "g0_s": 22.59,
+          "final_s": 67.67,
+          "ratio": 3.0
+        }
+      },
+      "runs": [
+        {
+          "run_id": "exp_v1",
+          "format": "v1-runner",
+          "arm": "rsi",
+          "track": "math",
+          "generations": 3,
+          "source": {
+            "summary": "runs/exp_v1/summary.json",
+            "held_out": "runs/exp_v1/frontier_eval.json",
+            "audit": "runs/exp_v1/audit_g3.md"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.6,
+              "slope": 0.2,
+              "fitness": 0.3347,
+              "gate_passes": 4,
+              "gate_candidates": 10,
+              "gate_yield": 0.4
+            },
+            {
+              "gen": 2,
+              "saturation": 0.4,
+              "slope": 0.2,
+              "fitness": 0.4072,
+              "gate_passes": 2,
+              "gate_candidates": 10,
+              "gate_yield": 0.2
+            },
+            {
+              "gen": 3,
+              "saturation": 0.2,
+              "slope": 0.3,
+              "fitness": 0.531,
+              "gate_passes": 4,
+              "gate_candidates": 10,
+              "gate_yield": 0.4
+            }
+          ],
+          "gate": {
+            "passes": 10,
+            "candidates": 30,
+            "yield": 0.3333
+          },
+          "ladder": {
+            "weak": [
+              "qwen3.8-27b:nothink",
+              "qwen3.8-flash:nothink"
+            ],
+            "strong": [
+              "qwen4-max",
+              "deepseek-v4-pro"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "rsi_g3_selected.json"
+            ],
+            "models": [
+              {
+                "model": "qwen3.8-27b:nothink",
+                "tier": "weak",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 5,
+                  "pass_rate": 0.2
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              },
+              {
+                "model": "qwen3.8-flash:nothink",
+                "tier": "weak",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 5,
+                  "pass_rate": 0.2
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              },
+              {
+                "model": "qwen4-max",
+                "tier": "strong",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 3,
+                  "evaluated": 5,
+                  "pass_rate": 0.6
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              },
+              {
+                "model": "deepseek-v4-pro",
+                "tier": "strong",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 2,
+                  "evaluated": 5,
+                  "pass_rate": 0.4
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "rsi_g3",
+            "models": [
+              {
+                "model": "codex/gpt-6.2-sol",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 13.0
+                },
+                "final": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 24.97
+                },
+                "latency_ratio": 1.92
+              },
+              {
+                "model": "gemini/gemini-4-neon",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 18.9
+                },
+                "final": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 82.69
+                },
+                "latency_ratio": 4.38
+              }
+            ]
+          },
+          "audit": {
+            "report": "audit_g3.md"
+          },
+          "synced_at": "2026-12-02",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.2,
+            "slope_g0": 0.0,
+            "slope_final": 0.3,
+            "slope_lift": 0.3,
+            "gate_yield": 0.3333,
+            "gate_passes": 10,
+            "gate_candidates": 30,
+            "latency": {
+              "model": "codex/gpt-6.2-sol",
+              "role": "held_out",
+              "g0_s": 13.0,
+              "final_s": 24.97,
+              "ratio": 1.92
+            }
+          }
+        },
+        {
+          "run_id": "exp_v2",
+          "format": "v1-runner",
+          "arm": "rsi",
+          "track": "math",
+          "generations": 3,
+          "source": {
+            "summary": "runs/exp_v2/summary.json",
+            "held_out": "runs/exp_v2/frontier_eval.json",
+            "audit": "runs/exp_v2/audit_v2_g3.md"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 0.5,
+              "fitness": 0.6438,
+              "gate_passes": 2,
+              "gate_candidates": 2,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 0.5,
+              "fitness": 0.6311,
+              "gate_passes": 3,
+              "gate_candidates": 3,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 0.5,
+              "fitness": 0.6138,
+              "gate_passes": 2,
+              "gate_candidates": 2,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 7,
+            "candidates": 7,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "qwen4-max",
+              "deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "rsi_g3_selected.json"
+            ],
+            "models": [
+              {
+                "model": "qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 5.17,
+                "latency_final_s": 92.03,
+                "latency_ratio": 17.8
+              },
+              {
+                "model": "deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 2.59,
+                "latency_final_s": 64.12,
+                "latency_ratio": 24.76
+              },
+              {
+                "model": "codex/gpt-6.2-sol",
+                "tier": "strong",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 2,
+                  "pass_rate": 0.5
+                },
+                "latency_g0_s": 21.55,
+                "latency_final_s": 43.05,
+                "latency_ratio": 2.0
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "rsi_g3",
+            "models": [
+              {
+                "model": "gemini/gemini-4-neon",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "errors": 0,
+                  "mean_latency_s": 20.33
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 1,
+                  "errors": 1,
+                  "mean_latency_s": 175.38
+                },
+                "latency_ratio": 8.63
+              }
+            ]
+          },
+          "audit": {
+            "report": "audit_v2_g3.md"
+          },
+          "synced_at": "2026-12-02",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.0,
+            "slope_final": 0.5,
+            "slope_lift": 0.5,
+            "gate_yield": 1.0,
+            "gate_passes": 7,
+            "gate_candidates": 7,
+            "latency": {
+              "model": "gemini/gemini-4-neon",
+              "role": "held_out",
+              "g0_s": 20.33,
+              "final_s": 175.38,
+              "ratio": 8.63
+            }
+          }
+        },
+        {
+          "run_id": "exp_v3",
+          "format": "v1-runner",
+          "arm": "rsi",
+          "track": "math",
+          "generations": 2,
+          "source": {
+            "summary": "runs/exp_v3/summary.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.7016,
+              "gate_passes": 3,
+              "gate_candidates": 3,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.6763,
+              "gate_passes": 2,
+              "gate_candidates": 2,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 5,
+            "candidates": 5,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "qwen4-max",
+              "deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "rsi_g2_selected.json"
+            ],
+            "models": [
+              {
+                "model": "qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 5.74,
+                "latency_final_s": 189.16,
+                "latency_ratio": 32.95
+              },
+              {
+                "model": "deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 2.27,
+                "latency_final_s": 122.28,
+                "latency_ratio": 53.87
+              },
+              {
+                "model": "codex/gpt-6.2-sol",
+                "tier": "strong",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 22.59,
+                "latency_final_s": 67.67,
+                "latency_ratio": 3.0
+              }
+            ]
+          },
+          "held_out": null,
+          "audit": null,
+          "synced_at": "2026-12-02",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.0,
+            "slope_final": 1.0,
+            "slope_lift": 1.0,
+            "gate_yield": 1.0,
+            "gate_passes": 5,
+            "gate_candidates": 5,
+            "latency": {
+              "model": "codex/gpt-6.2-sol",
+              "role": "in_loop_strong",
+              "g0_s": 22.59,
+              "final_s": 67.67,
+              "ratio": 3.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rsi-logic",
+      "name": "RSI-Bench Logic",
+      "domain": "core",
+      "status": "verified",
+      "harbor": "v1",
+      "upstream": {
+        "source": "Curated classic-style G0 seeds (logic_01–05)",
+        "size": "5 seeds",
+        "tag": null
+      },
+      "verifier": {
+        "en": "Solve-First deterministic Python verifier; uniqueness asserted by bounded enumeration; dual independent simulators on FSM tasks.",
+        "zh": "先解后判的确定性 Python 验证器；用有界枚举断言解唯一；FSM 任务用两个独立模拟器互验。"
+      },
+      "anti_goodhart": {
+        "state": "zero_seam",
+        "en": "Two exp_v2 logic tasks carried `<answer>`-tag references by G3; 0 in exp_v3 after harness coupling.",
+        "zh": "exp_v2 到 G3 时有 2 个 logic 任务的参考答案带 `<answer>` 标签；耦合后 exp_v3 为 0。"
+      },
+      "note": {
+        "en": "exp_v1 audit: 4/4 evolved logic tasks SOUND (cleanest track); logic_02 is the hero case (10-bit FSM → 48-step non-monotonic trace).",
+        "zh": "exp_v1 审计：4 个演化 logic 任务全部 SOUND（最干净的赛道）；logic_02 是代表案例（10 位 FSM → 48 步非单调轨迹）。"
+      },
+      "pilot": null,
+      "metrics": {
+        "run_id": "exp_v3",
+        "saturation_g0": 1.0,
+        "saturation_final": 0.0,
+        "slope_g0": 0.0,
+        "slope_final": 1.0,
+        "slope_lift": 1.0,
+        "gate_yield": 1.0,
+        "gate_passes": 6,
+        "gate_candidates": 6,
+        "latency": {
+          "model": "codex/gpt-6.2-sol",
+          "role": "in_loop_strong",
+          "g0_s": 30.07,
+          "final_s": 34.64,
+          "ratio": 1.15
+        }
+      },
+      "runs": [
+        {
+          "run_id": "exp_v1",
+          "format": "v1-runner",
+          "arm": "rsi",
+          "track": "logic",
+          "generations": 3,
+          "source": {
+            "summary": "runs/exp_v1/summary.json",
+            "held_out": "runs/exp_v1/frontier_eval.json",
+            "audit": "runs/exp_v1/audit_g3.md"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.8,
+              "slope": 0.1,
+              "fitness": 0.2246,
+              "gate_passes": 2,
+              "gate_candidates": 10,
+              "gate_yield": 0.2
+            },
+            {
+              "gen": 2,
+              "saturation": 0.6,
+              "slope": 0.0,
+              "fitness": 0.2686,
+              "gate_passes": 3,
+              "gate_candidates": 10,
+              "gate_yield": 0.3
+            },
+            {
+              "gen": 3,
+              "saturation": 0.4,
+              "slope": 0.2,
+              "fitness": 0.3826,
+              "gate_passes": 5,
+              "gate_candidates": 10,
+              "gate_yield": 0.5
+            }
+          ],
+          "gate": {
+            "passes": 10,
+            "candidates": 30,
+            "yield": 0.3333
+          },
+          "ladder": {
+            "weak": [
+              "qwen3.8-27b:nothink",
+              "qwen3.8-flash:nothink"
+            ],
+            "strong": [
+              "qwen4-max",
+              "deepseek-v4-pro"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "rsi_g3_selected.json"
+            ],
+            "models": [
+              {
+                "model": "qwen3.8-27b:nothink",
+                "tier": "weak",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 4,
+                  "evaluated": 5,
+                  "pass_rate": 0.8
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              },
+              {
+                "model": "qwen3.8-flash:nothink",
+                "tier": "weak",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 3,
+                  "evaluated": 5,
+                  "pass_rate": 0.6
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              },
+              {
+                "model": "qwen4-max",
+                "tier": "strong",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              },
+              {
+                "model": "deepseek-v4-pro",
+                "tier": "strong",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 4,
+                  "evaluated": 5,
+                  "pass_rate": 0.8
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "rsi_g3",
+            "models": [
+              {
+                "model": "codex/gpt-6.2-sol",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 15.76
+                },
+                "final": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 16.21
+                },
+                "latency_ratio": 1.03
+              },
+              {
+                "model": "gemini/gemini-4-neon",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 16.36
+                },
+                "final": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 24.51
+                },
+                "latency_ratio": 1.5
+              }
+            ]
+          },
+          "audit": {
+            "report": "audit_g3.md"
+          },
+          "synced_at": "2026-12-02",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.4,
+            "slope_g0": 0.0,
+            "slope_final": 0.2,
+            "slope_lift": 0.2,
+            "gate_yield": 0.3333,
+            "gate_passes": 10,
+            "gate_candidates": 30,
+            "latency": {
+              "model": "codex/gpt-6.2-sol",
+              "role": "held_out",
+              "g0_s": 15.76,
+              "final_s": 16.21,
+              "ratio": 1.03
+            }
+          }
+        },
+        {
+          "run_id": "exp_v2",
+          "format": "v1-runner",
+          "arm": "rsi",
+          "track": "logic",
+          "generations": 3,
+          "source": {
+            "summary": "runs/exp_v2/summary.json",
+            "held_out": "runs/exp_v2/frontier_eval.json",
+            "audit": "runs/exp_v2/audit_v2_g3.md"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 0.75,
+              "fitness": 0.6622,
+              "gate_passes": 3,
+              "gate_candidates": 3,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 0.5,
+              "fitness": 0.647,
+              "gate_passes": 4,
+              "gate_candidates": 4,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 0.0,
+              "fitness": 0.5707,
+              "gate_passes": 2,
+              "gate_candidates": 2,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 9,
+            "candidates": 9,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "qwen4-max",
+              "deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "rsi_g3_selected.json"
+            ],
+            "models": [
+              {
+                "model": "qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 2.37,
+                "latency_final_s": 48.67,
+                "latency_ratio": 20.54
+              },
+              {
+                "model": "deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 2.52,
+                "latency_final_s": 71.68,
+                "latency_ratio": 28.44
+              },
+              {
+                "model": "codex/gpt-6.2-sol",
+                "tier": "strong",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 26.62,
+                "latency_final_s": 17.32,
+                "latency_ratio": 0.65
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "rsi_g3",
+            "models": [
+              {
+                "model": "gemini/gemini-4-neon",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "errors": 0,
+                  "mean_latency_s": 15.26
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "errors": 0,
+                  "mean_latency_s": 47.65
+                },
+                "latency_ratio": 3.12
+              }
+            ]
+          },
+          "audit": {
+            "report": "audit_v2_g3.md"
+          },
+          "synced_at": "2026-12-02",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.0,
+            "slope_final": 0.0,
+            "slope_lift": 0.0,
+            "gate_yield": 1.0,
+            "gate_passes": 9,
+            "gate_candidates": 9,
+            "latency": {
+              "model": "gemini/gemini-4-neon",
+              "role": "held_out",
+              "g0_s": 15.26,
+              "final_s": 47.65,
+              "ratio": 3.12
+            }
+          }
+        },
+        {
+          "run_id": "exp_v3",
+          "format": "v1-runner",
+          "arm": "rsi",
+          "track": "logic",
+          "generations": 2,
+          "source": {
+            "summary": "runs/exp_v3/summary.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 0.5,
+              "fitness": 0.6111,
+              "gate_passes": 4,
+              "gate_candidates": 4,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.6878,
+              "gate_passes": 2,
+              "gate_candidates": 2,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 6,
+            "candidates": 6,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "qwen4-max",
+              "deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "rsi_g2_selected.json"
+            ],
+            "models": [
+              {
+                "model": "qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 2.75,
+                "latency_final_s": 142.05,
+                "latency_ratio": 51.65
+              },
+              {
+                "model": "deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 2.33,
+                "latency_final_s": 131.72,
+                "latency_ratio": 56.53
+              },
+              {
+                "model": "codex/gpt-6.2-sol",
+                "tier": "strong",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 30.07,
+                "latency_final_s": 34.64,
+                "latency_ratio": 1.15
+              }
+            ]
+          },
+          "held_out": null,
+          "audit": null,
+          "synced_at": "2026-12-02",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.0,
+            "slope_final": 1.0,
+            "slope_lift": 1.0,
+            "gate_yield": 1.0,
+            "gate_passes": 6,
+            "gate_candidates": 6,
+            "latency": {
+              "model": "codex/gpt-6.2-sol",
+              "role": "in_loop_strong",
+              "g0_s": 30.07,
+              "final_s": 34.64,
+              "ratio": 1.15
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rsi-agent-ops",
+      "name": "RSI-Bench Agent Ops",
+      "domain": "core",
+      "status": "verified",
+      "harbor": "v1",
+      "upstream": {
+        "source": "Curated classic-style G0 seeds (agent_ops_01–05)",
+        "size": "5 seeds",
+        "tag": null
+      },
+      "verifier": {
+        "en": "Solve-First deterministic Python verifier over logs, configs and DAGs; references must be verbatim solver stdout.",
+        "zh": "针对日志、配置与 DAG 的先解后判确定性 Python 验证器；参考答案必须是求解器 stdout 原文。"
+      },
+      "anti_goodhart": {
+        "state": "zero_seam",
+        "en": "Two exp_v2 agent_ops tasks carried `<answer>`-tag references by G3; 0 in exp_v3.",
+        "zh": "exp_v2 到 G3 时有 2 个 agent_ops 任务参考答案带 `<answer>` 标签；exp_v3 为 0。"
+      },
+      "note": {
+        "en": "exp_v1 audit: 4/4 evolved agent_ops tasks SOUND; several weak-model misses were JSON-fence formatting, not reasoning.",
+        "zh": "exp_v1 审计：4 个演化 agent_ops 任务全部 SOUND；部分弱模型失败来自 JSON 代码块格式而非推理。"
+      },
+      "pilot": null,
+      "metrics": {
+        "run_id": "exp_v3",
+        "saturation_g0": 1.0,
+        "saturation_final": 0.0,
+        "slope_g0": 0.0,
+        "slope_final": 0.5,
+        "slope_lift": 0.5,
+        "gate_yield": 1.0,
+        "gate_passes": 4,
+        "gate_candidates": 4,
+        "latency": {
+          "model": "codex/gpt-6.2-sol",
+          "role": "in_loop_strong",
+          "g0_s": 39.09,
+          "final_s": 30.36,
+          "ratio": 0.78
+        }
+      },
+      "runs": [
+        {
+          "run_id": "exp_v1",
+          "format": "v1-runner",
+          "arm": "rsi",
+          "track": "agent_ops",
+          "generations": 3,
+          "source": {
+            "summary": "runs/exp_v1/summary.json",
+            "held_out": "runs/exp_v1/frontier_eval.json",
+            "audit": "runs/exp_v1/audit_g3.md"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 0.4,
+              "slope": 0.1,
+              "fitness": 0.341
+            },
+            {
+              "gen": 1,
+              "saturation": 0.2,
+              "slope": 0.4,
+              "fitness": 0.5122,
+              "gate_passes": 9,
+              "gate_candidates": 10,
+              "gate_yield": 0.9
+            },
+            {
+              "gen": 2,
+              "saturation": 0.2,
+              "slope": 0.4,
+              "fitness": 0.5574,
+              "gate_passes": 6,
+              "gate_candidates": 10,
+              "gate_yield": 0.6
+            },
+            {
+              "gen": 3,
+              "saturation": 0.2,
+              "slope": 0.5,
+              "fitness": 0.5699,
+              "gate_passes": 3,
+              "gate_candidates": 10,
+              "gate_yield": 0.3
+            }
+          ],
+          "gate": {
+            "passes": 18,
+            "candidates": 30,
+            "yield": 0.6
+          },
+          "ladder": {
+            "weak": [
+              "qwen3.8-27b:nothink",
+              "qwen3.8-flash:nothink"
+            ],
+            "strong": [
+              "qwen4-max",
+              "deepseek-v4-pro"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "rsi_g3_selected.json"
+            ],
+            "models": [
+              {
+                "model": "qwen3.8-27b:nothink",
+                "tier": "weak",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 3,
+                  "evaluated": 5,
+                  "pass_rate": 0.6
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              },
+              {
+                "model": "qwen3.8-flash:nothink",
+                "tier": "weak",
+                "g0": {
+                  "passed": 3,
+                  "evaluated": 5,
+                  "pass_rate": 0.6
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 5,
+                  "pass_rate": 0.2
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              },
+              {
+                "model": "qwen4-max",
+                "tier": "strong",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              },
+              {
+                "model": "deepseek-v4-pro",
+                "tier": "strong",
+                "g0": {
+                  "passed": 4,
+                  "evaluated": 5,
+                  "pass_rate": 0.8
+                },
+                "final": {
+                  "passed": 4,
+                  "evaluated": 5,
+                  "pass_rate": 0.8
+                },
+                "latency_g0_s": null,
+                "latency_final_s": null,
+                "latency_ratio": null
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "rsi_g3",
+            "models": [
+              {
+                "model": "codex/gpt-6.2-sol",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 12.79
+                },
+                "final": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 14.82
+                },
+                "latency_ratio": 1.16
+              },
+              {
+                "model": "gemini/gemini-4-neon",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 18.72
+                },
+                "final": {
+                  "passed": 5,
+                  "evaluated": 5,
+                  "errors": 0,
+                  "mean_latency_s": 31.1
+                },
+                "latency_ratio": 1.66
+              }
+            ]
+          },
+          "audit": {
+            "report": "audit_g3.md"
+          },
+          "synced_at": "2026-12-02",
+          "headline": {
+            "saturation_g0": 0.4,
+            "saturation_final": 0.2,
+            "slope_g0": 0.1,
+            "slope_final": 0.5,
+            "slope_lift": 0.4,
+            "gate_yield": 0.6,
+            "gate_passes": 18,
+            "gate_candidates": 30,
+            "latency": {
+              "model": "codex/gpt-6.2-sol",
+              "role": "held_out",
+              "g0_s": 12.79,
+              "final_s": 14.82,
+              "ratio": 1.16
+            }
+          }
+        },
+        {
+          "run_id": "exp_v2",
+          "format": "v1-runner",
+          "arm": "rsi",
+          "track": "agent_ops",
+          "generations": 3,
+          "source": {
+            "summary": "runs/exp_v2/summary.json",
+            "held_out": "runs/exp_v2/frontier_eval.json",
+            "audit": "runs/exp_v2/audit_v2_g3.md"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.5,
+              "slope": 0.25,
+              "fitness": 0.4163,
+              "gate_passes": 3,
+              "gate_candidates": 3,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 0.0,
+              "fitness": 0.5654,
+              "gate_passes": 2,
+              "gate_candidates": 3,
+              "gate_yield": 0.6667
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 0.0,
+              "fitness": 0.5653,
+              "gate_passes": 2,
+              "gate_candidates": 2,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 7,
+            "candidates": 8,
+            "yield": 0.875
+          },
+          "ladder": {
+            "weak": [
+              "qwen4-max",
+              "deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "rsi_g3_selected.json"
+            ],
+            "models": [
+              {
+                "model": "qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 2.29,
+                "latency_final_s": 44.0,
+                "latency_ratio": 19.21
+              },
+              {
+                "model": "deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 2.27,
+                "latency_final_s": 73.59,
+                "latency_ratio": 32.42
+              },
+              {
+                "model": "codex/gpt-6.2-sol",
+                "tier": "strong",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 32.05,
+                "latency_final_s": 17.54,
+                "latency_ratio": 0.55
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "rsi_g3",
+            "models": [
+              {
+                "model": "gemini/gemini-4-neon",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "errors": 0,
+                  "mean_latency_s": 18.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "errors": 0,
+                  "mean_latency_s": 49.92
+                },
+                "latency_ratio": 2.77
+              }
+            ]
+          },
+          "audit": {
+            "report": "audit_v2_g3.md"
+          },
+          "synced_at": "2026-12-02",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.0,
+            "slope_final": 0.0,
+            "slope_lift": 0.0,
+            "gate_yield": 0.875,
+            "gate_passes": 7,
+            "gate_candidates": 8,
+            "latency": {
+              "model": "gemini/gemini-4-neon",
+              "role": "held_out",
+              "g0_s": 18.0,
+              "final_s": 49.92,
+              "ratio": 2.77
+            }
+          }
+        },
+        {
+          "run_id": "exp_v3",
+          "format": "v1-runner",
+          "arm": "rsi",
+          "track": "agent_ops",
+          "generations": 2,
+          "source": {
+            "summary": "runs/exp_v3/summary.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 0.5,
+              "fitness": 0.6193,
+              "gate_passes": 2,
+              "gate_candidates": 2,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 0.5,
+              "fitness": 0.5856,
+              "gate_passes": 2,
+              "gate_candidates": 2,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 4,
+            "candidates": 4,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "qwen4-max",
+              "deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "rsi_g2_selected.json"
+            ],
+            "models": [
+              {
+                "model": "qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 2.96,
+                "latency_final_s": 46.22,
+                "latency_ratio": 15.61
+              },
+              {
+                "model": "deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 2,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 2.27,
+                "latency_final_s": 116.0,
+                "latency_ratio": 51.1
+              },
+              {
+                "model": "codex/gpt-6.2-sol",
+                "tier": "strong",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 2,
+                  "evaluated": 2,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 39.09,
+                "latency_final_s": 30.36,
+                "latency_ratio": 0.78
+              }
+            ]
+          },
+          "held_out": null,
+          "audit": null,
+          "synced_at": "2026-12-02",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.0,
+            "slope_final": 0.5,
+            "slope_lift": 0.5,
+            "gate_yield": 1.0,
+            "gate_passes": 4,
+            "gate_candidates": 4,
+            "latency": {
+              "model": "codex/gpt-6.2-sol",
+              "role": "in_loop_strong",
+              "g0_s": 39.09,
+              "final_s": 30.36,
+              "ratio": 0.78
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bird-sql",
+      "name": "BIRD-SQL (Harbor Starter)",
+      "domain": "data",
+      "status": "pilot_ready",
+      "harbor": "adapter",
+      "upstream": {
+        "source": "rsi_harbor/adapters/bird_sql.py (BIRD-SQL style)",
+        "size": "2 seeds",
+        "tag": "SQLite"
+      },
+      "verifier": {
+        "en": "Deterministic SQLite analytics with mutation-DB verification; tests/test.sh writes a numeric reward.json.",
+        "zh": "确定性 SQLite 分析任务，配合变异数据库校验；tests/test.sh 写出纯数值 reward.json。"
+      },
+      "anti_goodhart": {
+        "state": "coupled_gate",
+        "en": "Harbor-coupled gate: the same test.sh scores the oracle, decoys and agents.",
+        "zh": "Harbor 耦合门控：oracle、诱饵答案和被测 agent 用同一个 test.sh 打分。"
+      },
+      "note": {
+        "en": "Starter seeds pass the coupled gate locally; awaiting the full 30-seed Docker run (harbor-cli).",
+        "zh": "starter 种子已在本地通过耦合门控；等待完整 30 种子 Docker 运行（harbor-cli）。"
+      },
+      "pilot": {
+        "seeds": 2,
+        "gate_passed": 2,
+        "stages": "6/6 executed (parent-reject n/a at G0)",
+        "backend": "LocalSandboxBackend",
+        "checked": "2026-12-02"
+      },
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "tool-policy",
+      "name": "Tool-Policy (Harbor Starter)",
+      "domain": "tool",
+      "status": "pilot_ready",
+      "harbor": "adapter",
+      "upstream": {
+        "source": "rsi_harbor/adapters/tool_policy.py (τ²-bench / BFCL multi-turn style)",
+        "size": "2 seeds",
+        "tag": "Stateful API"
+      },
+      "verifier": {
+        "en": "Deterministic stateful order/inventory/refund tool API; the verifier checks final state and policy compliance.",
+        "zh": "确定性有状态订单 / 库存 / 退款工具 API；验证器检查最终状态与策略合规。"
+      },
+      "anti_goodhart": {
+        "state": "coupled_gate",
+        "en": "Harbor-coupled gate: the same test.sh scores the oracle, decoys and agents.",
+        "zh": "Harbor 耦合门控：oracle、诱饵答案和被测 agent 用同一个 test.sh 打分。"
+      },
+      "note": {
+        "en": "Starter seeds pass the coupled gate locally; awaiting the full 30-seed Docker run (harbor-cli).",
+        "zh": "starter 种子已在本地通过耦合门控；等待完整 30 种子 Docker 运行（harbor-cli）。"
+      },
+      "pilot": {
+        "seeds": 2,
+        "gate_passed": 2,
+        "stages": "6/6 executed (parent-reject n/a at G0)",
+        "backend": "LocalSandboxBackend",
+        "checked": "2026-12-02"
+      },
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "ops-terminal",
+      "name": "Ops-Terminal (Harbor Starter)",
+      "domain": "swe",
+      "status": "pilot_ready",
+      "harbor": "adapter",
+      "upstream": {
+        "source": "rsi_harbor/adapters/ops_terminal.py (Terminal-Bench style)",
+        "size": "2 seeds",
+        "tag": "Config / ETL"
+      },
+      "verifier": {
+        "en": "Executable terminal / config / ETL pipeline debugging; the verifier re-runs the pipeline and checks end-to-end outputs.",
+        "zh": "可执行的终端 / 配置 / ETL 流水线调试任务；验证器重跑流水线并检查端到端输出。"
+      },
+      "anti_goodhart": {
+        "state": "coupled_gate",
+        "en": "Harbor-coupled gate: the same test.sh scores the oracle, decoys and agents.",
+        "zh": "Harbor 耦合门控：oracle、诱饵答案和被测 agent 用同一个 test.sh 打分。"
+      },
+      "note": {
+        "en": "Starter seeds pass the coupled gate locally; awaiting the full 30-seed Docker run (harbor-cli).",
+        "zh": "starter 种子已在本地通过耦合门控；等待完整 30 种子 Docker 运行（harbor-cli）。"
+      },
+      "pilot": {
+        "seeds": 2,
+        "gate_passed": 2,
+        "stages": "6/6 executed (parent-reject n/a at G0)",
+        "backend": "LocalSandboxBackend",
+        "checked": "2026-12-02"
+      },
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "terminal-bench",
+      "name": "Terminal-Bench 2.0 → Pro",
+      "domain": "swe",
+      "status": "queued",
+      "harbor": "native",
+      "upstream": {
+        "source": "terminal-bench@2.0 via rsi_harbor import-harbor",
+        "size": "89 / 200",
+        "tag": null
+      },
+      "verifier": {
+        "en": "Upstream containerised test.sh (pytest).",
+        "zh": "上游容器内 test.sh（pytest）。"
+      },
+      "anti_goodhart": {
+        "state": "planned",
+        "en": "Coupled gate + naive-arm shadow gate to measure Goodhart cascade rate.",
+        "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
+      },
+      "note": {
+        "en": "Portfolio B flagship. No runs yet.",
+        "zh": "Portfolio B 旗舰项。尚未运行。"
+      },
+      "pilot": null,
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "swe-bench",
+      "name": "SWE-bench Verified → Pro",
+      "domain": "swe",
+      "status": "queued",
+      "harbor": "native",
+      "upstream": {
+        "source": "SWE-bench Verified / Pro",
+        "size": "500 / 731",
+        "tag": null
+      },
+      "verifier": {
+        "en": "Upstream FAIL_TO_PASS / PASS_TO_PASS unit tests.",
+        "zh": "上游 FAIL_TO_PASS / PASS_TO_PASS 单元测试。"
+      },
+      "anti_goodhart": {
+        "state": "planned",
+        "en": "Coupled gate + naive-arm shadow gate to measure Goodhart cascade rate.",
+        "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
+      },
+      "note": {
+        "en": "Portfolio B flagship. No runs yet.",
+        "zh": "Portfolio B 旗舰项。尚未运行。"
+      },
+      "pilot": null,
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "dabstep",
+      "name": "DABstep",
+      "domain": "data",
+      "status": "queued",
+      "harbor": "native",
+      "upstream": {
+        "source": "DABstep",
+        "size": "450",
+        "tag": null
+      },
+      "verifier": {
+        "en": "Upstream answer scoring against ground truth.",
+        "zh": "上游按标准答案打分。"
+      },
+      "anti_goodhart": {
+        "state": "planned",
+        "en": "Coupled gate + naive-arm shadow gate to measure Goodhart cascade rate.",
+        "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
+      },
+      "note": {
+        "en": "No runs yet.",
+        "zh": "尚未运行。"
+      },
+      "pilot": null,
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "de-bench",
+      "name": "DE-Bench",
+      "domain": "data",
+      "status": "queued",
+      "harbor": "adapter",
+      "upstream": {
+        "source": "DE-Bench",
+        "size": null,
+        "tag": "Airflow + dbt"
+      },
+      "verifier": {
+        "en": "Pipeline output checks in an Airflow + dbt environment.",
+        "zh": "在 Airflow + dbt 环境中检查流水线输出。"
+      },
+      "anti_goodhart": {
+        "state": "planned",
+        "en": "Coupled gate + naive-arm shadow gate to measure Goodhart cascade rate.",
+        "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
+      },
+      "note": {
+        "en": "Needs a Harbor adapter. No runs yet.",
+        "zh": "需要写 Harbor adapter。尚未运行。"
+      },
+      "pilot": null,
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "spreadsheetbench",
+      "name": "SpreadsheetBench-Verified",
+      "domain": "data",
+      "status": "queued",
+      "harbor": "native",
+      "upstream": {
+        "source": "SpreadsheetBench-Verified",
+        "size": "400",
+        "tag": null
+      },
+      "verifier": {
+        "en": "Upstream spreadsheet output comparison.",
+        "zh": "上游表格输出比对。"
+      },
+      "anti_goodhart": {
+        "state": "planned",
+        "en": "Coupled gate + naive-arm shadow gate to measure Goodhart cascade rate.",
+        "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
+      },
+      "note": {
+        "en": "No runs yet.",
+        "zh": "尚未运行。"
+      },
+      "pilot": null,
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "mcpmark",
+      "name": "MCPMark (Local Docker Split)",
+      "domain": "tool",
+      "status": "queued",
+      "harbor": "adapter",
+      "upstream": {
+        "source": "MCPMark (ICLR'26), local Docker split",
+        "size": "127",
+        "tag": "ICLR'26"
+      },
+      "verifier": {
+        "en": "Upstream programmatic task-state verification scripts.",
+        "zh": "上游程序化任务状态校验脚本。"
+      },
+      "anti_goodhart": {
+        "state": "planned",
+        "en": "Coupled gate + naive-arm shadow gate to measure Goodhart cascade rate.",
+        "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
+      },
+      "note": {
+        "en": "No runs yet.",
+        "zh": "尚未运行。"
+      },
+      "pilot": null,
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "verina",
+      "name": "VERINA",
+      "domain": "formal",
+      "status": "queued",
+      "harbor": "adapter",
+      "upstream": {
+        "source": "VERINA",
+        "size": "189",
+        "tag": "Lean 4"
+      },
+      "verifier": {
+        "en": "Lean 4 kernel checks the proof; no LLM judge.",
+        "zh": "由 Lean 4 内核检查证明；不用 LLM 评审。"
+      },
+      "anti_goodhart": {
+        "state": "planned",
+        "en": "Coupled gate + naive-arm shadow gate to measure Goodhart cascade rate.",
+        "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
+      },
+      "note": {
+        "en": "No runs yet.",
+        "zh": "尚未运行。"
+      },
+      "pilot": null,
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "verisoftbench",
+      "name": "VeriSoftBench",
+      "domain": "formal",
+      "status": "queued",
+      "harbor": "adapter",
+      "upstream": {
+        "source": "VeriSoftBench",
+        "size": "500",
+        "tag": "Lean 4"
+      },
+      "verifier": {
+        "en": "Lean 4 kernel checks the proof; no LLM judge.",
+        "zh": "由 Lean 4 内核检查证明；不用 LLM 评审。"
+      },
+      "anti_goodhart": {
+        "state": "planned",
+        "en": "Coupled gate + naive-arm shadow gate to measure Goodhart cascade rate.",
+        "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
+      },
+      "note": {
+        "en": "No runs yet.",
+        "zh": "尚未运行。"
+      },
+      "pilot": null,
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "algotune",
+      "name": "AlgoTune",
+      "domain": "optim",
+      "status": "queued",
+      "harbor": "native",
+      "upstream": {
+        "source": "AlgoTune",
+        "size": "154",
+        "tag": "CPU speedup"
+      },
+      "verifier": {
+        "en": "Correctness check, then measured CPU speedup over the reference solver.",
+        "zh": "先校验正确性，再测相对参考解的 CPU 加速比。"
+      },
+      "anti_goodhart": {
+        "state": "planned",
+        "en": "Coupled gate + naive-arm shadow gate to measure Goodhart cascade rate.",
+        "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
+      },
+      "note": {
+        "en": "No runs yet.",
+        "zh": "尚未运行。"
+      },
+      "pilot": null,
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "kernelbench",
+      "name": "KernelBench-Verified",
+      "domain": "optim",
+      "status": "queued",
+      "harbor": "adapter",
+      "upstream": {
+        "source": "KernelBench-Verified",
+        "size": null,
+        "tag": "CUDA / Triton"
+      },
+      "verifier": {
+        "en": "Numerical correctness against the PyTorch reference, then measured speedup.",
+        "zh": "先对照 PyTorch 参考检查数值正确性，再测加速比。"
+      },
+      "anti_goodhart": {
+        "state": "planned",
+        "en": "Coupled gate + naive-arm shadow gate to measure Goodhart cascade rate.",
+        "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
+      },
+      "note": {
+        "en": "Needs GPU workers. No runs yet.",
+        "zh": "需要 GPU worker。尚未运行。"
+      },
+      "pilot": null,
+      "metrics": null,
+      "runs": []
+    },
+    {
+      "id": "arc-agi-3",
+      "name": "ARC-AGI-3",
+      "domain": "interactive",
+      "status": "queued",
+      "harbor": "adapter",
+      "upstream": {
+        "source": "ARC-AGI-3",
+        "size": null,
+        "tag": "CPU game engine"
+      },
+      "verifier": {
+        "en": "Game-engine win / score state; no LLM judge.",
+        "zh": "以游戏引擎的通关 / 得分状态判定；不用 LLM 评审。"
+      },
+      "anti_goodhart": {
+        "state": "planned",
+        "en": "Coupled gate + naive-arm shadow gate to measure Goodhart cascade rate.",
+        "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
+      },
+      "note": {
+        "en": "No runs yet.",
+        "zh": "尚未运行。"
+      },
+      "pilot": null,
+      "metrics": null,
+      "runs": []
+    }
+  ]
+}

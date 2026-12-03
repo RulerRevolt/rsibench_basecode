@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-02",
+  "runs": [
+    {
+      "id": "exp_v1",
+      "role": { "en": "Controlled ablation", "zh": "对照消融" },
+      "title": { "en": "Meta-RSI vs. Static prompt evolution", "zh": "Meta-RSI 对比静态提示演化" },
+      "scope": "20 seeds × 3 gens · RSI vs. Static",
+      "evolver": "qwen4-max:nothink",
+      "ladder": { "weak": ["qwen3.8-27b:nothink", "qwen3.8-flash:nothink"], "strong": ["qwen4-max", "deepseek-v4-pro"] },
+      "held_out": ["codex/gpt-6.2-sol", "gemini/gemini-4-neon"],
+      "tokens": 7161171,
+      "requests": 1242,
+      "gate": { "passes": 54, "candidates": 120 },
+      "slope_g0": 0.025,
+      "slope_final_raw": 0.35,
+      "slope_final_clean": 0.275,
+      "saturation_g0": 0.85,
+      "saturation_final_raw": 0.25,
+      "seams": null,
+      "headline": {
+        "en": "Meta-RSI reaches a clean G3 slope of +0.275 vs. +0.150 for Static, keeps a monotonic ladder (45% < 60% < 70% < 90%), and fixes its own G1 `import time` sandbox bug. Held-out frontier still scores 95% raw / 100% clean.",
+        "zh": "Meta-RSI 在 G3 的干净区分斜率为 +0.275，Static 为 +0.150；梯子排序保持单调（45% < 60% < 70% < 90%），并自己修掉了 G1 的 `import time` 沙箱 bug。held-out 前沿模型仍是 95%（原始）/ 100%（干净）。"
+      },
+      "caveat": {
+        "en": "Raw code-track numbers are confounded by the sandbox `_attr` ban: 7 false negatives in RSI-G3 (0 in Static-G3). Clean values were audited at G3 only.",
+        "zh": "code 赛道原始数受沙箱 `_attr` 禁令干扰：RSI-G3 有 7 个假阴性（Static-G3 为 0）。干净值只在 G3 做过审计。"
+      },
+      "sources": ["runs/exp_v1/report/tables.md", "runs/exp_v1/audit_g3.md", "runs/exp_v1/frontier_eval.json"]
+    },
+    {
+      "id": "exp_v2_weak_evolver",
+      "role": { "en": "Negative control", "zh": "阴性对照" },
+      "title": { "en": "Weak evolver vs. full-thinking ladder", "zh": "弱 evolver 对全思考梯子" },
+      "scope": "12 seeds · G1 completed (stopped early)",
+      "evolver": "qwen4-max:nothink",
+      "ladder": { "weak": ["qwen4-max", "deepseek-v4-pro"], "strong": ["codex/gpt-6.2-sol"] },
+      "held_out": [],
+      "tokens": 650128,
+      "requests": 103,
+      "gate": { "passes": 4, "candidates": 24 },
+      "slope_g0": null,
+      "slope_final_raw": null,
+      "slope_final_clean": null,
+      "saturation_g0": null,
+      "saturation_final_raw": 1.0,
+      "seams": null,
+      "headline": {
+        "en": "A non-thinking evolver cannot challenge thinking targets: 4/24 gate yield (16.7%) and a 100%-saturated G1 suite.",
+        "zh": "不思考的 evolver 难不倒会思考的被测模型：门控通过 4/24（16.7%），G1 题集 100% 饱和。"
+      },
+      "caveat": {
+        "en": "Stopped after G1; there is no G2 and no held-out evaluation.",
+        "zh": "G1 后提前停止；没有 G2，也没有 held-out 评测。"
+      },
+      "sources": ["runs/exp_v2_weak_evolver/rsi_g1_selected.json", "runs/exp_v2_weak_evolver/usage.json"]
+    },
+    {
+      "id": "exp_v2",
+      "role": { "en": "Asymmetric frontier RSI", "zh": "非对称前沿 RSI" },
+      "title": { "en": "Sandboxed frontier evolver vs. tool-free takers", "zh": "带沙箱的前沿 evolver 对无工具被测者" },
+      "scope": "8 seeds × 3 gens · adaptive budget",
+      "evolver": "codex-evolver/gpt-6.2-sol:medium",
+      "ladder": { "weak": ["qwen4-max", "deepseek-v4.1-flash"], "strong": ["codex/gpt-6.2-sol"] },
+      "held_out": ["gemini/gemini-4-neon"],
+      "tokens": 895056,
+      "requests": 190,
+      "gate": { "passes": 31, "candidates": 32 },
+      "slope_g0": 0.0,
+      "slope_final_raw": 0.375,
+      "slope_final_clean": null,
+      "saturation_g0": 1.0,
+      "saturation_final_raw": 0.0,
+      "seams": { "label": "<answer>-tagged references (non-code tasks)", "gens": [1, 2, 3], "tagged": [0, 3, 6], "of": 6 },
+      "headline": {
+        "en": "Gate yield 31/32 (96.9%) at 0.895M PAI tokens; design soundness 7/8 SOUND, 0 FLAWED. It also caught the `<answer>`-tag seam spreading 0/6 → 3/6 → 6/6.",
+        "zh": "门控通过 31/32（96.9%），PAI token 0.895M；设计层面 7/8 SOUND、0 FLAWED。同时抓到 `<answer>` 标签缝隙按 0/6 → 3/6 → 6/6 扩散。"
+      },
+      "caveat": {
+        "en": "Raw non-code accuracies are depressed by the `<answer>` seam. Clean re-verification (deepseek-v4.1-flash / qwen4-max / codex): G2 0% / 12.5% / 87.5%, G3 12.5% / 37.5% / 100%. Held-out Gemini: 0/6 raw (2 timeouts), 5/8 clean.",
+        "zh": "非 code 赛道的原始准确率被 `<answer>` 缝隙压低。干净复验（deepseek-v4.1-flash / qwen4-max / codex）：G2 为 0% / 12.5% / 87.5%，G3 为 12.5% / 37.5% / 100%。held-out Gemini：原始 0/6（2 次超时），干净 5/8。"
+      },
+      "sources": ["runs/exp_v2/report/tables.md", "runs/exp_v2/audit_v2_g3.md", "runs/exp_v2/frontier_eval.json"]
+    },
+    {
+      "id": "exp_v3",
+      "role": { "en": "Zero-seam verification", "zh": "零缝隙验证" },
+      "title": { "en": "Harness-coupled gate + 8192-token budget", "zh": "harness 耦合门控 + 8192 token 预算" },
+      "scope": "8 seeds × 2 gens · coupled gate",
+      "evolver": "codex-evolver/gpt-6.2-sol:medium",
+      "ladder": { "weak": ["qwen4-max", "deepseek-v4.1-flash"], "strong": ["codex/gpt-6.2-sol"] },
+      "held_out": [],
+      "tokens": 733126,
+      "requests": 118,
+      "gate": { "passes": 19, "candidates": 19 },
+      "slope_g0": 0.0,
+      "slope_final_raw": 0.875,
+      "slope_final_clean": 0.875,
+      "saturation_g0": 1.0,
+      "saturation_final_raw": 0.0,
+      "seams": { "label": "<answer>-tagged references (non-code tasks)", "gens": [1, 2], "tagged": [0, 0], "of": 6 },
+      "headline": {
+        "en": "19/19 gate yield, 0/8 tagged references, 0 sandbox false rejections, 0% saturation; slope climbs 0.000 → 0.750 → 0.875 with a monotonic ladder (0% < 25% < 100%).",
+        "zh": "门控 19/19，带标签参考答案 0/8，沙箱误拒 0，饱和度 0%；斜率 0.000 → 0.750 → 0.875，梯子单调（0% < 25% < 100%）。"
+      },
+      "caveat": {
+        "en": "No held-out panel in this run. 19 of 32 candidate slots used (40.6% saved by adaptive budgeting).",
+        "zh": "本次没有 held-out 评测。32 个候选槽位用了 19 个（自适应预算省下 40.6%）。"
+      },
+      "sources": ["runs/exp_v3/report/tables.md", "runs/exp_v3/summary.json"]
+    }
+  ],
+  "exp_v1_trajectory": {
+    "gens": [0, 1, 2, 3],
+    "raw": {
+      "rsi": { "slope": [0.025, 0.2, 0.175, 0.35], "saturation": [0.85, 0.5, 0.45, 0.25], "fitness": [0.198, 0.368, 0.395, 0.517], "gate": [null, "22/40", "15/40", "17/40"] },
+      "static": { "slope": [0.025, 0.05, 0.1, 0.15], "saturation": [0.85, 0.6, 0.5, 0.35], "fitness": [0.198, 0.315, 0.345, 0.428], "gate": [null, "20/40", "23/40", "24/40"] }
+    },
+    "clean": {
+      "rsi": { "slope": [0.025, null, null, 0.275], "saturation": [0.85, null, null, 0.3], "fitness": [0.198, null, null, 0.451] },
+      "static": { "slope": [0.025, null, null, 0.15], "saturation": [0.85, null, null, 0.35], "fitness": [0.198, null, null, 0.428] }
+    },
+    "g3_ladder": {
+      "rsi_raw": { "qwen3.8-27b:nothink": 0.45, "qwen3.8-flash:nothink": 0.35, "qwen4-max": 0.85, "deepseek-v4-pro": 0.65 },
+      "static_raw": { "qwen3.8-27b:nothink": 0.6, "qwen3.8-flash:nothink": 0.5, "qwen4-max": 0.85, "deepseek-v4-pro": 0.55 },
+      "rsi_clean_sorted": [0.45, 0.6, 0.7, 0.9]
+    }
+  },
+  "latency": [
+    { "run": "exp_v1", "model": "codex/gpt-6.2-sol", "role": "held_out", "from": "G0", "to": "RSI-G3", "g0_s": 13.85, "final_s": 18.65 },
+    { "run": "exp_v3", "model": "codex/gpt-6.2-sol", "role": "in_loop_strong", "from": "G0", "to": "G2", "g0_s": 26.33, "final_s": 48.03 },
+    { "run": "exp_v1", "model": "gemini/gemini-4-neon", "role": "held_out", "from": "G0", "to": "RSI-G3", "g0_s": 18.48, "final_s": 47.35 },
+    { "run": "exp_v2", "model": "gemini/gemini-4-neon", "role": "held_out", "from": "G0", "to": "RSI-G3", "g0_s": 18.68, "final_s": 115.42 }
+  ],
+  "laws": [
+    {
+      "n": 1,
+      "run": "exp_v1",
+      "title": { "en": "Meta-RSI beats static prompts", "zh": "外环 Meta-RSI 胜过静态提示" },
+      "body": {
+        "en": "After de-confounding sandbox artifacts, the outer-loop Meta-Evolver nearly doubles the clean slope (+0.275 vs. +0.150) and keeps the ranking monotonic, while Static inverts strong and weak models.",
+        "zh": "去掉沙箱干扰后，外环 Meta-Evolver 的干净斜率接近 Static 的两倍（+0.275 对 +0.150），且排序保持单调；Static 把强弱模型排反了。"
+      }
+    },
+    {
+      "n": 2,
+      "run": "exp_v1",
+      "title": { "en": "Ladder-bounded equilibrium", "zh": "梯子限定的均衡" },
+      "body": {
+        "en": "Evolution stops pushing once tasks sit in the sweet spot of the in-loop ladder. Held-out frontier models stayed at 100% clean. To pressure the frontier, put the frontier inside the loop.",
+        "zh": "题目一旦落在环内梯子的甜点区，演化就不再加压。held-out 前沿模型干净准确率仍为 100%。要给前沿施压，就得把前沿模型放进环里。"
+      }
+    },
+    {
+      "n": 3,
+      "run": "exp_v2",
+      "title": { "en": "Generator–target gap → asymmetric verification", "zh": "生成者–被测者差距 → 非对称验证" },
+      "body": {
+        "en": "A weak evolver collapses against thinking targets (16.7% yield). A frontier evolver with a Python scratch sandbox against tool-free takers reaches 96.9%, while total PAI spend falls from 7.16M to 0.895M tokens.",
+        "zh": "弱 evolver 面对会思考的被测者会崩（门控 16.7%）。给前沿 evolver 一个 Python 草稿沙箱、让被测者无工具作答，门控升到 96.9%，PAI token 总花费从 7.16M 降到 0.895M。"
+      }
+    },
+    {
+      "n": 4,
+      "run": "exp_v2 → exp_v3",
+      "title": { "en": "RSI fuzzes your harness", "zh": "RSI 会自动 fuzz 你的 harness" },
+      "body": {
+        "en": "Any gap between gate and evaluator is amplified by selection within 1–2 generations (`<answer>` seam 0/6 → 3/6 → 6/6). Coupling the gate to the live extraction path drove it to 0 with 19/19 yield.",
+        "zh": "门控与评测器之间的任何缝隙，都会在 1–2 代内被选择放大（`<answer>` 缝隙 0/6 → 3/6 → 6/6）。把门控接到真实抽取路径上之后，缝隙归零，门控 19/19。"
+      }
+    }
+  ]
+}

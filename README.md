@@ -8,6 +8,7 @@
 
 **RSI-Bench** is a reproducible, deterministic, **dual-loop Recursive Self-Improvement (RSI)** pipeline built around five non-negotiable fairness invariants: Solve-First deterministic Python verification across four tracks (`code`, `math`, `logic`, `agent_ops`), a **7-stage end-to-end harness-coupled adversarial gate**, outer-loop **Meta-Evolver** playbook rewriting, an asymmetric sandboxed evolver, and cross-family held-out validation + independent audits.
 
+> **Living Project Portal (Tracker & Leaderboard):** `website/` (auto-deploys to GitHub Pages via `.github/workflows/pages.yml`; update results with `python website/scripts/sync_run.py`)
 > **Blog & Full Experimental Report:** Read **The Ruler Must Improve First** ([English](https://ravenembodied-blog.chengpy23.workers.dev/experiments/rsi-bench?lang=en) · [中文](https://ravenembodied-blog.chengpy23.workers.dev/experiments/rsi-bench?lang=zh) · [Brief](https://ravenembodied-blog.chengpy23.workers.dev/experiments/rsi-bench?lang=brief)) for the complete write-up, figures, and failure-mode analysis.
 > **Pipeline Specification:** [SPEC.md](SPEC.md)
 
@@ -162,6 +163,7 @@ rsi-bench/
 ├── BENCHMARK_REPORT_TEMPLATE.md # Per-benchmark runbook & standardized REPORT.md template
 ├── SPEC.md                    # Formal schema, 7-stage gate, and fitness specification
 ├── pyproject.toml             # Packaging & pytest configuration
+├── website/                   # Living project website (Vite + React + TS, JSON-driven tracker + sync_run.py)
 ├── rsi_harbor/                # Harbor-native v2 scaffold (Harbor task format, 5 arms, IRT, blind audit)
 │   ├── task_format.py         # Harbor schema_version="1.4" task.toml/solve.sh/test.sh serializer & validator
 │   ├── runtime.py             # Dual ExecutionBackend: LocalSandboxBackend (zero-Docker) & HarborCLIBackend
