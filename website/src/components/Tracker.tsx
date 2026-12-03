@@ -14,6 +14,8 @@ import {
   signed,
   slopeLift,
 } from "../lib/data";
+import { domainById } from "../lib/domains";
+import { href } from "../lib/router";
 import { Chevron, SearchIcon, SortIcon, StatusGlyph } from "./Icons";
 import { Rich } from "./Rich";
 import { useTipHandlers } from "./Tooltip";
@@ -89,8 +91,8 @@ export function Tracker() {
   };
 
   const domainLabel = (id: string) => {
-    const d = registry.domains.find((x) => x.id === id);
-    return d ? l(d.label) : id;
+    const d = domainById(id);
+    return d ? l(d.meta.title) : id;
   };
 
   // Plain render helper (not a component) so the button keeps focus across re-sorts.
@@ -104,14 +106,7 @@ export function Tracker() {
   );
 
   return (
-    <section className="block" id="tracker" aria-labelledby="tracker-title">
-      <div className="wrap">
-        <div className="section-head">
-          <p className="kicker">{t("tracker.kicker")}</p>
-          <h2 id="tracker-title">{t("tracker.title")}</h2>
-          <p className="dek">{t("tracker.dek")}</p>
-        </div>
-
+    <div className="tracker-root" id="tracker">
         <div className="filters">
           <div className="filter-row stacked">
             <span className="filter-label" id="domain-label">
@@ -198,8 +193,7 @@ export function Tracker() {
             )}
           </div>
         </div>
-      </div>
-    </section>
+    </div>
   );
 }
 
@@ -207,6 +201,7 @@ export function Tracker() {
 
 function Row({ b, isOpen, onToggle, domainLabel }: { b: Benchmark; isOpen: boolean; onToggle: () => void; domainLabel: string }) {
   const { t } = useLang();
+  const dom = domainById(b.domain);
   const m = b.metrics;
   const tip = useTipHandlers();
   const empty = b.status === "pilot_ready" ? <span className="awaiting">{t("row.awaiting")}</span> : <span className="dash">—</span>;
@@ -244,7 +239,19 @@ function Row({ b, isOpen, onToggle, domainLabel }: { b: Benchmark; isOpen: boole
             <StatusGlyph status={b.status} />
             {t(`status.${b.status}`)}
           </span>
-          <span className="domain-cell">{domainLabel}</span>
+          {dom ? (
+            <a
+              className="domain-cell"
+              href={href.domain(dom.meta.slug)}
+              onClick={(e) => e.stopPropagation()}
+              style={{ "--accent": dom.meta.accent } as React.CSSProperties}
+            >
+              <i aria-hidden="true" />
+              {domainLabel}
+            </a>
+          ) : (
+            <span className="domain-cell">{domainLabel}</span>
+          )}
         </div>
       </td>
       <td data-label={t("col.saturation")} className={m ? undefined : "no-data"}>
@@ -467,7 +474,7 @@ function Detail({ b }: { b: Benchmark }) {
   );
 }
 
-function RunsTable({ runs }: { runs: RunRecord[] }) {
+export function RunsTable({ runs }: { runs: RunRecord[] }) {
   const { t, l } = useLang();
   return (
     <table className="runs-table">

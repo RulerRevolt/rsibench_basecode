@@ -89,10 +89,47 @@ export const ShieldIcon = (p: P) => (
 
 export const Glyph = (p: P) => (
   <svg viewBox="0 0 18 18" aria-hidden="true" {...p}>
-    <rect x="1" y="11" width="3" height="6" rx="1" fill="#b3afa6" />
-    <rect x="5.5" y="7" width="3" height="10" rx="1" fill="#355c9e" />
-    <rect x="10" y="3.5" width="3" height="13.5" rx="1" fill="#2d4b73" />
-    <path d="M14.5 1.5h2.5v2.5" fill="none" stroke="#c84b31" strokeWidth="1.6" strokeLinecap="round" />
-    <path d="M11 9.5L17 1.5" fill="none" stroke="#c84b31" strokeWidth="1.6" strokeLinecap="round" />
+    <rect x="1" y="11" width="3" height="6" rx="1" fill="#C9C5BC" />
+    <rect x="5.5" y="7" width="3" height="10" rx="1" fill="#355C9E" />
+    <rect x="10" y="3.5" width="3" height="13.5" rx="1" fill="#1F3A66" />
+    <path d="M14.5 1.5h2.5v2.5" fill="none" stroke="#E0703F" strokeWidth="1.6" strokeLinecap="round" />
+    <path d="M11 9.5L17 1.5" fill="none" stroke="#E0703F" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+);
+
+export const ArrowLeft = (p: P) => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" {...base} {...p}>
+    <path d="M13 8H3M7 4L3 8l4 4" />
+  </svg>
+);
+
+export const ArrowDown = (p: P) => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" {...base} {...p}>
+    <path d="M8 3v10M4 9l4 4 4-4" />
+  </svg>
+);
+
+export const ArrowUpRight = (p: P) => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" {...base} {...p}>
+    <path d="M5 11l6-6M6 5h5v5" />
+  </svg>
+);
+
+export const CopyIcon = (p: P) => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" {...base} {...p}>
+    <rect x="5.5" y="5.5" width="8" height="8" rx="1.6" />
+    <path d="M10.5 3.2V3a1.5 1.5 0 00-1.5-1.5H4A1.5 1.5 0 002.5 3v5A1.5 1.5 0 004 9.5h.3" />
+  </svg>
+);
+
+export const CheckIcon = (p: P) => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" {...base} {...p}>
+    <path d="M3.5 8.5l3 3 6-7" />
+  </svg>
+);
+
+export const CloseIcon = (p: P) => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" {...base} {...p}>
+    <path d="M4 4l8 8M12 4l-8 8" />
   </svg>
 );

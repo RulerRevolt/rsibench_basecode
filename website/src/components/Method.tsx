@@ -1,5 +1,6 @@
 import { useLang, type StringKey } from "../i18n";
 import { ArrowRight, LoopIcon, ShieldIcon } from "./Icons";
+import { SectionHead } from "./Section";
 
 const ARMS: { arm: string; en: string; zh: string }[] = [
   { arm: "rsi", en: "Weighted playbook + outer-loop Meta-Evolver, coupled gate. The full system.", zh: "加权 playbook + 外环 Meta-Evolver，耦合门控。完整系统。" },
@@ -21,13 +22,9 @@ export function Method() {
   return (
     <section className="block" id="method" aria-labelledby="method-title">
       <div className="wrap">
-        <div className="section-head">
-          <p className="kicker">{t("method.kicker")}</p>
-          <h2 id="method-title">{t("method.title")}</h2>
-          <p className="dek">{t("method.dek")}</p>
-        </div>
+        <SectionHead id="method-title" kicker={t("method.kicker")} title={t("method.title")} dek={t("method.dek")} />
 
-        <div className="card">
+        <div className="card engine-card" data-reveal>
           <div className="engine">
             <div className="stage inner">
               <h3>

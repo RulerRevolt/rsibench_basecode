@@ -70,3 +70,21 @@ export function computeKpis() {
     zeroSeamRun,
   };
 }
+
+/** The four monumental numbers on the home page and evidence page. */
+export function computeImpact() {
+  const k = computeKpis();
+  const zero = k.zeroSeamRun;
+  const heldOut = experiments.latency.filter((r) => r.role === "held_out" && r.g0_s > 0);
+  const stress = heldOut.reduce<(typeof heldOut)[number] | null>(
+    (a, r) => (!a || r.final_s / r.g0_s > a.final_s / a.g0_s ? r : a),
+    null,
+  );
+  return {
+    saturation: zero && zero.saturation_final_raw != null ? { run: zero, g0: zero.saturation_g0, final: zero.saturation_final_raw } : null,
+    slope: k.bestClean,
+    gate: zero ? { run: zero, seam: zero.seams ? `${Math.max(...zero.seams.tagged)}/${zero.seams.of}` : "—" } : null,
+    stress,
+    peakSeam: k.peakSeam,
+  };
+}

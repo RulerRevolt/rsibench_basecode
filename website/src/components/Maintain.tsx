@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { useLang } from "../i18n";
-import { StatusGlyph } from "./Icons";
+import { CodeBlock } from "./CodeBlock";
+import { StatusPill } from "./StatusPill";
 
 const STEP1 = `# 1. Run the rsi arm (repeat for static / naive / perturbation / best_of_n)
 .venv/bin/python -m rsi_harbor run \\
@@ -47,60 +47,11 @@ const SCHEMA = `{
 }
 // values above illustrate the shape only`;
 
-function Code({ code, label }: { code: string; label: string }) {
-  const { t } = useLang();
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      setCopied(false);
-    }
-  };
-  const lines = code.split("\n");
-  return (
-    <div className="code-block">
-      <button type="button" className="copy-btn" onClick={copy} aria-label={`${t("maintain.copy")}: ${label}`}>
-        {copied ? t("maintain.copied") : t("maintain.copy")}
-      </button>
-      <pre>
-        <code>
-          {lines.map((line, i) => {
-            const hash = line.indexOf("#");
-            const slash = line.indexOf("//");
-            const cut = hash === 0 || (hash > 0 && line[hash - 1] === " ") ? hash : slash >= 0 ? slash : -1;
-            return (
-              <span key={i}>
-                {cut >= 0 ? (
-                  <>
-                    {line.slice(0, cut)}
-                    <span className="cm">{line.slice(cut)}</span>
-                  </>
-                ) : (
-                  line
-                )}
-                {i < lines.length - 1 ? "\n" : ""}
-              </span>
-            );
-          })}
-        </code>
-      </pre>
-    </div>
-  );
-}
-
 export function Maintain() {
   const { t } = useLang();
   return (
-    <section className="block" id="maintain" aria-labelledby="maintain-title">
+    <section className="block tight" id="maintain" aria-label={t("maintain.title")}>
       <div className="wrap">
-        <div className="section-head">
-          <p className="kicker">{t("maintain.kicker")}</p>
-          <h2 id="maintain-title">{t("maintain.title")}</h2>
-          <p className="dek">{t("maintain.dek")}</p>
-        </div>
         <div className="steps">
           <div className="card step">
             <div className="step-head">
@@ -108,7 +59,7 @@ export function Maintain() {
               <h3>{t("maintain.step1")}</h3>
             </div>
             <p>{t("maintain.step1.body")}</p>
-            <Code code={STEP1} label={t("maintain.step1")} />
+            <CodeBlock code={STEP1} label={t("maintain.step1")} />
           </div>
           <div className="card step">
             <div className="step-head">
@@ -116,7 +67,7 @@ export function Maintain() {
               <h3>{t("maintain.step2")}</h3>
             </div>
             <p>{t("maintain.step2.body")}</p>
-            <Code code={STEP2} label={t("maintain.step2")} />
+            <CodeBlock code={STEP2} label={t("maintain.step2")} />
           </div>
         </div>
         <div className="maintain-foot">
@@ -124,22 +75,16 @@ export function Maintain() {
             <h3>{t("maintain.lifecycle")}</h3>
             <p>{t("maintain.lifecycle.body")}</p>
             <div className="life-track">
-              <span className="status queued">
-                <StatusGlyph status="queued" /> {t("status.queued")}
-              </span>
+              <StatusPill status="queued" />
               <span className="arrow">→</span>
-              <span className="status pilot_ready">
-                <StatusGlyph status="pilot_ready" /> {t("status.pilot_ready")}
-              </span>
+              <StatusPill status="pilot_ready" />
               <span className="arrow">→</span>
-              <span className="status verified">
-                <StatusGlyph status="verified" /> {t("status.verified")}
-              </span>
+              <StatusPill status="verified" />
             </div>
           </div>
           <div className="card schema">
             <h3>{t("maintain.schema")}</h3>
-            <Code code={SCHEMA} label={t("maintain.schema")} />
+            <CodeBlock code={SCHEMA} label={t("maintain.schema")} />
           </div>
         </div>
       </div>
