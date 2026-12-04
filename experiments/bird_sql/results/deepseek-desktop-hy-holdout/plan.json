@@ -1,0 +1,55 @@
+{
+  "seed_ids": [
+    "bird_0004",
+    "bird_100003",
+    "bird_100005",
+    "bird_100009",
+    "bird_100011",
+    "bird_200005",
+    "bird_200009",
+    "bird_200011"
+  ],
+  "generations": 3,
+  "arms": [
+    "rsi",
+    "static"
+  ],
+  "seed": 42,
+  "candidate_budget": 2,
+  "early_stop_threshold": 0.55,
+  "image": "czwin32768/verl2:v0.2.0-vllm085",
+  "backend": "docker-sql",
+  "author": "deepseek-v4.1-flash-1017-h20",
+  "author_cap": 120000,
+  "author_retry_cap": 200000,
+  "meta": "deepseek-v4.1-flash-1017-h20",
+  "meta_reasoning": "none",
+  "meta_cap": 120000,
+  "qwen": "Qwen3.8-Flash-Next",
+  "qwen_cap": 120000,
+  "hy": "hy4-flash",
+  "codex": "gpt-6.2-sol",
+  "cli_caps": "provider defaults",
+  "hy_protocol": "WorkBuddy desktop 5.12.3; fresh task, SQL-only instruction, observed zero-credit receipt",
+  "codex_effort": "medium",
+  "codex_in_ladder": false,
+  "holdout_generations": [
+    0,
+    3
+  ],
+  "ladder": [
+    {
+      "model_id": "qwen",
+      "tier": "strong",
+      "agent": "text"
+    },
+    {
+      "model_id": "hy4-flash",
+      "tier": "weak",
+      "agent": "text"
+    }
+  ],
+  "g0_source": "confirmed-120k",
+  "task_protocol": "business source selection with source-swap and policy-only counterfactuals",
+  "g0_kinds": "Exact Qwen cache reuse where available; Hy fresh; GPT scored after lock"
+}

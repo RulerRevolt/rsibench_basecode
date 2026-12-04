@@ -1,0 +1,322 @@
+[
+  {
+    "arm": "rsi",
+    "generation": 0,
+    "seed_id": "bird_0004",
+    "task_id": "bird_0004_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 24.814919471740723
+  },
+  {
+    "arm": "rsi",
+    "generation": 0,
+    "seed_id": "bird_100003",
+    "task_id": "bird_100003_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 23.43547998741269
+  },
+  {
+    "arm": "rsi",
+    "generation": 0,
+    "seed_id": "bird_100005",
+    "task_id": "bird_100005_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 22.376996584236622
+  },
+  {
+    "arm": "rsi",
+    "generation": 0,
+    "seed_id": "bird_100009",
+    "task_id": "bird_100009_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 42.39621667936444
+  },
+  {
+    "arm": "rsi",
+    "generation": 0,
+    "seed_id": "bird_100011",
+    "task_id": "bird_100011_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 24.623677745461464
+  },
+  {
+    "arm": "rsi",
+    "generation": 0,
+    "seed_id": "bird_200005",
+    "task_id": "bird_200005_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 23.498517978936434
+  },
+  {
+    "arm": "rsi",
+    "generation": 0,
+    "seed_id": "bird_200009",
+    "task_id": "bird_200009_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 21.383564941585064
+  },
+  {
+    "arm": "rsi",
+    "generation": 0,
+    "seed_id": "bird_200011",
+    "task_id": "bird_200011_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 24.782112009823322
+  },
+  {
+    "arm": "rsi",
+    "generation": 3,
+    "seed_id": "bird_0004",
+    "task_id": "bird_0004_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 3.429487131536007
+  },
+  {
+    "arm": "rsi",
+    "generation": 3,
+    "seed_id": "bird_100003",
+    "task_id": "bird_100003_rsi_g3_c2",
+    "passed": false,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 74.77449096739292
+  },
+  {
+    "arm": "rsi",
+    "generation": 3,
+    "seed_id": "bird_100005",
+    "task_id": "bird_100005_rsi_g3_c2",
+    "passed": false,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 70.38443233817816
+  },
+  {
+    "arm": "rsi",
+    "generation": 3,
+    "seed_id": "bird_100009",
+    "task_id": "bird_100009_rsi_g2_c2",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 75.41735192015767
+  },
+  {
+    "arm": "rsi",
+    "generation": 3,
+    "seed_id": "bird_100011",
+    "task_id": "bird_100011_rsi_g3_c2",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 63.444481175392866
+  },
+  {
+    "arm": "rsi",
+    "generation": 3,
+    "seed_id": "bird_200005",
+    "task_id": "bird_200005_rsi_g3_c2",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 66.55735529959202
+  },
+  {
+    "arm": "rsi",
+    "generation": 3,
+    "seed_id": "bird_200009",
+    "task_id": "bird_200009_rsi_g3_c2",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 60.436603270471096
+  },
+  {
+    "arm": "rsi",
+    "generation": 3,
+    "seed_id": "bird_200011",
+    "task_id": "bird_200011_rsi_g3_c2",
+    "passed": false,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 81.41367540508509
+  },
+  {
+    "arm": "static",
+    "generation": 0,
+    "seed_id": "bird_0004",
+    "task_id": "bird_0004_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 1.2627763412892818
+  },
+  {
+    "arm": "static",
+    "generation": 0,
+    "seed_id": "bird_100003",
+    "task_id": "bird_100003_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 1.2302878238260746
+  },
+  {
+    "arm": "static",
+    "generation": 0,
+    "seed_id": "bird_100005",
+    "task_id": "bird_100005_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 1.561968371272087
+  },
+  {
+    "arm": "static",
+    "generation": 0,
+    "seed_id": "bird_100009",
+    "task_id": "bird_100009_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 1.2081257551908493
+  },
+  {
+    "arm": "static",
+    "generation": 0,
+    "seed_id": "bird_100011",
+    "task_id": "bird_100011_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 1.197158072143793
+  },
+  {
+    "arm": "static",
+    "generation": 0,
+    "seed_id": "bird_200005",
+    "task_id": "bird_200005_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 1.22442876547575
+  },
+  {
+    "arm": "static",
+    "generation": 0,
+    "seed_id": "bird_200009",
+    "task_id": "bird_200009_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 1.2132044695317745
+  },
+  {
+    "arm": "static",
+    "generation": 0,
+    "seed_id": "bird_200011",
+    "task_id": "bird_200011_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 1.6262326836585999
+  },
+  {
+    "arm": "static",
+    "generation": 3,
+    "seed_id": "bird_0004",
+    "task_id": "bird_0004_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 1.2803055942058563
+  },
+  {
+    "arm": "static",
+    "generation": 3,
+    "seed_id": "bird_100003",
+    "task_id": "bird_100003_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 1.2346993051469326
+  },
+  {
+    "arm": "static",
+    "generation": 3,
+    "seed_id": "bird_100005",
+    "task_id": "bird_100005_static_g3_c1",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 70.8069321513176
+  },
+  {
+    "arm": "static",
+    "generation": 3,
+    "seed_id": "bird_100009",
+    "task_id": "bird_100009_g0",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 1.2728037275373936
+  },
+  {
+    "arm": "static",
+    "generation": 3,
+    "seed_id": "bird_100011",
+    "task_id": "bird_100011_static_g3_c2",
+    "passed": false,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 36.76336242631078
+  },
+  {
+    "arm": "static",
+    "generation": 3,
+    "seed_id": "bird_200005",
+    "task_id": "bird_200005_static_g3_c2",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 37.53162432461977
+  },
+  {
+    "arm": "static",
+    "generation": 3,
+    "seed_id": "bird_200009",
+    "task_id": "bird_200009_static_g3_c2",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 34.51757790148258
+  },
+  {
+    "arm": "static",
+    "generation": 3,
+    "seed_id": "bird_200011",
+    "task_id": "bird_200011_static_g3_c1",
+    "passed": true,
+    "error": false,
+    "error_reason": "",
+    "latency_seconds": 25.88785096257925
+  }
+]

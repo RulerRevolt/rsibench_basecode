@@ -25,7 +25,7 @@ def complete(entry):
             "error": "" if content else (error or "empty completion"), "seconds": time.monotonic() - started}
 
 
-def run(root, ssh, workers):
+def run(root, ssh, workers, *, complete_request=complete, allowed_roles=("author", "meta", "solve")):
     request_dir, response_dir = root / "spool/requests", root / "spool/responses"
     queue = (
         "from pathlib import Path\n"
@@ -65,10 +65,10 @@ def run(root, ssh, workers):
                 entry = json.loads(line)
                 identifier, role = entry["id"], entry["role"]
                 fingerprint = hashlib.sha256(f"{role}\n{entry['prompt']}".encode()).hexdigest()
-                if identifier != fingerprint or role not in ("author", "meta", "solve"):
-                    raise ValueError("Unexpected Codex request")
+                if identifier != fingerprint or role not in allowed_roles:
+                    raise ValueError("Unexpected solver request")
                 if identifier not in active.values():
-                    active[pool.submit(complete, entry)] = identifier
+                    active[pool.submit(complete_request, entry)] = identifier
             if not active:
                 time.sleep(4)
                 continue

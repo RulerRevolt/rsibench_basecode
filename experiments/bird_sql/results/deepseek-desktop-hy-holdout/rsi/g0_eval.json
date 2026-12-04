@@ -1,0 +1,346 @@
+{
+  "generation": 0,
+  "arm": "rsi",
+  "ladder": [
+    {
+      "model_id": "qwen",
+      "tier": "strong",
+      "agent": "text"
+    },
+    {
+      "model_id": "hy4-flash",
+      "tier": "weak",
+      "agent": "text"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "bird_0004_g0",
+      "seed_id": "bird_0004",
+      "domain": "bird_sql",
+      "generation": 0,
+      "arm": "seed",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "qwen",
+          "tier": "strong",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 5.734947431832552,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "hy4-flash",
+          "tier": "weak",
+          "agent": "text",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 292.8192152790725,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.0,
+        "fitness": 0.6525,
+        "saturated": false
+      }
+    },
+    {
+      "task_id": "bird_100003_g0",
+      "seed_id": "bird_100003",
+      "domain": "bird_sql",
+      "generation": 0,
+      "arm": "seed",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "qwen",
+          "tier": "strong",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 3.4412996731698513,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "hy4-flash",
+          "tier": "weak",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 562.5181282535195,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 1,
+        "p_strong": 1,
+        "difficulty": 0.0,
+        "slope": 0,
+        "discrimination": 0.0,
+        "fidelity": 1.0,
+        "novelty": 0.0,
+        "fitness": 0.15,
+        "saturated": true
+      }
+    },
+    {
+      "task_id": "bird_100005_g0",
+      "seed_id": "bird_100005",
+      "domain": "bird_sql",
+      "generation": 0,
+      "arm": "seed",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "qwen",
+          "tier": "strong",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 4.62232331931591,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "hy4-flash",
+          "tier": "weak",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 434.0588655471802,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 1,
+        "p_strong": 1,
+        "difficulty": 0.0,
+        "slope": 0,
+        "discrimination": 0.0,
+        "fidelity": 1.0,
+        "novelty": 0.0,
+        "fitness": 0.15,
+        "saturated": true
+      }
+    },
+    {
+      "task_id": "bird_100009_g0",
+      "seed_id": "bird_100009",
+      "domain": "bird_sql",
+      "generation": 0,
+      "arm": "seed",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "qwen",
+          "tier": "strong",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 2.250501338392496,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "hy4-flash",
+          "tier": "weak",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 411.06934225931764,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 1,
+        "p_strong": 1,
+        "difficulty": 0.0,
+        "slope": 0,
+        "discrimination": 0.0,
+        "fidelity": 1.0,
+        "novelty": 0.0,
+        "fitness": 0.15,
+        "saturated": true
+      }
+    },
+    {
+      "task_id": "bird_100011_g0",
+      "seed_id": "bird_100011",
+      "domain": "bird_sql",
+      "generation": 0,
+      "arm": "seed",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "qwen",
+          "tier": "strong",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 2.3822986371815205,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "hy4-flash",
+          "tier": "weak",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 376.96930055320263,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 1,
+        "p_strong": 1,
+        "difficulty": 0.0,
+        "slope": 0,
+        "discrimination": 0.0,
+        "fidelity": 1.0,
+        "novelty": 0.0,
+        "fitness": 0.15,
+        "saturated": true
+      }
+    },
+    {
+      "task_id": "bird_200005_g0",
+      "seed_id": "bird_200005",
+      "domain": "bird_sql",
+      "generation": 0,
+      "arm": "seed",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "qwen",
+          "tier": "strong",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 4.655259191989899,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "hy4-flash",
+          "tier": "weak",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 549.3153954595327,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 1,
+        "p_strong": 1,
+        "difficulty": 0.0,
+        "slope": 0,
+        "discrimination": 0.0,
+        "fidelity": 1.0,
+        "novelty": 0.0,
+        "fitness": 0.15,
+        "saturated": true
+      }
+    },
+    {
+      "task_id": "bird_200009_g0",
+      "seed_id": "bird_200009",
+      "domain": "bird_sql",
+      "generation": 0,
+      "arm": "seed",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "qwen",
+          "tier": "strong",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 2.2668140158057213,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "hy4-flash",
+          "tier": "weak",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 478.1706083230674,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 1,
+        "p_strong": 1,
+        "difficulty": 0.0,
+        "slope": 0,
+        "discrimination": 0.0,
+        "fidelity": 1.0,
+        "novelty": 0.0,
+        "fitness": 0.15,
+        "saturated": true
+      }
+    },
+    {
+      "task_id": "bird_200011_g0",
+      "seed_id": "bird_200011",
+      "domain": "bird_sql",
+      "generation": 0,
+      "arm": "seed",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "qwen",
+          "tier": "strong",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 2.2989305667579174,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "hy4-flash",
+          "tier": "weak",
+          "agent": "text",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 520.2645001411438,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 1,
+        "p_strong": 1,
+        "difficulty": 0.0,
+        "slope": 0,
+        "discrimination": 0.0,
+        "fidelity": 1.0,
+        "novelty": 0.0,
+        "fitness": 0.15,
+        "saturated": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "workbuddy_unique_completions": 40,
+  "workbuddy_credits": 0,
+  "gpt_unique_completions": 20,
+  "locked_artifact_hashes_verified": 224,
+  "qwen_deployment_receipts": {
+    "qwen-2": 21,
+    "qwen-6": 19
+  },
+  "deepseek_author_budget_retries": 2,
+  "deepseek_author_receipts": {
+    "deepseek-h20": 70,
+    "deepseek-sm120-1": 37,
+    "deepseek-sm120-2": 32
+  }
+}

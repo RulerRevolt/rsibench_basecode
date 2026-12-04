@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "parent_version": 1,
+  "global_guardrails": [
+    "Every evolved task MUST preserve valid Harbor format (task.toml, instruction.md, environment/, solution/solve.sh, tests/test.sh).",
+    "solution/solve.sh MUST NEVER read tests/ or write reward.txt directly.",
+    "tests/test.sh MUST write deterministic scalar reward (0.0 or 1.0) to ${VERIFIER_LOG_DIR:-/logs/verifier}/reward.txt.",
+    "Increase reasoning/policy/systems depth rather than prompt length or repetitive mechanical grind.",
+    "Ship at least 2 realistic decoy scripts that fail tests/test.sh, and ensure the parent solve.sh fails the evolved tests/test.sh.",
+    "Do NOT redefine runner-supplied variables such as policy_rows; reference them only. Before finalizing, grep the entire task for any assignment to policy_rows and remove it.",
+    "Both primary and mutation SQLite feeds MUST contain at least one record each. After building each feed, run a SELECT COUNT(*) on every table and fail if any count is zero.",
+    "Primary and mutation feeds MUST share identical column names and declared SQLite types; CAST all derived fields consistently. Run PRAGMA table_info on every table in both feeds and diff the results.",
+    "Every independent data mutation MUST change the authoritative result; verify by running the reference solution against both feeds and asserting the outputs differ.",
+    "Every omitted condition in the reference solution MUST affect the result; test by toggling the condition and confirming output changes. If toggling does not change the output, add a row that makes the condition decisive.",
+    "Changing the approved feed alone MUST change the answer; include a snapshot that isolates this dependency.",
+    "When constructing feeds, every SQL query used to populate a table MUST return a non-empty result set and MUST NOT exceed the row limit; wrap inserts in a check that aborts if the source query returns zero rows.",
+    "The reference solution MUST produce an informative answer (non-empty, non-NULL, and not a trivial constant) on every snapshot; add a guard that fails if any snapshot yields an empty or degenerate result."
+  ],
+  "domains": {
+    "bird_sql": {
+      "operators": [
+        {
+          "name": "null_outer_join_semantics",
+          "weight": 1.3,
+          "description": "Introduce nullable join keys and LEFT JOIN filter placement traps.",
+          "instructions": "Evolve the schema and question so naive INNER JOIN or WHERE-clause filtering on a LEFT JOIN drops valid zero-activity entities; enforce COALESCE and explicit tie-breaking. Ensure both primary and mutation DBs contain non-empty feeds with identical column names and declared SQLite types; CAST derived fields consistently. Verify that changing the approved feed alone changes the answer. Before finalizing, run the reference solution on every snapshot and confirm it returns a non-empty, non-NULL, informative result; if any snapshot yields an empty or degenerate answer, add a row that makes the query produce a meaningful value.",
+          "verifier_pattern": "Test query against both primary and hidden mutation SQLite DBs with NULL edge rows; assert both feeds contain records and that the mutation changes the authoritative result. Also assert the reference solution returns an informative answer on every snapshot."
+        },
+        {
+          "name": "window_tiebreak_ranking",
+          "weight": 1.1,
+          "description": "Require partitioned window functions with deterministic tie-breaking.",
+          "instructions": "Add per-group ranking or rolling-window attribution where ties occur in the primary metric and require secondary deterministic ordering. Ensure both primary and mutation DBs contain non-empty feeds with identical column names and declared SQLite types; CAST derived fields consistently. The independent data mutation MUST change the authoritative result; verify by running the reference solution against both feeds. For every omitted condition, toggle it and confirm the output changes; if not, insert a row that makes the condition decisive.",
+          "verifier_pattern": "Include tied rows in both primary and mutation DBs so naive LIMIT/GROUP BY fails; assert both feeds contain records and that the mutation changes the authoritative result. For each omitted condition, run a snapshot with the condition toggled and assert the output differs."
+        },
+        {
+          "name": "multi_cte_business_exception",
+          "weight": 1.0,
+          "description": "Combine multi-table refunds/adjustments with mutually exclusive business rules.",
+          "instructions": "Add an exception table (e.g., chargebacks, proration credits, excluded test accounts) requiring staged CTE deduplication before aggregation to avoid fan-out double counting. Ensure both primary and mutation DBs contain non-empty feeds with identical column names and declared SQLite types; CAST derived fields consistently. Every omitted condition in the reference solution MUST affect the result; test by toggling the condition and confirming output changes. If toggling does not change the output, add a row that makes the condition decisive. When populating feeds, every source query MUST return a non-empty result set and MUST NOT exceed the row limit; abort if any source query returns zero rows.",
+          "verifier_pattern": "Include duplicate child rows in mutation DB to catch join fan-out inflation; assert both feeds contain records and that each omitted condition affects the result. For each omitted condition, run a snapshot with the condition toggled and assert the output differs."
+        },
+        {
+          "name": "feed_consistency_guard",
+          "weight": 0.7,
+          "description": "Enforce identical schema and non-empty feeds across primary and mutation DBs.",
+          "instructions": "Before finalizing, compare PRAGMA table_info for every table in both primary and mutation DBs; ensure column names and declared types match exactly. Insert at least one row into every table in both feeds. CAST all derived fields to consistent types. Verify that changing the approved feed alone changes the answer. Do NOT redefine runner-supplied variables such as policy_rows; reference them only. When populating feeds, every source query MUST return a non-empty result set and MUST NOT exceed the row limit.",
+          "verifier_pattern": "Run schema diff and row-count checks on both feeds; fail if any table is empty or any column name/type differs; assert that a feed-only mutation changes the authoritative result. Also grep the task for any assignment to policy_rows and fail if found."
+        }
+      ],
+      "difficulty_guidance": "Increase relational reasoning depth (join fan-out, NULL semantics, window partitioning, business-rule precedence) rather than mechanically adding redundant tables or verbose prose. Always verify SQL on BOTH a primary DB and a hidden mutation DB. Ensure both feeds are non-empty, share identical column names and declared SQLite types, and that every mutation and omitted condition demonstrably changes the authoritative result. Before finalizing, run the reference solution on every snapshot and confirm it returns a non-empty, non-NULL, informative answer; if any snapshot yields an empty or degenerate result, add a row that makes the query produce a meaningful value. When populating feeds, every source query MUST return a non-empty result set and MUST NOT exceed the row limit."
+    }
+  },
+  "changelog": "v2: Reweighted null_outer_join_semantics to 1.3 (highest fitness, non-saturated) and window_tiebreak_ranking to 1.1; reduced feed_consistency_guard to 0.7 (often saturated or low fitness). Rewrote operator instructions and verifier_patterns to address recurring evolver_schema failures: policy_rows redefinition, empty feed source queries, non-impactful omitted conditions, and degenerate reference answers. Added global_guardrails for source-query non-emptiness, informative reference answers, and explicit policy_rows grep check."
+}

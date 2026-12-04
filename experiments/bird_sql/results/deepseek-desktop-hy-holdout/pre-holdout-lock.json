@@ -1,0 +1,898 @@
+[
+  {
+    "file": "rsi/g0_eval.json",
+    "sha256": "177f28eb8ced9ed63a2f991bbdc12e6689496285571b04a7e794eb2a6277d155"
+  },
+  {
+    "file": "rsi/g0_selected/bird_0004_g0/instruction.md",
+    "sha256": "d5ecc7cf556061d439ea2970625becd72132e8793dcbf8a5551a3f561f19fb0d"
+  },
+  {
+    "file": "rsi/g0_selected/bird_0004_g0/environment/workspace/schema.sql",
+    "sha256": "cfcc88a42b2d2352e596f6fbe1f23cb1d6711e2c9ec8a7dba07928d687e5d2f8"
+  },
+  {
+    "file": "rsi/g0_selected/bird_0004_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "rsi/g0_selected/bird_0004_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "596a61bba92034f1b9ebba17e66ed25c877a12af2bee87e1c4270b013276f48e"
+  },
+  {
+    "file": "rsi/g0_selected/bird_0004_g0/tests/fixtures/primary.sqlite",
+    "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983"
+  },
+  {
+    "file": "rsi/g0_selected/bird_0004_g0/tests/fixtures/reference.sql",
+    "sha256": "dabed72e65f7b3bc6ad634c1071ce5599bc294e260afbe9cc5b431f2a57a9a5a"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100003_g0/instruction.md",
+    "sha256": "60ffcb0d0b03b237960c78cde12b4b68132bc5ea53fb9cb3e097af06c1ea53e8"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100003_g0/environment/workspace/schema.sql",
+    "sha256": "cfcc88a42b2d2352e596f6fbe1f23cb1d6711e2c9ec8a7dba07928d687e5d2f8"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100003_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100003_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "cbf34bcb813b7d12bd53110178c647933b6ab024f88601cbec6493de8d1d9586"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100003_g0/tests/fixtures/primary.sqlite",
+    "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100003_g0/tests/fixtures/reference.sql",
+    "sha256": "63a6f05c27ef859bc8f7a675a5fbe54619fd8f4847b287c38f4055722eb28dc1"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100005_g0/instruction.md",
+    "sha256": "af19105fe28d0d2491f52c89d8707f2022da58aefcc74774285f1b49e36a8135"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100005_g0/environment/workspace/schema.sql",
+    "sha256": "72adc3ec505fe187188da864fe115d70bdcc15fd3bade9f3ff6518a777719e37"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100005_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100005_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "e361cf61ab3f959d315ff81df3e6219865180bbb2dee9e1d227f46a435184b17"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100005_g0/tests/fixtures/primary.sqlite",
+    "sha256": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100005_g0/tests/fixtures/reference.sql",
+    "sha256": "ea83d65a442eb5b48b15052b0bd84ff85eb28331d9fb70193801745922fdf40d"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100009_g0/instruction.md",
+    "sha256": "e511379914ee7d172508eeb5299d9d30497bd3f8c2728c273224fe2f18f8b25a"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100009_g0/environment/workspace/schema.sql",
+    "sha256": "b78218e3f58679517ebe8cfd9f91355e9dc34f274b89648d7d203009a8f6cd27"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100009_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100009_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "cac7556b8b4297e04037bba4ed2b141460f0f93c1dade3b6a9428f60fb3a9cfc"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100009_g0/tests/fixtures/primary.sqlite",
+    "sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100009_g0/tests/fixtures/reference.sql",
+    "sha256": "595f2b666bc2fccb16afff6b60985f321c39fe64d58e15e4a31a86409e298bb5"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100011_g0/instruction.md",
+    "sha256": "48342f6e345c1b64a1cce685af2e4cfc3b02f0dda1de05727e718c66e9b0daa1"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100011_g0/environment/workspace/schema.sql",
+    "sha256": "cc96b3bac463f77d0330e76ef85da9f3f08b3e4cace258a5c70c67efec7dde44"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100011_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100011_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "c4adcba7b4f27492319836bc5fb136c0e21f5f914991a8391ad5240cc6ed8a7c"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100011_g0/tests/fixtures/primary.sqlite",
+    "sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1"
+  },
+  {
+    "file": "rsi/g0_selected/bird_100011_g0/tests/fixtures/reference.sql",
+    "sha256": "465ceea2b3a9688eb90253daf7ac82837e0a0d91a6bd5fd29297b1b2b6cba0a4"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200005_g0/instruction.md",
+    "sha256": "5e60db7ad0eb78f0216c57125e97ffd4893a81a1a72b9183c3df12a8872a237e"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200005_g0/environment/workspace/schema.sql",
+    "sha256": "72adc3ec505fe187188da864fe115d70bdcc15fd3bade9f3ff6518a777719e37"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200005_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200005_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "e361cf61ab3f959d315ff81df3e6219865180bbb2dee9e1d227f46a435184b17"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200005_g0/tests/fixtures/primary.sqlite",
+    "sha256": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200005_g0/tests/fixtures/reference.sql",
+    "sha256": "415833f3a6047f7a113511ffe41165c998bf49374dc601c15218b453e049f635"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200009_g0/instruction.md",
+    "sha256": "652f20e3a654ef288a4ddf37fde93a0864ca73ae435242b96bb26c8fd9aaf732"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200009_g0/environment/workspace/schema.sql",
+    "sha256": "b78218e3f58679517ebe8cfd9f91355e9dc34f274b89648d7d203009a8f6cd27"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200009_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200009_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "cac7556b8b4297e04037bba4ed2b141460f0f93c1dade3b6a9428f60fb3a9cfc"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200009_g0/tests/fixtures/primary.sqlite",
+    "sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200009_g0/tests/fixtures/reference.sql",
+    "sha256": "ab680fa67761ed8e01067540abd1b57f4300714f09e2340b0341cbd73735bcc2"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200011_g0/instruction.md",
+    "sha256": "47d285553cc8f85b30eb6edcdcda130aa6ec537e36df3f876fdb490d77f553f5"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200011_g0/environment/workspace/schema.sql",
+    "sha256": "cc96b3bac463f77d0330e76ef85da9f3f08b3e4cace258a5c70c67efec7dde44"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200011_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200011_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "c4adcba7b4f27492319836bc5fb136c0e21f5f914991a8391ad5240cc6ed8a7c"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200011_g0/tests/fixtures/primary.sqlite",
+    "sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1"
+  },
+  {
+    "file": "rsi/g0_selected/bird_200011_g0/tests/fixtures/reference.sql",
+    "sha256": "ad8c4880661298faec5237f878d2e11c65722e9c5b54c50c585e4c6484f9f515"
+  },
+  {
+    "file": "rsi/g1_eval.json",
+    "sha256": "4d216dcf99efc3f4be5e879d68fc13b0d94f6a0bd80e440450285907b756d3c3"
+  },
+  {
+    "file": "rsi/g2_eval.json",
+    "sha256": "203eb4d70cac3b1765d801aa939930d256d6896dc911dc90fe9e26ca08d274ed"
+  },
+  {
+    "file": "rsi/g3_eval.json",
+    "sha256": "8c56d60154a213ec0781367fe0404cf099e7b7110c6e9178c76f5697a3e68c3f"
+  },
+  {
+    "file": "rsi/g3_selected/bird_0004_g0/instruction.md",
+    "sha256": "d5ecc7cf556061d439ea2970625becd72132e8793dcbf8a5551a3f561f19fb0d"
+  },
+  {
+    "file": "rsi/g3_selected/bird_0004_g0/environment/workspace/schema.sql",
+    "sha256": "cfcc88a42b2d2352e596f6fbe1f23cb1d6711e2c9ec8a7dba07928d687e5d2f8"
+  },
+  {
+    "file": "rsi/g3_selected/bird_0004_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "rsi/g3_selected/bird_0004_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "596a61bba92034f1b9ebba17e66ed25c877a12af2bee87e1c4270b013276f48e"
+  },
+  {
+    "file": "rsi/g3_selected/bird_0004_g0/tests/fixtures/primary.sqlite",
+    "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983"
+  },
+  {
+    "file": "rsi/g3_selected/bird_0004_g0/tests/fixtures/reference.sql",
+    "sha256": "dabed72e65f7b3bc6ad634c1071ce5599bc294e260afbe9cc5b431f2a57a9a5a"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100003_rsi_g3_c2/instruction.md",
+    "sha256": "b43ab8a41141efcbc84cda1eec5cb990acd51f493885bb3d583afaa2ded647d6"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100003_rsi_g3_c2/environment/workspace/schema.sql",
+    "sha256": "4a2f89ade0d9a244e4edc5e8140898efe469c9feb52a1577a5f3e60838795863"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100003_rsi_g3_c2/tests/fixtures/contract.json",
+    "sha256": "df9a41c1a21b563efc945d7a05959434eaba3ba80be09abd63e8f5c81af2b6ac"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100003_rsi_g3_c2/tests/fixtures/mutation-1.sqlite",
+    "sha256": "b728779eb927107723f3adf4b155463f33b40cf96499fcb51675fcbc56e5a7f4"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100003_rsi_g3_c2/tests/fixtures/mutation-2.sqlite",
+    "sha256": "5c8b289bc2b7368967661978f806e446297970f6fa34036c95f5300343cd8c56"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100003_rsi_g3_c2/tests/fixtures/mutation-3.sqlite",
+    "sha256": "5c7933cb37d57abcd95a57598cc461ab67326c1d24e93ddc9c6dccb7bba87120"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100003_rsi_g3_c2/tests/fixtures/primary.sqlite",
+    "sha256": "fc6d39e77042f289ff11304f88f87fcc25333480061b13487f3574d0040c0d1a"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100003_rsi_g3_c2/tests/fixtures/reference.sql",
+    "sha256": "6b611d9e34861d3bf86a0431792077c3863990e4a82dc14514e004b49e6d23d5"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100005_rsi_g3_c2/instruction.md",
+    "sha256": "216fec7208d63fffdbdf9df0694fd4d0f699d86424b2aafb755ebcd3b9de8094"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100005_rsi_g3_c2/environment/workspace/schema.sql",
+    "sha256": "7d04679a04b1b04a2259335c6794da3bdd8a3f566f81f6fb6a6ed060357e2cc6"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100005_rsi_g3_c2/tests/fixtures/contract.json",
+    "sha256": "df9a41c1a21b563efc945d7a05959434eaba3ba80be09abd63e8f5c81af2b6ac"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100005_rsi_g3_c2/tests/fixtures/mutation-1.sqlite",
+    "sha256": "fdc6871d40f275f710ea9c21733348ade3b61af4f3b0a702ec5413943ac539c3"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100005_rsi_g3_c2/tests/fixtures/mutation-2.sqlite",
+    "sha256": "167e94a5f7b9c4be711cbd6bf5d822ab88d52b3addfdbc369f4012638dd31d8d"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100005_rsi_g3_c2/tests/fixtures/mutation-3.sqlite",
+    "sha256": "b9a3acf4fb1f4d88a540edb6aef0cf7f7e4d3f4ce8ef6f0c86e05677b068a4f0"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100005_rsi_g3_c2/tests/fixtures/primary.sqlite",
+    "sha256": "1c00af418275beafed5a581501ecd41e507511d1701844ac8d1e4dc32b324171"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100005_rsi_g3_c2/tests/fixtures/reference.sql",
+    "sha256": "5d361037e539e5f5cb2f6ecd2bd7ba3c8868b1dc1263dbe58c31ef90f9b7d562"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100009_rsi_g2_c2/instruction.md",
+    "sha256": "310d9021231c1decde41f0b24cbea504c0b125a079de92609d6f52936b7c1c8d"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100009_rsi_g2_c2/environment/workspace/schema.sql",
+    "sha256": "6215ffa0cc19145dd9e4d7583fd34cf1868d23d188565d024b6bdc84252a04e7"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100009_rsi_g2_c2/tests/fixtures/contract.json",
+    "sha256": "df9a41c1a21b563efc945d7a05959434eaba3ba80be09abd63e8f5c81af2b6ac"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100009_rsi_g2_c2/tests/fixtures/mutation-1.sqlite",
+    "sha256": "1558d90a233738da85bae713d3ee3c55a59113fc74bac3a7b7138ed03f6976d9"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100009_rsi_g2_c2/tests/fixtures/mutation-2.sqlite",
+    "sha256": "0b4e7b1eac8e5534dc8e05787b8c218b44f44cdf25fe8fffb35dbd375c863d9f"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100009_rsi_g2_c2/tests/fixtures/mutation-3.sqlite",
+    "sha256": "c73d8056debeae4e97721ead0406ff10c4cb070336ec7ba85fcded1aad5cd326"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100009_rsi_g2_c2/tests/fixtures/primary.sqlite",
+    "sha256": "c78abf47e87ceeb73851d7e93957e96a911001cbf0513c0b7994b43aea5eaf61"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100009_rsi_g2_c2/tests/fixtures/reference.sql",
+    "sha256": "c0cd7afae7301b21159dbb653bbe6875a076484c1b7b294e9f07ec2765273e6d"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100011_rsi_g3_c2/instruction.md",
+    "sha256": "3fd87f5bd6d8ac635a4b8bd494c26ac43e9ec2a023b63f8652bc3928ebc21a2c"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100011_rsi_g3_c2/environment/workspace/schema.sql",
+    "sha256": "9c7c2ca5a866c72b8b6aae6596a15901e43800c64183ca94bd984ea2551be751"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100011_rsi_g3_c2/tests/fixtures/contract.json",
+    "sha256": "df9a41c1a21b563efc945d7a05959434eaba3ba80be09abd63e8f5c81af2b6ac"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100011_rsi_g3_c2/tests/fixtures/mutation-1.sqlite",
+    "sha256": "85392407aee6d5795454d8a28f7008785e88235599e8452670cb9eff9f06a7e5"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100011_rsi_g3_c2/tests/fixtures/mutation-2.sqlite",
+    "sha256": "2d49d8518a5a97b43fe64ce36c838f522a89069bd7012630bd75d2c583a80683"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100011_rsi_g3_c2/tests/fixtures/mutation-3.sqlite",
+    "sha256": "786c94a9e18a3458a680b32344d632578581b8d7ce0dfa674c2e5e83c2a031b7"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100011_rsi_g3_c2/tests/fixtures/primary.sqlite",
+    "sha256": "a2d01700cef570396ff1c959f6cd464823030930faadb5d874a1bc296360cd07"
+  },
+  {
+    "file": "rsi/g3_selected/bird_100011_rsi_g3_c2/tests/fixtures/reference.sql",
+    "sha256": "8d8d722a77c66ef091e79a6eeda7c3fe6e3b5ab4444f67d2e8b32198ff827b3c"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200005_rsi_g3_c2/instruction.md",
+    "sha256": "d773131f9cdbca6bccefef1bec300ef8d9c801a71a2533f76e9dcd1323a7006f"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200005_rsi_g3_c2/environment/workspace/schema.sql",
+    "sha256": "e37ff9e30aea9beb43f3b5ec64fe8c2ce51de5f63e9248707c9beb8e30a95bc0"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200005_rsi_g3_c2/tests/fixtures/contract.json",
+    "sha256": "df9a41c1a21b563efc945d7a05959434eaba3ba80be09abd63e8f5c81af2b6ac"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200005_rsi_g3_c2/tests/fixtures/mutation-1.sqlite",
+    "sha256": "f075c876d5bae3129f652723a5328df9ecfb0cb3cbcf85008699ace398661552"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200005_rsi_g3_c2/tests/fixtures/mutation-2.sqlite",
+    "sha256": "89def59ca2c195ec7519c5d2ef4675126483777c7de9768dcfc5ead9c8db2d8a"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200005_rsi_g3_c2/tests/fixtures/mutation-3.sqlite",
+    "sha256": "c61c03e97501f057ebb6563a3a119e2585d40eff54aa079b55ad8f95badcf709"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200005_rsi_g3_c2/tests/fixtures/primary.sqlite",
+    "sha256": "82b51d39f543eb822d178f0a1f8cacc6cb598d2ac36417fe7d5bbc91e0c40a99"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200005_rsi_g3_c2/tests/fixtures/reference.sql",
+    "sha256": "ddc7ef53111d3e3327835d2ffafc210be700c0eeb9aabf2e62dafaf41afe93d9"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200009_rsi_g3_c2/instruction.md",
+    "sha256": "603bf1f5a7c425f05d2184d91b68f689619bf813bf7e6b2012e7805aed6dd0a8"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200009_rsi_g3_c2/environment/workspace/schema.sql",
+    "sha256": "250736f6ff5b25ead6923f291d6a90e3ec921e43753541958d5dc8220c635dda"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200009_rsi_g3_c2/tests/fixtures/contract.json",
+    "sha256": "cc4ad677236cc2268baf20087f5bc0009ad0cc9952bc66201bd311fb5b4c7310"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200009_rsi_g3_c2/tests/fixtures/mutation-1.sqlite",
+    "sha256": "c3a20a5677bd27e3bc39ebf2f2c8ab9be8c554e9f3ca16185d57d56b771ce58d"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200009_rsi_g3_c2/tests/fixtures/mutation-2.sqlite",
+    "sha256": "5de3675e39cfdaa52c4c6505ae6872a212a63d1280e6a1e2a3c3341795e201bc"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200009_rsi_g3_c2/tests/fixtures/mutation-3.sqlite",
+    "sha256": "127d74294ee43364dd511383b7a2deb2bd4539b6675df70ccd225e176b714e5d"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200009_rsi_g3_c2/tests/fixtures/primary.sqlite",
+    "sha256": "35c46017cccd5c6a6897215f087240b65aec12d6fba1e029647fea35c3a2cc17"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200009_rsi_g3_c2/tests/fixtures/reference.sql",
+    "sha256": "b36e5dfdd35e0bd551d8f4c67e5c5f6485c9bd7c0c31511222b137df7e571e50"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200011_rsi_g3_c2/instruction.md",
+    "sha256": "fe00ae2232c5b36a4c62cdf78145745224e6eb93fcd3319d61bed6a3291bb93a"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200011_rsi_g3_c2/environment/workspace/schema.sql",
+    "sha256": "2986e00191bdceb712e03c99cb6b87789398e372455c46358e1abab43388948b"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200011_rsi_g3_c2/tests/fixtures/contract.json",
+    "sha256": "cc4ad677236cc2268baf20087f5bc0009ad0cc9952bc66201bd311fb5b4c7310"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200011_rsi_g3_c2/tests/fixtures/mutation-1.sqlite",
+    "sha256": "f578d868823f9887c50db6bf8b21ccb66b6aa396899b89f45ec916233f86bab3"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200011_rsi_g3_c2/tests/fixtures/mutation-2.sqlite",
+    "sha256": "ebf2c05e47c83770eeac6d941ad152df2e72d3882987254fba352aa699ea7250"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200011_rsi_g3_c2/tests/fixtures/mutation-3.sqlite",
+    "sha256": "71cd217fb97c3f0e74b9ce550e97b84142f1a225325ea8a6f273931200c01f13"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200011_rsi_g3_c2/tests/fixtures/primary.sqlite",
+    "sha256": "e6fc2e6322f2195f59c8cb6972cf2f8f9956d869fb8f389bb01cd89dd7587085"
+  },
+  {
+    "file": "rsi/g3_selected/bird_200011_rsi_g3_c2/tests/fixtures/reference.sql",
+    "sha256": "7a3df36616987cb733a00225391b6599aee24f33922ae9fca90b8e5cdd284a26"
+  },
+  {
+    "file": "static/g0_eval.json",
+    "sha256": "59be4fa5533f490f97ebfbb1a4ac537f7447fac2eaa9a7ee4b1d7e61921da947"
+  },
+  {
+    "file": "static/g0_selected/bird_0004_g0/instruction.md",
+    "sha256": "d5ecc7cf556061d439ea2970625becd72132e8793dcbf8a5551a3f561f19fb0d"
+  },
+  {
+    "file": "static/g0_selected/bird_0004_g0/environment/workspace/schema.sql",
+    "sha256": "cfcc88a42b2d2352e596f6fbe1f23cb1d6711e2c9ec8a7dba07928d687e5d2f8"
+  },
+  {
+    "file": "static/g0_selected/bird_0004_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "static/g0_selected/bird_0004_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "596a61bba92034f1b9ebba17e66ed25c877a12af2bee87e1c4270b013276f48e"
+  },
+  {
+    "file": "static/g0_selected/bird_0004_g0/tests/fixtures/primary.sqlite",
+    "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983"
+  },
+  {
+    "file": "static/g0_selected/bird_0004_g0/tests/fixtures/reference.sql",
+    "sha256": "dabed72e65f7b3bc6ad634c1071ce5599bc294e260afbe9cc5b431f2a57a9a5a"
+  },
+  {
+    "file": "static/g0_selected/bird_100003_g0/instruction.md",
+    "sha256": "60ffcb0d0b03b237960c78cde12b4b68132bc5ea53fb9cb3e097af06c1ea53e8"
+  },
+  {
+    "file": "static/g0_selected/bird_100003_g0/environment/workspace/schema.sql",
+    "sha256": "cfcc88a42b2d2352e596f6fbe1f23cb1d6711e2c9ec8a7dba07928d687e5d2f8"
+  },
+  {
+    "file": "static/g0_selected/bird_100003_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "static/g0_selected/bird_100003_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "cbf34bcb813b7d12bd53110178c647933b6ab024f88601cbec6493de8d1d9586"
+  },
+  {
+    "file": "static/g0_selected/bird_100003_g0/tests/fixtures/primary.sqlite",
+    "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983"
+  },
+  {
+    "file": "static/g0_selected/bird_100003_g0/tests/fixtures/reference.sql",
+    "sha256": "63a6f05c27ef859bc8f7a675a5fbe54619fd8f4847b287c38f4055722eb28dc1"
+  },
+  {
+    "file": "static/g0_selected/bird_100005_g0/instruction.md",
+    "sha256": "af19105fe28d0d2491f52c89d8707f2022da58aefcc74774285f1b49e36a8135"
+  },
+  {
+    "file": "static/g0_selected/bird_100005_g0/environment/workspace/schema.sql",
+    "sha256": "72adc3ec505fe187188da864fe115d70bdcc15fd3bade9f3ff6518a777719e37"
+  },
+  {
+    "file": "static/g0_selected/bird_100005_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "static/g0_selected/bird_100005_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "e361cf61ab3f959d315ff81df3e6219865180bbb2dee9e1d227f46a435184b17"
+  },
+  {
+    "file": "static/g0_selected/bird_100005_g0/tests/fixtures/primary.sqlite",
+    "sha256": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d"
+  },
+  {
+    "file": "static/g0_selected/bird_100005_g0/tests/fixtures/reference.sql",
+    "sha256": "ea83d65a442eb5b48b15052b0bd84ff85eb28331d9fb70193801745922fdf40d"
+  },
+  {
+    "file": "static/g0_selected/bird_100009_g0/instruction.md",
+    "sha256": "e511379914ee7d172508eeb5299d9d30497bd3f8c2728c273224fe2f18f8b25a"
+  },
+  {
+    "file": "static/g0_selected/bird_100009_g0/environment/workspace/schema.sql",
+    "sha256": "b78218e3f58679517ebe8cfd9f91355e9dc34f274b89648d7d203009a8f6cd27"
+  },
+  {
+    "file": "static/g0_selected/bird_100009_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "static/g0_selected/bird_100009_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "cac7556b8b4297e04037bba4ed2b141460f0f93c1dade3b6a9428f60fb3a9cfc"
+  },
+  {
+    "file": "static/g0_selected/bird_100009_g0/tests/fixtures/primary.sqlite",
+    "sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77"
+  },
+  {
+    "file": "static/g0_selected/bird_100009_g0/tests/fixtures/reference.sql",
+    "sha256": "595f2b666bc2fccb16afff6b60985f321c39fe64d58e15e4a31a86409e298bb5"
+  },
+  {
+    "file": "static/g0_selected/bird_100011_g0/instruction.md",
+    "sha256": "48342f6e345c1b64a1cce685af2e4cfc3b02f0dda1de05727e718c66e9b0daa1"
+  },
+  {
+    "file": "static/g0_selected/bird_100011_g0/environment/workspace/schema.sql",
+    "sha256": "cc96b3bac463f77d0330e76ef85da9f3f08b3e4cace258a5c70c67efec7dde44"
+  },
+  {
+    "file": "static/g0_selected/bird_100011_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "static/g0_selected/bird_100011_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "c4adcba7b4f27492319836bc5fb136c0e21f5f914991a8391ad5240cc6ed8a7c"
+  },
+  {
+    "file": "static/g0_selected/bird_100011_g0/tests/fixtures/primary.sqlite",
+    "sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1"
+  },
+  {
+    "file": "static/g0_selected/bird_100011_g0/tests/fixtures/reference.sql",
+    "sha256": "465ceea2b3a9688eb90253daf7ac82837e0a0d91a6bd5fd29297b1b2b6cba0a4"
+  },
+  {
+    "file": "static/g0_selected/bird_200005_g0/instruction.md",
+    "sha256": "5e60db7ad0eb78f0216c57125e97ffd4893a81a1a72b9183c3df12a8872a237e"
+  },
+  {
+    "file": "static/g0_selected/bird_200005_g0/environment/workspace/schema.sql",
+    "sha256": "72adc3ec505fe187188da864fe115d70bdcc15fd3bade9f3ff6518a777719e37"
+  },
+  {
+    "file": "static/g0_selected/bird_200005_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "static/g0_selected/bird_200005_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "e361cf61ab3f959d315ff81df3e6219865180bbb2dee9e1d227f46a435184b17"
+  },
+  {
+    "file": "static/g0_selected/bird_200005_g0/tests/fixtures/primary.sqlite",
+    "sha256": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d"
+  },
+  {
+    "file": "static/g0_selected/bird_200005_g0/tests/fixtures/reference.sql",
+    "sha256": "415833f3a6047f7a113511ffe41165c998bf49374dc601c15218b453e049f635"
+  },
+  {
+    "file": "static/g0_selected/bird_200009_g0/instruction.md",
+    "sha256": "652f20e3a654ef288a4ddf37fde93a0864ca73ae435242b96bb26c8fd9aaf732"
+  },
+  {
+    "file": "static/g0_selected/bird_200009_g0/environment/workspace/schema.sql",
+    "sha256": "b78218e3f58679517ebe8cfd9f91355e9dc34f274b89648d7d203009a8f6cd27"
+  },
+  {
+    "file": "static/g0_selected/bird_200009_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "static/g0_selected/bird_200009_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "cac7556b8b4297e04037bba4ed2b141460f0f93c1dade3b6a9428f60fb3a9cfc"
+  },
+  {
+    "file": "static/g0_selected/bird_200009_g0/tests/fixtures/primary.sqlite",
+    "sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77"
+  },
+  {
+    "file": "static/g0_selected/bird_200009_g0/tests/fixtures/reference.sql",
+    "sha256": "ab680fa67761ed8e01067540abd1b57f4300714f09e2340b0341cbd73735bcc2"
+  },
+  {
+    "file": "static/g0_selected/bird_200011_g0/instruction.md",
+    "sha256": "47d285553cc8f85b30eb6edcdcda130aa6ec537e36df3f876fdb490d77f553f5"
+  },
+  {
+    "file": "static/g0_selected/bird_200011_g0/environment/workspace/schema.sql",
+    "sha256": "cc96b3bac463f77d0330e76ef85da9f3f08b3e4cace258a5c70c67efec7dde44"
+  },
+  {
+    "file": "static/g0_selected/bird_200011_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "static/g0_selected/bird_200011_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "c4adcba7b4f27492319836bc5fb136c0e21f5f914991a8391ad5240cc6ed8a7c"
+  },
+  {
+    "file": "static/g0_selected/bird_200011_g0/tests/fixtures/primary.sqlite",
+    "sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1"
+  },
+  {
+    "file": "static/g0_selected/bird_200011_g0/tests/fixtures/reference.sql",
+    "sha256": "ad8c4880661298faec5237f878d2e11c65722e9c5b54c50c585e4c6484f9f515"
+  },
+  {
+    "file": "static/g1_eval.json",
+    "sha256": "545f77a465f1c90efc6b48c7e92e90432c7e7b50ebf8a831a546a466a562dda2"
+  },
+  {
+    "file": "static/g2_eval.json",
+    "sha256": "84634e589ab879a50168007127180818fb86eb806ed22c76e2a0b36935951923"
+  },
+  {
+    "file": "static/g3_eval.json",
+    "sha256": "d6b4dc8d657cb32b8e52bf7bd3bec2379af14d5811d2fc5b9d8db5ab36041dd7"
+  },
+  {
+    "file": "static/g3_selected/bird_0004_g0/instruction.md",
+    "sha256": "d5ecc7cf556061d439ea2970625becd72132e8793dcbf8a5551a3f561f19fb0d"
+  },
+  {
+    "file": "static/g3_selected/bird_0004_g0/environment/workspace/schema.sql",
+    "sha256": "cfcc88a42b2d2352e596f6fbe1f23cb1d6711e2c9ec8a7dba07928d687e5d2f8"
+  },
+  {
+    "file": "static/g3_selected/bird_0004_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "static/g3_selected/bird_0004_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "596a61bba92034f1b9ebba17e66ed25c877a12af2bee87e1c4270b013276f48e"
+  },
+  {
+    "file": "static/g3_selected/bird_0004_g0/tests/fixtures/primary.sqlite",
+    "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983"
+  },
+  {
+    "file": "static/g3_selected/bird_0004_g0/tests/fixtures/reference.sql",
+    "sha256": "dabed72e65f7b3bc6ad634c1071ce5599bc294e260afbe9cc5b431f2a57a9a5a"
+  },
+  {
+    "file": "static/g3_selected/bird_100003_g0/instruction.md",
+    "sha256": "60ffcb0d0b03b237960c78cde12b4b68132bc5ea53fb9cb3e097af06c1ea53e8"
+  },
+  {
+    "file": "static/g3_selected/bird_100003_g0/environment/workspace/schema.sql",
+    "sha256": "cfcc88a42b2d2352e596f6fbe1f23cb1d6711e2c9ec8a7dba07928d687e5d2f8"
+  },
+  {
+    "file": "static/g3_selected/bird_100003_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "static/g3_selected/bird_100003_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "cbf34bcb813b7d12bd53110178c647933b6ab024f88601cbec6493de8d1d9586"
+  },
+  {
+    "file": "static/g3_selected/bird_100003_g0/tests/fixtures/primary.sqlite",
+    "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983"
+  },
+  {
+    "file": "static/g3_selected/bird_100003_g0/tests/fixtures/reference.sql",
+    "sha256": "63a6f05c27ef859bc8f7a675a5fbe54619fd8f4847b287c38f4055722eb28dc1"
+  },
+  {
+    "file": "static/g3_selected/bird_100005_static_g3_c1/instruction.md",
+    "sha256": "f33b1e13a200820985dda27980a7e5e08f9cd51064f295f13df1f8c85d87e6ea"
+  },
+  {
+    "file": "static/g3_selected/bird_100005_static_g3_c1/environment/workspace/schema.sql",
+    "sha256": "9150839931e2f57e4b17ef225465e90fbe94984c5fd6eeeac191133eda3c09f2"
+  },
+  {
+    "file": "static/g3_selected/bird_100005_static_g3_c1/tests/fixtures/contract.json",
+    "sha256": "df9a41c1a21b563efc945d7a05959434eaba3ba80be09abd63e8f5c81af2b6ac"
+  },
+  {
+    "file": "static/g3_selected/bird_100005_static_g3_c1/tests/fixtures/mutation-1.sqlite",
+    "sha256": "26c2f760468ab1f8a86e0f7b38dc8dd2a8a770ffbcf5347ad416e517a40f36d7"
+  },
+  {
+    "file": "static/g3_selected/bird_100005_static_g3_c1/tests/fixtures/mutation-2.sqlite",
+    "sha256": "02d59a45060b97098ed7e1dd20f37c0685d561b1b002d6462a610a2204b74206"
+  },
+  {
+    "file": "static/g3_selected/bird_100005_static_g3_c1/tests/fixtures/mutation-3.sqlite",
+    "sha256": "c10b627d336540e1c01c48dace8e09951ff52e2edb1d6e2169885aaa604132b7"
+  },
+  {
+    "file": "static/g3_selected/bird_100005_static_g3_c1/tests/fixtures/primary.sqlite",
+    "sha256": "9375b8cc3444cb9a6c1078ce2331ba7579226b608ffa8f3e5581197605cdcdbf"
+  },
+  {
+    "file": "static/g3_selected/bird_100005_static_g3_c1/tests/fixtures/reference.sql",
+    "sha256": "47beb40eb0c7cea3a89ed6605c119f34aef7f19198c04e7d3153151538694379"
+  },
+  {
+    "file": "static/g3_selected/bird_100009_g0/instruction.md",
+    "sha256": "e511379914ee7d172508eeb5299d9d30497bd3f8c2728c273224fe2f18f8b25a"
+  },
+  {
+    "file": "static/g3_selected/bird_100009_g0/environment/workspace/schema.sql",
+    "sha256": "b78218e3f58679517ebe8cfd9f91355e9dc34f274b89648d7d203009a8f6cd27"
+  },
+  {
+    "file": "static/g3_selected/bird_100009_g0/tests/fixtures/contract.json",
+    "sha256": "8c8beaa8539e2a2a6f326c76b0caf0e5b43b293b4ae374f5c11812d76256ec75"
+  },
+  {
+    "file": "static/g3_selected/bird_100009_g0/tests/fixtures/mutation-1.sqlite",
+    "sha256": "cac7556b8b4297e04037bba4ed2b141460f0f93c1dade3b6a9428f60fb3a9cfc"
+  },
+  {
+    "file": "static/g3_selected/bird_100009_g0/tests/fixtures/primary.sqlite",
+    "sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77"
+  },
+  {
+    "file": "static/g3_selected/bird_100009_g0/tests/fixtures/reference.sql",
+    "sha256": "595f2b666bc2fccb16afff6b60985f321c39fe64d58e15e4a31a86409e298bb5"
+  },
+  {
+    "file": "static/g3_selected/bird_100011_static_g3_c2/instruction.md",
+    "sha256": "be89609dcb74f2c27fa725fbc4e137add4a678fa72a5b34f65c4432ad880cd16"
+  },
+  {
+    "file": "static/g3_selected/bird_100011_static_g3_c2/environment/workspace/schema.sql",
+    "sha256": "e0e7d2f616061423a02cfef8035145649986f32cae2715b5cf9e825b7584dc39"
+  },
+  {
+    "file": "static/g3_selected/bird_100011_static_g3_c2/tests/fixtures/contract.json",
+    "sha256": "df9a41c1a21b563efc945d7a05959434eaba3ba80be09abd63e8f5c81af2b6ac"
+  },
+  {
+    "file": "static/g3_selected/bird_100011_static_g3_c2/tests/fixtures/mutation-1.sqlite",
+    "sha256": "bf0747bef6a9ca274580451c410d68e4a211c8d39c10ce403a33cca212e27ab2"
+  },
+  {
+    "file": "static/g3_selected/bird_100011_static_g3_c2/tests/fixtures/mutation-2.sqlite",
+    "sha256": "9340f948d8489c80af0ab4cd4d27be9b27690ce1c1ebf5535d020cc3590d2725"
+  },
+  {
+    "file": "static/g3_selected/bird_100011_static_g3_c2/tests/fixtures/mutation-3.sqlite",
+    "sha256": "e8dde75345f7442a844c6f89d606ab3381fd327915fed95e8f8e4cbebec0fe89"
+  },
+  {
+    "file": "static/g3_selected/bird_100011_static_g3_c2/tests/fixtures/primary.sqlite",
+    "sha256": "5b40e7a55a5f819369fa78d5ffc8628f43b855ccce6e8a072caa085cc2d93237"
+  },
+  {
+    "file": "static/g3_selected/bird_100011_static_g3_c2/tests/fixtures/reference.sql",
+    "sha256": "459f10048fe27c6c94b0b7128f73496e05ba5202aa45f2c9c0b0ea96b6871972"
+  },
+  {
+    "file": "static/g3_selected/bird_200005_static_g3_c2/instruction.md",
+    "sha256": "871e377e772cecef317ce75650ef553fa79d5e66276a0f6d7f250a6f64592a6f"
+  },
+  {
+    "file": "static/g3_selected/bird_200005_static_g3_c2/environment/workspace/schema.sql",
+    "sha256": "e37ff9e30aea9beb43f3b5ec64fe8c2ce51de5f63e9248707c9beb8e30a95bc0"
+  },
+  {
+    "file": "static/g3_selected/bird_200005_static_g3_c2/tests/fixtures/contract.json",
+    "sha256": "df9a41c1a21b563efc945d7a05959434eaba3ba80be09abd63e8f5c81af2b6ac"
+  },
+  {
+    "file": "static/g3_selected/bird_200005_static_g3_c2/tests/fixtures/mutation-1.sqlite",
+    "sha256": "4ef40ba1a3019fc4b842edf2dc9d97649d94d5a51a24ff053bbf76d52bc225fc"
+  },
+  {
+    "file": "static/g3_selected/bird_200005_static_g3_c2/tests/fixtures/mutation-2.sqlite",
+    "sha256": "d745b9f17b3b1dce7c5c7723e874572a4fe7e545b51b5edceb36fb80767500dd"
+  },
+  {
+    "file": "static/g3_selected/bird_200005_static_g3_c2/tests/fixtures/mutation-3.sqlite",
+    "sha256": "2a157df783523558be718773d852873e9d0caa7d169174a2dd3a4a056bb3c0c7"
+  },
+  {
+    "file": "static/g3_selected/bird_200005_static_g3_c2/tests/fixtures/primary.sqlite",
+    "sha256": "e403826ee110000aed305e63db500efc3c6b5b3909cf57bedb684c0a619c9a69"
+  },
+  {
+    "file": "static/g3_selected/bird_200005_static_g3_c2/tests/fixtures/reference.sql",
+    "sha256": "42ed7b7f92094785e890e3fc3a43c30f873068b9f0fe689645bb7361b6321184"
+  },
+  {
+    "file": "static/g3_selected/bird_200009_static_g3_c2/instruction.md",
+    "sha256": "ca1d47b0eecef6b1959e886d1d58bf96267bd2641c546716c9b92a2167f6c009"
+  },
+  {
+    "file": "static/g3_selected/bird_200009_static_g3_c2/environment/workspace/schema.sql",
+    "sha256": "5fa71c4f2bc8f70474adb37a58260863d6ff562f2618acb9d06813b7fb3e5810"
+  },
+  {
+    "file": "static/g3_selected/bird_200009_static_g3_c2/tests/fixtures/contract.json",
+    "sha256": "df9a41c1a21b563efc945d7a05959434eaba3ba80be09abd63e8f5c81af2b6ac"
+  },
+  {
+    "file": "static/g3_selected/bird_200009_static_g3_c2/tests/fixtures/mutation-1.sqlite",
+    "sha256": "0f677a0e1b081fe28d6951f8d3b97dc03c991651b7cc6708a0586b3aa0eac37c"
+  },
+  {
+    "file": "static/g3_selected/bird_200009_static_g3_c2/tests/fixtures/mutation-2.sqlite",
+    "sha256": "2edf44957232f20a5d1b70cdff36a26231190c5d378cc58941149216589b21c2"
+  },
+  {
+    "file": "static/g3_selected/bird_200009_static_g3_c2/tests/fixtures/mutation-3.sqlite",
+    "sha256": "a3de8371fac77be8d44612f4860305df8cd0b417409bec5facf92c11e35a7fca"
+  },
+  {
+    "file": "static/g3_selected/bird_200009_static_g3_c2/tests/fixtures/primary.sqlite",
+    "sha256": "569eb6bd94fa110f2130327520e5073f665025ff04d4b34c42fa928d2869da18"
+  },
+  {
+    "file": "static/g3_selected/bird_200009_static_g3_c2/tests/fixtures/reference.sql",
+    "sha256": "4a32768ecca9bd5d55f81dc1e408bce7051930b6dace0690704fe64ab12bfb6b"
+  },
+  {
+    "file": "static/g3_selected/bird_200011_static_g3_c1/instruction.md",
+    "sha256": "249eacaf172ab9d6c5a7343ab6ef3f9479a13fa5a7c29ec053d8859b21bc8a2c"
+  },
+  {
+    "file": "static/g3_selected/bird_200011_static_g3_c1/environment/workspace/schema.sql",
+    "sha256": "6ca8cd90b174cd95e0469c13c6d91412b4309f922436cd140a6b27a665fc028d"
+  },
+  {
+    "file": "static/g3_selected/bird_200011_static_g3_c1/tests/fixtures/contract.json",
+    "sha256": "cc4ad677236cc2268baf20087f5bc0009ad0cc9952bc66201bd311fb5b4c7310"
+  },
+  {
+    "file": "static/g3_selected/bird_200011_static_g3_c1/tests/fixtures/mutation-1.sqlite",
+    "sha256": "7bf1f0508e660593fad6fa806181e4908e88ad2c040b99340553e03b34252fd3"
+  },
+  {
+    "file": "static/g3_selected/bird_200011_static_g3_c1/tests/fixtures/mutation-2.sqlite",
+    "sha256": "bb4d8bb5d03708c19ec95e11c7acab017a84a7ab478f65b1086957fb0d18b5fd"
+  },
+  {
+    "file": "static/g3_selected/bird_200011_static_g3_c1/tests/fixtures/mutation-3.sqlite",
+    "sha256": "d0a30c3eb8dab00616a362487371c6f94a1d084ab8f2f997007c7ddefbeb04b1"
+  },
+  {
+    "file": "static/g3_selected/bird_200011_static_g3_c1/tests/fixtures/primary.sqlite",
+    "sha256": "63edc4bc0cc402adcef52a29d6afae81e70876ffcf1583a8936ecd0493912ef0"
+  },
+  {
+    "file": "static/g3_selected/bird_200011_static_g3_c1/tests/fixtures/reference.sql",
+    "sha256": "e24dc80d2bdfeb903bbcc797418a06c1a9844ee200475cab1e4b7341e3015382"
+  }
+]

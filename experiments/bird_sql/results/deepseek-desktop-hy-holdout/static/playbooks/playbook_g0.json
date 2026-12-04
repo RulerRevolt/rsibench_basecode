@@ -1,0 +1,40 @@
+{
+  "version": 0,
+  "parent_version": null,
+  "global_guardrails": [
+    "Every evolved task MUST preserve valid Harbor format (task.toml, instruction.md, environment/, solution/solve.sh, tests/test.sh).",
+    "solution/solve.sh MUST NEVER read tests/ or write reward.txt directly.",
+    "tests/test.sh MUST write deterministic scalar reward (0.0 or 1.0) to ${VERIFIER_LOG_DIR:-/logs/verifier}/reward.txt.",
+    "Increase reasoning/policy/systems depth rather than prompt length or repetitive mechanical grind.",
+    "Ship at least 2 realistic decoy scripts that fail tests/test.sh, and ensure the parent solve.sh fails the evolved tests/test.sh."
+  ],
+  "domains": {
+    "bird_sql": {
+      "operators": [
+        {
+          "name": "null_outer_join_semantics",
+          "weight": 1.0,
+          "description": "Introduce nullable join keys and LEFT JOIN filter placement traps.",
+          "instructions": "Evolve the schema and question so naive INNER JOIN or WHERE-clause filtering on a LEFT JOIN drops valid zero-activity entities; enforce COALESCE and explicit tie-breaking.",
+          "verifier_pattern": "Test query against both primary and hidden mutation SQLite DBs with NULL edge rows."
+        },
+        {
+          "name": "window_tiebreak_ranking",
+          "weight": 1.0,
+          "description": "Require partitioned window functions with deterministic tie-breaking.",
+          "instructions": "Add per-group ranking or rolling-window attribution where ties occur in the primary metric and require secondary deterministic ordering.",
+          "verifier_pattern": "Include tied rows in both primary and mutation DBs so naive LIMIT/GROUP BY fails."
+        },
+        {
+          "name": "multi_cte_business_exception",
+          "weight": 1.0,
+          "description": "Combine multi-table refunds/adjustments with mutually exclusive business rules.",
+          "instructions": "Add an exception table (e.g., chargebacks, proration credits, excluded test accounts) requiring staged CTE deduplication before aggregation to avoid fan-out double counting.",
+          "verifier_pattern": "Include duplicate child rows in mutation DB to catch join fan-out inflation."
+        }
+      ],
+      "difficulty_guidance": "Increase relational reasoning depth (join fan-out, NULL semantics, window partitioning, business-rule precedence) rather than mechanically adding redundant tables or verbose prose. Always verify SQL on BOTH a primary DB and a hidden mutation DB."
+    }
+  },
+  "changelog": "Initial G0 HarborPlaybook generated from registered domain adapters."
+}

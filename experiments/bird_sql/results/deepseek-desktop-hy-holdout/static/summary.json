@@ -1,0 +1,61 @@
+{
+  "arm": "static",
+  "seed": 42,
+  "generations": 3,
+  "ladder": [
+    {
+      "model_id": "qwen",
+      "tier": "strong",
+      "agent": "text"
+    },
+    {
+      "model_id": "hy4-flash",
+      "tier": "weak",
+      "agent": "text"
+    }
+  ],
+  "by_generation": {
+    "g0": {
+      "tasks": 8,
+      "scored": 8,
+      "fallbacks": 0,
+      "evolution_success_rate": 1.0,
+      "mean_fitness": 0.2128,
+      "mean_slope": 0.125,
+      "saturation_rate": 0.875
+    },
+    "g1": {
+      "tasks": 8,
+      "scored": 8,
+      "fallbacks": 5,
+      "evolution_success_rate": 0.375,
+      "mean_fitness": 0.343,
+      "mean_slope": 0,
+      "saturation_rate": 0.5,
+      "candidates_evaluated": 16,
+      "gate_yield": 0.1875
+    },
+    "g2": {
+      "tasks": 8,
+      "scored": 8,
+      "fallbacks": 4,
+      "evolution_success_rate": 0.5,
+      "mean_fitness": 0.2522,
+      "mean_slope": -0.25,
+      "saturation_rate": 0.5,
+      "candidates_evaluated": 16,
+      "gate_yield": 0.375
+    },
+    "g3": {
+      "tasks": 8,
+      "scored": 8,
+      "fallbacks": 3,
+      "evolution_success_rate": 0.625,
+      "mean_fitness": 0.2794,
+      "mean_slope": 0.125,
+      "saturation_rate": 0.75,
+      "candidates_evaluated": 16,
+      "gate_yield": 0.4375
+    }
+  }
+}

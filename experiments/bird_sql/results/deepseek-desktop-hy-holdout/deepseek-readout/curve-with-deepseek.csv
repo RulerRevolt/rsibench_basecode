@@ -1,0 +1,9 @@
+arm,generation,n,qwen_correct,hy4_correct,deepseek_correct,gpt_correct
+rsi,0,8,8,7,7,8
+rsi,1,8,5,5,7,
+rsi,2,8,5,6,5,
+rsi,3,8,6,4,4,5
+static,0,8,8,7,7,8
+static,1,8,5,5,7,
+static,2,8,5,7,7,
+static,3,8,7,6,6,7
