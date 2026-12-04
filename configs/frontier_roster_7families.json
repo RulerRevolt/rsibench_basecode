@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "thinking_policy": "high",
+  "description": "Unified 7-family RSI-Bench frontier roster (all think=high or equivalent).",
+  "models": [
+    {
+      "family": "gpt",
+      "display_name": "GPT-6.2 Sol",
+      "model_spec": "codex/gpt-6.2-sol:high",
+      "evolver_spec": "codex-evolver/gpt-6.2-sol:high",
+      "thinking": "high"
+    },
+    {
+      "family": "claude",
+      "display_name": "Claude Opus 5.5",
+      "model_spec": "claude/claude-opus-5-5:high",
+      "evolver_spec": "claude-evolver/claude-opus-5-5:high",
+      "fallback_spec": "agy/claude-opus-5-5-high",
+      "thinking": "high"
+    },
+    {
+      "family": "qwen",
+      "display_name": "Qwen4 Max",
+      "model_spec": "pai/qwen4-max",
+      "thinking": "high"
+    },
+    {
+      "family": "deepseek",
+      "display_name": "DeepSeek V4.1 Flash",
+      "model_spec": "pai/deepseek-v4.1-flash",
+      "thinking": "high"
+    },
+    {
+      "family": "gemini",
+      "display_name": "Gemini 4 Neon (High)",
+      "model_spec": "agy/gemini-4-neon-high",
+      "thinking": "high"
+    },
+    {
+      "family": "kimi",
+      "display_name": "Kimi K3.1 Pro",
+      "model_spec": "pai/kimi-k3.1-pro",
+      "thinking": "high"
+    },
+    {
+      "family": "glm",
+      "display_name": "GLM 5.3",
+      "model_spec": "pai/glm-5.3",
+      "thinking": "high"
+    }
+  ],
+  "interactive_reasoning_waves": {
+    "wave1": {
+      "weak_models": ["pai/qwen4-max", "pai/deepseek-v4.1-flash"],
+      "strong_models": ["codex/gpt-6.2-sol:high"],
+      "primary_evolver": "codex-evolver/gpt-6.2-sol:high",
+      "primary_held_out": ["claude/claude-opus-5-5:high"],
+      "swap_evolver": "claude-evolver/claude-opus-5-5:high",
+      "swap_held_out": ["codex/gpt-6.2-sol:high"],
+      "frontier_effort": "high"
+    },
+    "wave2_heldout_fill": [
+      "agy/gemini-4-neon-high",
+      "pai/deepseek-v4.1-flash",
+      "pai/kimi-k3.1-pro",
+      "pai/glm-5.3"
+    ]
+  }
+}
