@@ -1,0 +1,23 @@
+{
+  "requested_max_tokens": 200000,
+  "deployments": [
+    {
+      "deployment": "deepseek-h20",
+      "accepted": true,
+      "served_model": "deepseek-v4.1-flash-1017-h20",
+      "finish_reason": "stop"
+    },
+    {
+      "deployment": "deepseek-sm120-1",
+      "accepted": true,
+      "served_model": "deepseek-v4.1-flash-1017-sm120",
+      "finish_reason": "stop"
+    },
+    {
+      "deployment": "deepseek-sm120-2",
+      "accepted": true,
+      "served_model": "deepseek-v4.1-flash-1017-sm120",
+      "finish_reason": "stop"
+    }
+  ]
+}
