@@ -26,4 +26,5 @@ Paste the output of local gate / test validation:
 - [ ] `python -m rsi_harbor validate` passes the 7-stage coupled gate on all starter seeds
 - [ ] **Zero LLM-as-a-Judge:** Verifier (`tests/test.sh`) emits numeric-only `reward.json` (`{"reward": 0.0|1.0}`) and scalar `reward.txt` deterministically
 - [ ] **No Harness Seams:** `solve.sh` never touches `reward.txt`/`TESTS_DIR`; decoys cleanly score `0.0`
+- [ ] **Unified Models:** Any experiment results/reports use the canonical `standard_v1` model IDs from `MODELS.json` / `MODELS.md` (with any `provider_fallback` transparently logged)
 - [ ] No `.env`, API keys, large raw `runs/` logs, or local absolute paths committed

@@ -49,6 +49,7 @@ Welcome! RSI-Bench is organized into **two clean repositories** so collaborators
 ---
 
 ## Non-Negotiable Fairness & Hygiene Standards
+- **Unified Model Lineup:** All runs submitted to the paper or leaderboard must use the pinned `standard_v1` model IDs and inference settings in [MODELS.md](MODELS.md) / [MODELS.json](MODELS.json) (`python -m rsi_harbor.models --format flags`). Never log vague aliases or silently swap models.
 - **Zero LLM-as-a-Judge:** All benchmark verifiers must be deterministic executable programs/kernels/assertions.
 - **Zero Harness Seams:** Every candidate must pass the 7-stage End-to-End Harness-Coupled Gate.
 - **Zero Fabricated Metrics:** Never hand-edit `benchmarks.json` numbers—always generate them with `sync_run.py`.

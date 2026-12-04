@@ -26,8 +26,8 @@ Every collaborator owning a benchmark vertical (e.g., `bird_sql`, `ops_terminal`
 # (Add --allow-verifier-network if upstream TB2 tests install uv/pytest in test.sh)
 ```
 
-### Step 1 — Run the 5 Experimental Arms (Identical Seeds, Ladder & Random Seed)
-Run the exact same command for `ARM` in `rsi`, `static`, `naive`, `perturbation`, `best_of_n` (use `--no-adaptive` when you want strictly matched candidate budgets across all 5 arms):
+### Step 1 — Run the 5 Experimental Arms (Unified `standard_v1` Models, Identical Seeds & Random Seed)
+All verticals **MUST** use the canonical model lineup from **[MODELS.md](MODELS.md)** / **[MODELS.json](MODELS.json)** (run `.venv/bin/python -m rsi_harbor.models --profile standard_v1 --format flags` to verify). Run the exact same command for `ARM` in `rsi`, `static`, `naive`, `perturbation`, `best_of_n` (use `--no-adaptive` when you want strictly matched candidate budgets across all 5 arms):
 ```bash
 for ARM in rsi static naive perturbation best_of_n; do
   .venv/bin/python -m rsi_harbor run \
@@ -37,21 +37,21 @@ for ARM in rsi static naive perturbation best_of_n; do
     --backend harbor-cli \
     --env-type docker \
     --agent codex \
-    --evolver-model <EVOLVER_MODEL> \
-    --meta-model <META_MODEL> \
-    --weak-models <WEAK_1> <WEAK_2> \
-    --strong-models <STRONG_1> <STRONG_2> \
-    --held-out-models <HELD_OUT_1> <HELD_OUT_2> \
+    --evolver-model codex-evolver/gpt-6.2-sol:medium \
+    --meta-model codex-evolver/gpt-6.2-sol:medium \
+    --weak-models deepseek-v4.1-flash qwen3.8-27b \
+    --strong-models deepseek-v4-pro qwen4-max \
+    --held-out-models codex/gpt-6.2-sol claude/claude-opus-5-5 \
     --generations 3 \
     --candidates-per-seed 2 \
     --seed 42 \
     --keep-jobs
 done
 ```
-*(If a run is interrupted, rerun the exact same command with `--resume`.)*
+*(If a run is interrupted, rerun the exact same command with `--resume`. For Week-1 quick pilots, you may use `pilot_fast` from `MODELS.json` with only `codex/gpt-6.2-sol` in `--held-out-models`.)*
 
 ### Step 2 — Cross-Family Evolver Swap (Self-Bias Check, `rsi` Arm Only)
-Swap `--evolver-model` / `--meta-model` to a **second model family** (e.g., Claude instead of GPT, or vice versa) on the same G0 seeds (`--outdir runs/<bench>/exp_rsi_swap_s42`) to verify model rankings remain consistent across evolver families.
+Swap `--evolver-model` / `--meta-model` to the canonical second family **`claude-evolver/claude-opus-5-5:medium`** (print flags with `.venv/bin/python -m rsi_harbor.models --swap --format flags`) on the same G0 seeds (`--outdir runs/<bench>/exp_rsi_swap_s42`) to verify model rankings remain consistent across evolver families. *(If native `claude` CLI quota is exhausted, record `provider_fallback: agy/claude-opus-5-5-high` per `MODELS.md`.)*
 
 ### Step 3 — Export & Cross-Score Double-Blind Human Audit
 ```bash
@@ -99,11 +99,11 @@ runs/<bench>/
 - **Owner:** <Name>
 - **Domain / Upstream Source:** `<domain>` (`<upstream repo/version>`, `<N>` G0 seeds)
 - **Backend & Agent:** `harbor-cli` (`docker` / `daytona`), agent=`<agent>`
-- **Models:**
-  - Evolver / Meta-Evolver: `<model_id>` (Swap family: `<swap_model_id>`)
-  - Weak Tier: `<m1>`, `<m2>`
-  - Strong Tier: `<m3>`, `<m4>`
-  - Held-Out Panel: `<h1..hk>`
+- **Models (`MODELS.json` profile: `standard_v1`):**
+  - Evolver / Meta-Evolver: `codex-evolver/gpt-6.2-sol:medium` (Swap family: `claude-evolver/claude-opus-5-5:medium`)
+  - Weak Tier: `deepseek-v4.1-flash`, `qwen3.8-27b`
+  - Strong Tier: `deepseek-v4-pro`, `qwen4-max`
+  - Held-Out Core Panel: `codex/gpt-6.2-sol`, `claude/claude-opus-5-5` *(note any `provider_fallback` or optional extended models)*
 - **Seeds & Budget:** `<N>` seeds × `<G>` gens × `<C>` candidates (`--seed 42`, repeats: `3` seeds for full run)
 
 ---
@@ -129,12 +129,12 @@ runs/<bench>/
 
 | Model | Tier | G0 Pass Rate | RSI G3 Pass Rate | Static G3 Pass Rate | RSI Swap G3 Pass Rate | Latency Shift (G0 → G3) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `<weak_1>` | Weak | | | | | |
-| `<weak_2>` | Weak | | | | | |
-| `<strong_1>` | Strong | | | | | |
-| `<strong_2>` | Strong | | | | | |
-| `<held_out_1>` | Held-Out | | | | | |
-| `<held_out_2>` | Held-Out | | | | | |
+| `deepseek-v4.1-flash` | Weak | | | | | |
+| `qwen3.8-27b` | Weak | | | | | |
+| `deepseek-v4-pro` | Strong | | | | | |
+| `qwen4-max` | Strong | | | | | |
+| `codex/gpt-6.2-sol` | Held-Out | | | | | |
+| `claude/claude-opus-5-5` | Held-Out | | | | | |
 
 - **Monotonic ranking preserved?** Yes / No
 - **Cross-family Evolver Swap agreement (Kendall $\tau$ / Spearman $\rho$):** `<value>` (Does either evolver family favor its own models?)

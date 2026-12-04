@@ -52,7 +52,9 @@ Every G0 seed and evolved G(t) task is materialized atomically as a standard Har
 ```
 
 ### Real Containerized Evolution with Harbor CLI (Docker / Daytona / Modal)
-> **Security Note:** `LocalSandboxBackend` is a lightweight subprocess runner for trusted fixtures and `--mock` tests only—it does NOT provide OS container isolation. All non-mock agent runs require `--backend harbor-cli` (`uv tool install harbor`, Python ≥ 3.12) and explicit `--weak-models` + `--strong-models`:
+> **Security Note:** `LocalSandboxBackend` is a lightweight subprocess runner for trusted fixtures and `--mock` tests only—it does NOT provide OS container isolation. All non-mock agent runs require `--backend harbor-cli` (`uv tool install harbor`, Python ≥ 3.12) and explicit `--weak-models` + `--strong-models`.
+>
+> **Unified Model Lineup:** Always use the canonical `standard_v1` models defined in **[MODELS.md](MODELS.md)** / **[MODELS.json](MODELS.json)** (inspect or print flags with `.venv/bin/python -m rsi_harbor.models --format flags`):
 
 ```bash
 .venv/bin/python -m rsi_harbor run \
@@ -64,9 +66,9 @@ Every G0 seed and evolved G(t) task is materialized atomically as a standard Har
   --agent codex \
   --evolver-model codex-evolver/gpt-6.2-sol:medium \
   --meta-model codex-evolver/gpt-6.2-sol:medium \
-  --weak-models openai/gpt-4.1-mini anthropic/claude-3-5-haiku \
-  --strong-models openai/gpt-5.2 anthropic/claude-sonnet-4 \
-  --held-out-models google/gemini-2.5-pro \
+  --weak-models deepseek-v4.1-flash qwen3.8-27b \
+  --strong-models deepseek-v4-pro qwen4-max \
+  --held-out-models codex/gpt-6.2-sol claude/claude-opus-5-5 \
   --generations 3 \
   --candidates-per-seed 2 \
   --keep-jobs
