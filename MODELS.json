@@ -3,25 +3,26 @@
   "updated": "2026-12-04",
   "default_profile": "standard_v1",
   "protocol_invariants": {
+    "thinking_effort": "high",
     "temperature": 0.0,
     "eval_max_tokens": 8192,
     "evolution_max_tokens": 8192,
-    "frontier_effort": "medium",
+    "frontier_effort": "high",
     "generations_full": 3,
     "generations_pilot": 2,
     "candidates_per_seed": 2,
     "max_repairs": 1,
     "default_seed": 42,
     "full_run_seeds": [42, 43, 44],
-    "thinking_policy": "Default thinking ON for standard_v1. Never strip or hide ':nothink' / ':budget=<N>' suffixes—always log exact model_id."
+    "thinking_policy": "All 7 canonical models run with thinking/reasoning effort set to HIGH (native thinking ON for PAI models; effort='high' / ':high' for Codex, Claude, Gemini). Never strip ':nothink' / ':budget=<N>' if running non-standard ablations."
   },
   "fallback_policy": {
     "claude/claude-opus-5-5": {
       "fallback_model": "agy/claude-opus-5-5-high",
       "trigger": "ClaudeQuotaExhausted (HTTP 429 / usage limit / credit exhausted after bounded retries)",
-      "logging_requirement": "Must record provider_fallback='agy/claude-opus-5-5-high' in trial metadata. If both native claude CLI and agy fallback exhaust quota, mark remaining Claude trials as quota_stopped without halting Codex/DeepSeek/Qwen."
+      "logging_requirement": "Must record provider_fallback='agy/claude-opus-5-5-high' in trial metadata. If both native claude CLI and agy fallback exhaust quota, mark remaining Claude trials as quota_stopped without halting the other 6 models."
     },
-    "claude-evolver/claude-opus-5-5:medium": {
+    "claude-evolver/claude-opus-5-5:high": {
       "fallback_model": "agy-evolver/claude-opus-5-5-high",
       "trigger": "ClaudeQuotaExhausted on native claude CLI",
       "logging_requirement": "Must record provider_fallback in run metadata; if both exhaust quota, mark swap arm quota_stopped."
@@ -29,48 +30,48 @@
   },
   "profiles": {
     "standard_v1": {
-      "description": "Canonical unified model matrix required for all paper verticals and leaderboard submissions (dual-family PAI ladder + Codex/Claude frontier).",
-      "evolver_model": "codex-evolver/gpt-6.2-sol:medium",
-      "meta_model": "codex-evolver/gpt-6.2-sol:medium",
-      "swap_evolver_model": "claude-evolver/claude-opus-5-5:medium",
-      "swap_meta_model": "claude-evolver/claude-opus-5-5:medium",
+      "description": "Canonical 7-model / 7-family unified matrix (all thinking effort = high) required for all paper verticals and leaderboard submissions.",
+      "thinking_effort": "high",
+      "evolver_model": "codex-evolver/gpt-6.2-sol:high",
+      "meta_model": "codex-evolver/gpt-6.2-sol:high",
+      "swap_evolver_model": "claude-evolver/claude-opus-5-5:high",
+      "swap_meta_model": "claude-evolver/claude-opus-5-5:high",
       "weak_models": [
-        "deepseek-v4.1-flash",
-        "qwen3.8-27b"
+        "deepseek-v4.1-flash"
       ],
       "strong_models": [
-        "deepseek-v4-pro",
-        "qwen4-max"
+        "qwen4-max",
+        "kimi-k3.1-pro",
+        "glm-5.3"
       ],
       "held_out_models": [
         "codex/gpt-6.2-sol",
-        "claude/claude-opus-5-5"
+        "claude/claude-opus-5-5",
+        "gemini/gemini-4-neon"
       ],
-      "optional_extended_held_out": [
-        "gemini/gemini-4-neon",
-        "kimi-k3.1-pro",
-        "glm-5.3"
-      ]
+      "optional_extended_held_out": []
     },
     "pilot_fast": {
-      "description": "Week-1 pilot / Go-No-Go profile using the exact same canonical model IDs as standard_v1 with reduced held-out cost.",
-      "evolver_model": "codex-evolver/gpt-6.2-sol:medium",
-      "meta_model": "codex-evolver/gpt-6.2-sol:medium",
-      "swap_evolver_model": "claude-evolver/claude-opus-5-5:medium",
-      "swap_meta_model": "claude-evolver/claude-opus-5-5:medium",
+      "description": "Week-1 pilot / Go-No-Go profile using the exact same canonical model IDs and high thinking effort with reduced held-out cost.",
+      "thinking_effort": "high",
+      "evolver_model": "codex-evolver/gpt-6.2-sol:high",
+      "meta_model": "codex-evolver/gpt-6.2-sol:high",
+      "swap_evolver_model": "claude-evolver/claude-opus-5-5:high",
+      "swap_meta_model": "claude-evolver/claude-opus-5-5:high",
       "weak_models": [
-        "deepseek-v4.1-flash",
-        "qwen3.8-27b"
+        "deepseek-v4.1-flash"
       ],
       "strong_models": [
-        "deepseek-v4-pro",
-        "qwen4-max"
+        "qwen4-max",
+        "kimi-k3.1-pro",
+        "glm-5.3"
       ],
       "held_out_models": [
         "codex/gpt-6.2-sol"
       ],
       "optional_extended_held_out": [
-        "claude/claude-opus-5-5"
+        "claude/claude-opus-5-5",
+        "gemini/gemini-4-neon"
       ]
     }
   }

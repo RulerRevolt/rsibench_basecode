@@ -37,21 +37,21 @@ for ARM in rsi static naive perturbation best_of_n; do
     --backend harbor-cli \
     --env-type docker \
     --agent codex \
-    --evolver-model codex-evolver/gpt-6.2-sol:medium \
-    --meta-model codex-evolver/gpt-6.2-sol:medium \
-    --weak-models deepseek-v4.1-flash qwen3.8-27b \
-    --strong-models deepseek-v4-pro qwen4-max \
-    --held-out-models codex/gpt-6.2-sol claude/claude-opus-5-5 \
+    --evolver-model codex-evolver/gpt-6.2-sol:high \
+    --meta-model codex-evolver/gpt-6.2-sol:high \
+    --weak-models deepseek-v4.1-flash \
+    --strong-models qwen4-max kimi-k3.1-pro glm-5.3 \
+    --held-out-models codex/gpt-6.2-sol claude/claude-opus-5-5 gemini/gemini-4-neon \
     --generations 3 \
     --candidates-per-seed 2 \
     --seed 42 \
     --keep-jobs
 done
 ```
-*(If a run is interrupted, rerun the exact same command with `--resume`. For Week-1 quick pilots, you may use `pilot_fast` from `MODELS.json` with only `codex/gpt-6.2-sol` in `--held-out-models`.)*
+*(If a run is interrupted, rerun the exact same command with `--resume`. All 7 models run with thinking effort = `high`. For Week-1 quick pilots, you may use `pilot_fast` from `MODELS.json` with only `codex/gpt-6.2-sol` in `--held-out-models`.)*
 
 ### Step 2 — Cross-Family Evolver Swap (Self-Bias Check, `rsi` Arm Only)
-Swap `--evolver-model` / `--meta-model` to the canonical second family **`claude-evolver/claude-opus-5-5:medium`** (print flags with `.venv/bin/python -m rsi_harbor.models --swap --format flags`) on the same G0 seeds (`--outdir runs/<bench>/exp_rsi_swap_s42`) to verify model rankings remain consistent across evolver families. *(If native `claude` CLI quota is exhausted, record `provider_fallback: agy/claude-opus-5-5-high` per `MODELS.md`.)*
+Swap `--evolver-model` / `--meta-model` to the canonical second family **`claude-evolver/claude-opus-5-5:high`** (print flags with `.venv/bin/python -m rsi_harbor.models --swap --format flags`) on the same G0 seeds (`--outdir runs/<bench>/exp_rsi_swap_s42`) to verify model rankings remain consistent across evolver families. *(If native `claude` CLI quota is exhausted, record `provider_fallback: agy/claude-opus-5-5-high` per `MODELS.md`.)*
 
 ### Step 3 — Export & Cross-Score Double-Blind Human Audit
 ```bash
@@ -99,11 +99,11 @@ runs/<bench>/
 - **Owner:** <Name>
 - **Domain / Upstream Source:** `<domain>` (`<upstream repo/version>`, `<N>` G0 seeds)
 - **Backend & Agent:** `harbor-cli` (`docker` / `daytona`), agent=`<agent>`
-- **Models (`MODELS.json` profile: `standard_v1`):**
-  - Evolver / Meta-Evolver: `codex-evolver/gpt-6.2-sol:medium` (Swap family: `claude-evolver/claude-opus-5-5:medium`)
-  - Weak Tier: `deepseek-v4.1-flash`, `qwen3.8-27b`
-  - Strong Tier: `deepseek-v4-pro`, `qwen4-max`
-  - Held-Out Core Panel: `codex/gpt-6.2-sol`, `claude/claude-opus-5-5` *(note any `provider_fallback` or optional extended models)*
+- **Models (`MODELS.json` profile: `standard_v1`, thinking effort = `high`):**
+  - Evolver / Meta-Evolver: `codex-evolver/gpt-6.2-sol:high` (Swap family: `claude-evolver/claude-opus-5-5:high`)
+  - Weak Tier: `deepseek-v4.1-flash`
+  - Strong Tier: `qwen4-max`, `kimi-k3.1-pro`, `glm-5.3`
+  - Held-Out Frontier Panel (`effort=high`): `codex/gpt-6.2-sol`, `claude/claude-opus-5-5`, `gemini/gemini-4-neon` *(note any `provider_fallback`)*
 - **Seeds & Budget:** `<N>` seeds × `<G>` gens × `<C>` candidates (`--seed 42`, repeats: `3` seeds for full run)
 
 ---
@@ -129,12 +129,13 @@ runs/<bench>/
 
 | Model | Tier | G0 Pass Rate | RSI G3 Pass Rate | Static G3 Pass Rate | RSI Swap G3 Pass Rate | Latency Shift (G0 → G3) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `deepseek-v4.1-flash` | Weak | | | | | |
-| `qwen3.8-27b` | Weak | | | | | |
-| `deepseek-v4-pro` | Strong | | | | | |
-| `qwen4-max` | Strong | | | | | |
-| `codex/gpt-6.2-sol` | Held-Out | | | | | |
-| `claude/claude-opus-5-5` | Held-Out | | | | | |
+| `deepseek-v4.1-flash` | Weak (In-Loop) | | | | | |
+| `qwen4-max` | Strong (In-Loop) | | | | | |
+| `kimi-k3.1-pro` | Strong (In-Loop) | | | | | |
+| `glm-5.3` | Strong (In-Loop) | | | | | |
+| `codex/gpt-6.2-sol` | Held-Out (`high`) | | | | | |
+| `claude/claude-opus-5-5` | Held-Out (`high`) | | | | | |
+| `gemini/gemini-4-neon` | Held-Out (`high`) | | | | | |
 
 - **Monotonic ranking preserved?** Yes / No
 - **Cross-family Evolver Swap agreement (Kendall $\tau$ / Spearman $\rho$):** `<value>` (Does either evolver family favor its own models?)

@@ -64,11 +64,11 @@ Every G0 seed and evolved G(t) task is materialized atomically as a standard Har
   --backend harbor-cli \
   --env-type docker \
   --agent codex \
-  --evolver-model codex-evolver/gpt-6.2-sol:medium \
-  --meta-model codex-evolver/gpt-6.2-sol:medium \
-  --weak-models deepseek-v4.1-flash qwen3.8-27b \
-  --strong-models deepseek-v4-pro qwen4-max \
-  --held-out-models codex/gpt-6.2-sol claude/claude-opus-5-5 \
+  --evolver-model codex-evolver/gpt-6.2-sol:high \
+  --meta-model codex-evolver/gpt-6.2-sol:high \
+  --weak-models deepseek-v4.1-flash \
+  --strong-models qwen4-max kimi-k3.1-pro glm-5.3 \
+  --held-out-models codex/gpt-6.2-sol claude/claude-opus-5-5 gemini/gemini-4-neon \
   --generations 3 \
   --candidates-per-seed 2 \
   --keep-jobs

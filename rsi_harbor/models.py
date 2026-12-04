@@ -12,12 +12,14 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODELS_PATH = REPO_ROOT / "MODELS.json"
+_FRONTIER_PREFIXES = ("codex/", "claude/", "gemini/", "agy/")
 
 
 @dataclass(frozen=True)
 class ModelProfile:
     name: str
     description: str
+    thinking_effort: str
     evolver_model: str
     meta_model: str
     swap_evolver_model: str
@@ -27,12 +29,26 @@ class ModelProfile:
     held_out_models: tuple[str, ...]
     optional_extended_held_out: tuple[str, ...] = ()
 
-    def to_cli_args(self, *, swap: bool = False, include_extended_held_out: bool = False) -> list[str]:
+    def _format_held_out(self, model: str, with_effort_suffix: bool) -> str:
+        if with_effort_suffix and model.startswith(_FRONTIER_PREFIXES) and ":" not in model:
+            return f"{model}:{self.thinking_effort}"
+        return model
+
+    def all_core_models(self) -> tuple[str, ...]:
+        return (*self.weak_models, *self.strong_models, *self.held_out_models)
+
+    def to_cli_args(
+        self,
+        *,
+        swap: bool = False,
+        include_extended_held_out: bool = False,
+        with_effort_suffix: bool = False,
+    ) -> list[str]:
         evolver = self.swap_evolver_model if swap else self.evolver_model
         meta = self.swap_meta_model if swap else self.meta_model
-        held_out = list(self.held_out_models)
+        held_out = [self._format_held_out(m, with_effort_suffix) for m in self.held_out_models]
         if include_extended_held_out:
-            held_out.extend(self.optional_extended_held_out)
+            held_out.extend(self._format_held_out(m, with_effort_suffix) for m in self.optional_extended_held_out)
         args = [
             "--evolver-model", evolver,
             "--meta-model", meta,
@@ -43,10 +59,20 @@ class ModelProfile:
             args.extend(["--held-out-models", *held_out])
         return args
 
-    def to_shell_flags(self, *, swap: bool = False, include_extended_held_out: bool = False) -> str:
+    def to_shell_flags(
+        self,
+        *,
+        swap: bool = False,
+        include_extended_held_out: bool = False,
+        with_effort_suffix: bool = False,
+    ) -> str:
         return " ".join(
             shlex.quote(tok)
-            for tok in self.to_cli_args(swap=swap, include_extended_held_out=include_extended_held_out)
+            for tok in self.to_cli_args(
+                swap=swap,
+                include_extended_held_out=include_extended_held_out,
+                with_effort_suffix=with_effort_suffix,
+            )
         )
 
 
@@ -88,9 +114,13 @@ def load_models_registry(path: Path | str = DEFAULT_MODELS_PATH) -> dict[str, An
 def validate_profile(name: str, data: dict[str, Any]) -> ModelProfile:
     if not isinstance(data, dict):
         raise ValueError(f"Profile {name!r} must be a JSON object")
+    effort = _as_nonempty_str(data.get("thinking_effort", "high"), f"{name}.thinking_effort")
+    if effort not in ("low", "medium", "high", "xhigh"):
+        raise ValueError(f"Profile {name!r}: invalid thinking_effort {effort!r}")
     profile = ModelProfile(
         name=name,
         description=_as_nonempty_str(data.get("description"), f"{name}.description"),
+        thinking_effort=effort,
         evolver_model=_as_nonempty_str(data.get("evolver_model"), f"{name}.evolver_model"),
         meta_model=_as_nonempty_str(data.get("meta_model"), f"{name}.meta_model"),
         swap_evolver_model=_as_nonempty_str(data.get("swap_evolver_model"), f"{name}.swap_evolver_model"),
@@ -142,34 +172,50 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--profile", default=None, help="Profile name from MODELS.json (default: default_profile)")
     parser.add_argument("--swap", action="store_true", help="Emit cross-family swap evolver/meta models")
     parser.add_argument("--include-extended", action="store_true", help="Append optional_extended_held_out models")
+    parser.add_argument(
+        "--with-effort-suffix",
+        action="store_true",
+        help="Append ':<thinking_effort>' to frontier held-out model specs (e.g., codex/gpt-6.2-sol:high)",
+    )
     parser.add_argument("--format", choices=("flags", "json", "table"), default="table")
     args = parser.parse_args(argv)
 
     profile = get_model_profile(args.profile)
     if args.format == "flags":
-        print(profile.to_shell_flags(swap=args.swap, include_extended_held_out=args.include_extended))
+        print(
+            profile.to_shell_flags(
+                swap=args.swap,
+                include_extended_held_out=args.include_extended,
+                with_effort_suffix=args.with_effort_suffix,
+            )
+        )
     elif args.format == "json":
+        held = [profile._format_held_out(m, args.with_effort_suffix) for m in profile.held_out_models]
+        if args.include_extended:
+            held.extend(profile._format_held_out(m, args.with_effort_suffix) for m in profile.optional_extended_held_out)
         payload = {
             "name": profile.name,
             "description": profile.description,
+            "thinking_effort": profile.thinking_effort,
             "evolver_model": profile.swap_evolver_model if args.swap else profile.evolver_model,
             "meta_model": profile.swap_meta_model if args.swap else profile.meta_model,
             "weak_models": list(profile.weak_models),
             "strong_models": list(profile.strong_models),
-            "held_out_models": list(profile.held_out_models)
-            + (list(profile.optional_extended_held_out) if args.include_extended else []),
+            "held_out_models": held,
         }
         print(json.dumps(payload, indent=2))
     else:
         evolver = profile.swap_evolver_model if args.swap else profile.evolver_model
         meta = profile.swap_meta_model if args.swap else profile.meta_model
+        held = [profile._format_held_out(m, args.with_effort_suffix) for m in profile.held_out_models]
         print(f"Profile      : {profile.name}{' (cross-family swap)' if args.swap else ''}")
         print(f"Description  : {profile.description}")
+        print(f"Think Effort : {profile.thinking_effort}")
         print(f"Evolver      : {evolver}")
         print(f"Meta-Evolver : {meta}")
         print(f"Weak Tier    : {', '.join(profile.weak_models)}")
         print(f"Strong Tier  : {', '.join(profile.strong_models)}")
-        print(f"Held-Out     : {', '.join(profile.held_out_models)}")
+        print(f"Held-Out     : {', '.join(held)}")
         if profile.optional_extended_held_out:
             print(f"Extended Opt : {', '.join(profile.optional_extended_held_out)}")
     return 0
