@@ -1,0 +1,978 @@
+{
+  "generation": 1,
+  "arm": "rsi",
+  "summary": {
+    "tasks": 18,
+    "scored": 18,
+    "fallbacks": 0,
+    "evolution_success_rate": 1.0,
+    "mean_fitness": 0.669,
+    "mean_slope": 0.8056,
+    "saturation_rate": 0.0,
+    "candidates_evaluated": 20,
+    "gate_yield": 1.0,
+    "frontier_break_count": 2,
+    "frontier_break_rate": 0.1111
+  },
+  "tasks": [
+    {
+      "task_id": "arc_agi2_25d8a9c8_rsi_g1_c2",
+      "seed_id": "arc_agi2_25d8a9c8",
+      "domain": "arc_agi2",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "conditional_color_or_topology_gate",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 600.1884,
+          "error": false,
+          "error_reason": "",
+          "finish_reason": "agent_timeout"
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 215.2442,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 61.0272,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 0,
+        "difficulty": 0.65,
+        "slope": 0,
+        "discrimination": 0.3,
+        "fidelity": 1.0,
+        "novelty": 0.33333333333333337,
+        "fitness": 0.5967,
+        "saturated": false
+      },
+      "frontier_break": true
+    },
+    {
+      "task_id": "arc_agi2_44f52bb0_rsi_g1_c1",
+      "seed_id": "arc_agi2_44f52bb0",
+      "domain": "arc_agi2",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "conditional_color_or_topology_gate",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 600.1252,
+          "error": false,
+          "error_reason": "",
+          "finish_reason": "agent_timeout"
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 384.5604,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 37.9442,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 0,
+        "difficulty": 0.65,
+        "slope": 0,
+        "discrimination": 0.3,
+        "fidelity": 1.0,
+        "novelty": 0.38983050847457623,
+        "fitness": 0.5995,
+        "saturated": false
+      },
+      "frontier_break": true
+    },
+    {
+      "task_id": "arc_agi2_49d1d64f_rsi_g1_c1",
+      "seed_id": "arc_agi2_49d1d64f",
+      "domain": "arc_agi2",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "symmetry_or_tiling_generalization",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 600.1087,
+          "error": false,
+          "error_reason": "",
+          "finish_reason": "agent_timeout"
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 550.7595,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 40.9137,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.27586206896551724,
+        "fitness": 0.6800862068965516,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "arc_agi2_9565186b_rsi_g1_c1",
+      "seed_id": "arc_agi2_9565186b",
+      "domain": "arc_agi2",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "compositional_rule_chaining",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 168.6799,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 224.3716,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 45.6106,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.2586206896551724,
+        "fitness": 0.6783620689655172,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "arc_agi2_a79310a0_rsi_g1_c1",
+      "seed_id": "arc_agi2_a79310a0",
+      "domain": "arc_agi2",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "compositional_rule_chaining",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 67.9369,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 86.039,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 53.5024,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0.5,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 0.5,
+        "discrimination": 0.6666666666666666,
+        "fidelity": 1.0,
+        "novelty": 0.39830508474576276,
+        "fitness": 0.5923305084745762,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "arc_agi2_d037b0a7_rsi_g1_c1",
+      "seed_id": "arc_agi2_d037b0a7",
+      "domain": "arc_agi2",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "conditional_color_or_topology_gate",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 288.1757,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 517.3579,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 47.0802,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0.5,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 0.5,
+        "discrimination": 0.6666666666666666,
+        "fidelity": 1.0,
+        "novelty": 0.2831858407079646,
+        "fitness": 0.5808185840707965,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "interactive_world_01_rsi_g1_c1",
+      "seed_id": "interactive_world_01",
+      "domain": "interactive_world",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "enforce_subgoal_ordering_deadlock",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 750.906,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 53.4037,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 266.5053,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.4613180515759312,
+        "fitness": 0.698631805157593,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "interactive_world_02_rsi_g1_c1",
+      "seed_id": "interactive_world_02",
+      "domain": "interactive_world",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "introduce_delayed_or_reversible_trigger",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 900.1511,
+          "error": false,
+          "error_reason": "",
+          "finish_reason": "agent_timeout"
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 135.2454,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 278.5693,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.4192634560906515,
+        "fitness": 0.6944263456090651,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "interactive_world_03_rsi_g1_c1",
+      "seed_id": "interactive_world_03",
+      "domain": "interactive_world",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "enforce_subgoal_ordering_deadlock",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 900.2033,
+          "error": false,
+          "error_reason": "",
+          "finish_reason": "agent_timeout"
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 70.0721,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 266.3037,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.49570200573065903,
+        "fitness": 0.7020702005730659,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "interactive_world_06_rsi_g1_c1",
+      "seed_id": "interactive_world_06",
+      "domain": "interactive_world",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "combine_spatial_and_state_constraint",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 498.9923,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 85.6569,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 308.4605,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.43767313019390586,
+        "fitness": 0.6962673130193906,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "interactive_world_10_rsi_g1_c1",
+      "seed_id": "interactive_world_10",
+      "domain": "interactive_world",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "enforce_subgoal_ordering_deadlock",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 677.2811,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 59.3509,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 421.827,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.4463276836158192,
+        "fitness": 0.6971327683615819,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "interactive_world_11_rsi_g1_c1",
+      "seed_id": "interactive_world_11",
+      "domain": "interactive_world",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "rebind_symbol_semantics",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 695.1066,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 80.6949,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 306.108,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.47875354107648727,
+        "fitness": 0.7003753541076487,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "reasoning_gym_game_of_life_rsi_g1_c1",
+      "seed_id": "reasoning_gym_game_of_life",
+      "domain": "reasoning_gym",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "interacting_constraints",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 75.3596,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 51.7202,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 188.574,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.36111111111111116,
+        "fitness": 0.6886111111111111,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "reasoning_gym_jugs_rsi_g1_c1",
+      "seed_id": "reasoning_gym_jugs",
+      "domain": "reasoning_gym",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "add_search_state",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 49.8048,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 23.3145,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 163.6533,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.3873873873873874,
+        "fitness": 0.6912387387387388,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "reasoning_gym_mini_sudoku_rsi_g1_c1",
+      "seed_id": "reasoning_gym_mini_sudoku",
+      "domain": "reasoning_gym",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "compose_transitions",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 48.8954,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 34.1665,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 91.756,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.5161290322580645,
+        "fitness": 0.7041129032258064,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "reasoning_gym_n_queens_rsi_g1_c1",
+      "seed_id": "reasoning_gym_n_queens",
+      "domain": "reasoning_gym",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "compose_transitions",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 53.3425,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 34.923,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 78.9049,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.6094674556213018,
+        "fitness": 0.7134467455621302,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "reasoning_gym_rotten_oranges_rsi_g1_c1",
+      "seed_id": "reasoning_gym_rotten_oranges",
+      "domain": "reasoning_gym",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "add_search_state",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 69.4839,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 18.9279,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 80.4869,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0.5,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 0.5,
+        "discrimination": 0.6666666666666666,
+        "fidelity": 1.0,
+        "novelty": 0.6143790849673203,
+        "fitness": 0.613937908496732,
+        "saturated": false
+      },
+      "frontier_break": false
+    },
+    {
+      "task_id": "reasoning_gym_shortest_path_rsi_g1_c1",
+      "seed_id": "reasoning_gym_shortest_path",
+      "domain": "reasoning_gym",
+      "generation": 1,
+      "arm": "rsi",
+      "operator_used": "nested_logical_deduction",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 35.9667,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm",
+          "reward": 0.0,
+          "passed": false,
+          "latency_seconds": 15.0236,
+          "error": false,
+          "error_reason": ""
+        },
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm",
+          "reward": 1.0,
+          "passed": true,
+          "latency_seconds": 110.188,
+          "error": false,
+          "error_reason": ""
+        }
+      ],
+      "metrics": {
+        "p_weak": 0,
+        "p_strong": 1,
+        "difficulty": 0.45,
+        "slope": 1,
+        "discrimination": 1.0,
+        "fidelity": 1.0,
+        "novelty": 0.6182795698924731,
+        "fitness": 0.7143279569892473,
+        "saturated": false
+      },
+      "frontier_break": false
+    }
+  ]
+}

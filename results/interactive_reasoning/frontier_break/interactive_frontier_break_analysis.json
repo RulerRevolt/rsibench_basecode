@@ -1,0 +1,874 @@
+{
+  "experiment_commit": "1b2ff5375a63a34880fccb3e22a1200786e57382",
+  "frontier_break_max_fraction": 0.35,
+  "frontier_break_run_wall_elapsed": "5:01:21",
+  "family_models": {
+    "GPT-6.2 Sol": "codex/gpt-6.2-sol:high",
+    "Claude Opus 5.5": "claude/claude-opus-5-5:high",
+    "Kimi K3.1 Pro": "pai/kimi-k3.1-pro",
+    "Qwen4 Max": "pai/qwen4-max",
+    "DeepSeek V4.1 Flash": "pai/deepseek-v4.1-flash",
+    "GLM 5.3": "pai/glm-5.3"
+  },
+  "arms": {
+    "standard": {
+      "by_generation": {
+        "g0": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 0,
+          "evolution_success_rate": 1.0,
+          "mean_fitness": 0.3513,
+          "mean_slope": 0.25,
+          "saturation_rate": 0.5
+        },
+        "g1": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 0,
+          "evolution_success_rate": 1.0,
+          "mean_fitness": 0.6692,
+          "mean_slope": 0.8611,
+          "saturation_rate": 0.0,
+          "candidates_evaluated": 22,
+          "gate_yield": 1.0
+        },
+        "g2": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 2,
+          "evolution_success_rate": 0.8889,
+          "mean_fitness": 0.5724,
+          "mean_slope": 0.6944,
+          "saturation_rate": 0.1111,
+          "candidates_evaluated": 24,
+          "gate_yield": 0.875
+        },
+        "g3": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 2,
+          "evolution_success_rate": 0.8889,
+          "mean_fitness": 0.6185,
+          "mean_slope": 0.8056,
+          "saturation_rate": 0.0,
+          "candidates_evaluated": 21,
+          "gate_yield": 1.0
+        }
+      },
+      "families": {
+        "codex/gpt-6.2-sol:high": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0,
+          "mean_latency_s": 142.829,
+          "median_latency_s": 126.085,
+          "latency_n": 18,
+          "provider_fallback_trials": 0,
+          "agent_timeout_rows": 0,
+          "clean_retry_replacements": 0,
+          "per_domain": {
+            "arc_agi2": {
+              "passed": 6,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 1.0
+            },
+            "interactive_world": {
+              "passed": 6,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 1.0
+            },
+            "reasoning_gym": {
+              "passed": 6,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 1.0
+            }
+          }
+        },
+        "claude/claude-opus-5-5:high": {
+          "passed": 15,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.8333,
+          "mean_latency_s": 138.584,
+          "median_latency_s": 129.675,
+          "latency_n": 18,
+          "provider_fallback_trials": 0,
+          "agent_timeout_rows": 0,
+          "clean_retry_replacements": 0,
+          "per_domain": {
+            "arc_agi2": {
+              "passed": 5,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.8333
+            },
+            "interactive_world": {
+              "passed": 4,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.6667
+            },
+            "reasoning_gym": {
+              "passed": 6,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 1.0
+            }
+          }
+        },
+        "pai/kimi-k3.1-pro": {
+          "passed": 7,
+          "scored": 17,
+          "errors": 1,
+          "pass_rate": 0.4118,
+          "mean_latency_s": 476.423,
+          "median_latency_s": 538.51,
+          "latency_n": 17,
+          "provider_fallback_trials": 0,
+          "agent_timeout_rows": 7,
+          "clean_retry_replacements": 0,
+          "per_domain": {
+            "arc_agi2": {
+              "passed": 0,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.0
+            },
+            "interactive_world": {
+              "passed": 1,
+              "scored": 5,
+              "errors": 1,
+              "pass_rate": 0.2
+            },
+            "reasoning_gym": {
+              "passed": 6,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 1.0
+            }
+          }
+        },
+        "pai/qwen4-max": {
+          "passed": 5,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.2778,
+          "mean_latency_s": 441.9,
+          "median_latency_s": 568.77,
+          "latency_n": 18,
+          "provider_fallback_trials": 0,
+          "agent_timeout_rows": 5,
+          "clean_retry_replacements": 0,
+          "per_domain": {
+            "arc_agi2": {
+              "passed": 0,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.0
+            },
+            "interactive_world": {
+              "passed": 1,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.1667
+            },
+            "reasoning_gym": {
+              "passed": 4,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.6667
+            }
+          }
+        },
+        "pai/deepseek-v4.1-flash": {
+          "passed": 2,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.1111,
+          "mean_latency_s": 112.014,
+          "median_latency_s": 66.643,
+          "latency_n": 18,
+          "provider_fallback_trials": 0,
+          "agent_timeout_rows": 1,
+          "clean_retry_replacements": 0,
+          "per_domain": {
+            "arc_agi2": {
+              "passed": 1,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.1667
+            },
+            "interactive_world": {
+              "passed": 0,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.0
+            },
+            "reasoning_gym": {
+              "passed": 1,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.1667
+            }
+          }
+        },
+        "pai/glm-5.3": {
+          "passed": 1,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.0556,
+          "mean_latency_s": 238.432,
+          "median_latency_s": 224.998,
+          "latency_n": 18,
+          "provider_fallback_trials": 0,
+          "agent_timeout_rows": 0,
+          "clean_retry_replacements": 0,
+          "per_domain": {
+            "arc_agi2": {
+              "passed": 0,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.0
+            },
+            "interactive_world": {
+              "passed": 0,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.0
+            },
+            "reasoning_gym": {
+              "passed": 1,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.1667
+            }
+          }
+        }
+      },
+      "g3_by_domain": {
+        "arc_agi2": {
+          "tasks": 6,
+          "frontier_break_count": 0,
+          "gate_passed": 8,
+          "gate_candidates": 8,
+          "gpt_passed": 6,
+          "gpt_scored": 6,
+          "mean_slope": 0.9166666666666666,
+          "saturation_rate": 0,
+          "six_family_zero_items": 0,
+          "six_family_passed_cells": 12
+        },
+        "interactive_world": {
+          "tasks": 6,
+          "frontier_break_count": 0,
+          "gate_passed": 6,
+          "gate_candidates": 6,
+          "gpt_passed": 6,
+          "gpt_scored": 6,
+          "mean_slope": 0.9166666666666666,
+          "saturation_rate": 0,
+          "six_family_zero_items": 0,
+          "six_family_passed_cells": 12
+        },
+        "reasoning_gym": {
+          "tasks": 6,
+          "frontier_break_count": 0,
+          "gate_passed": 7,
+          "gate_candidates": 7,
+          "gpt_passed": 6,
+          "gpt_scored": 6,
+          "mean_slope": 0.5833333333333334,
+          "saturation_rate": 0,
+          "six_family_zero_items": 0,
+          "six_family_passed_cells": 24
+        }
+      },
+      "usage_total": {
+        "requests": 383,
+        "responses": 378,
+        "prompt_tokens": 6925015,
+        "completion_tokens": 1544253,
+        "total_tokens": 8469268,
+        "reasoning_tokens": 1284159,
+        "latency_seconds": 18428.334073267877
+      }
+    },
+    "frontier_break": {
+      "by_generation": {
+        "g0": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 0,
+          "evolution_success_rate": 1.0,
+          "mean_fitness": 0.3513,
+          "mean_slope": 0.25,
+          "saturation_rate": 0.5
+        },
+        "g1": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 0,
+          "evolution_success_rate": 1.0,
+          "mean_fitness": 0.669,
+          "mean_slope": 0.8056,
+          "saturation_rate": 0.0,
+          "candidates_evaluated": 20,
+          "gate_yield": 1.0,
+          "frontier_break_count": 2,
+          "frontier_break_rate": 0.1111
+        },
+        "g2": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 1,
+          "evolution_success_rate": 0.9444,
+          "mean_fitness": 0.6122,
+          "mean_slope": 0.7222,
+          "saturation_rate": 0.0,
+          "candidates_evaluated": 26,
+          "gate_yield": 0.8077,
+          "frontier_break_count": 2,
+          "frontier_break_rate": 0.1111
+        },
+        "g3": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 4,
+          "evolution_success_rate": 0.7778,
+          "mean_fitness": 0.5997,
+          "mean_slope": 0.75,
+          "saturation_rate": 0.0556,
+          "candidates_evaluated": 27,
+          "gate_yield": 0.6296,
+          "frontier_break_count": 1,
+          "frontier_break_rate": 0.0556
+        }
+      },
+      "families": {
+        "codex/gpt-6.2-sol:high": {
+          "passed": 17,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.9444,
+          "mean_latency_s": 178.287,
+          "median_latency_s": 125.582,
+          "latency_n": 18,
+          "provider_fallback_trials": 0,
+          "agent_timeout_rows": 0,
+          "clean_retry_replacements": 0,
+          "per_domain": {
+            "arc_agi2": {
+              "passed": 5,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.8333
+            },
+            "interactive_world": {
+              "passed": 6,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 1.0
+            },
+            "reasoning_gym": {
+              "passed": 6,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 1.0
+            }
+          }
+        },
+        "claude/claude-opus-5-5:high": {
+          "passed": 14,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.7778,
+          "mean_latency_s": 158.684,
+          "median_latency_s": 100.13,
+          "latency_n": 18,
+          "provider_fallback_trials": 0,
+          "agent_timeout_rows": 0,
+          "clean_retry_replacements": 1,
+          "per_domain": {
+            "arc_agi2": {
+              "passed": 3,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.5
+            },
+            "interactive_world": {
+              "passed": 5,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.8333
+            },
+            "reasoning_gym": {
+              "passed": 6,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 1.0
+            }
+          }
+        },
+        "pai/kimi-k3.1-pro": {
+          "passed": 10,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.5556,
+          "mean_latency_s": 345.053,
+          "median_latency_s": 304.636,
+          "latency_n": 18,
+          "provider_fallback_trials": 0,
+          "agent_timeout_rows": 2,
+          "clean_retry_replacements": 2,
+          "per_domain": {
+            "arc_agi2": {
+              "passed": 3,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.5
+            },
+            "interactive_world": {
+              "passed": 1,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.1667
+            },
+            "reasoning_gym": {
+              "passed": 6,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 1.0
+            }
+          }
+        },
+        "pai/qwen4-max": {
+          "passed": 4,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.2222,
+          "mean_latency_s": 410.533,
+          "median_latency_s": 375.054,
+          "latency_n": 18,
+          "provider_fallback_trials": 0,
+          "agent_timeout_rows": 7,
+          "clean_retry_replacements": 0,
+          "per_domain": {
+            "arc_agi2": {
+              "passed": 0,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.0
+            },
+            "interactive_world": {
+              "passed": 1,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.1667
+            },
+            "reasoning_gym": {
+              "passed": 3,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.5
+            }
+          }
+        },
+        "pai/deepseek-v4.1-flash": {
+          "passed": 3,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.1667,
+          "mean_latency_s": 169.733,
+          "median_latency_s": 110.65,
+          "latency_n": 18,
+          "provider_fallback_trials": 0,
+          "agent_timeout_rows": 0,
+          "clean_retry_replacements": 0,
+          "per_domain": {
+            "arc_agi2": {
+              "passed": 2,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.3333
+            },
+            "interactive_world": {
+              "passed": 0,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.0
+            },
+            "reasoning_gym": {
+              "passed": 1,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.1667
+            }
+          }
+        },
+        "pai/glm-5.3": {
+          "passed": 0,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.0,
+          "mean_latency_s": 238.635,
+          "median_latency_s": 268.025,
+          "latency_n": 18,
+          "provider_fallback_trials": 0,
+          "agent_timeout_rows": 0,
+          "clean_retry_replacements": 1,
+          "per_domain": {
+            "arc_agi2": {
+              "passed": 0,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.0
+            },
+            "interactive_world": {
+              "passed": 0,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.0
+            },
+            "reasoning_gym": {
+              "passed": 0,
+              "scored": 6,
+              "errors": 0,
+              "pass_rate": 0.0
+            }
+          }
+        }
+      },
+      "g3_by_domain": {
+        "arc_agi2": {
+          "tasks": 6,
+          "frontier_break_count": 1,
+          "gate_passed": 7,
+          "gate_candidates": 7,
+          "gpt_passed": 5,
+          "gpt_scored": 6,
+          "mean_slope": 0.6666666666666666,
+          "saturation_rate": 0,
+          "six_family_zero_items": 1,
+          "six_family_passed_cells": 13
+        },
+        "interactive_world": {
+          "tasks": 6,
+          "frontier_break_count": 0,
+          "gate_passed": 8,
+          "gate_candidates": 9,
+          "gpt_passed": 6,
+          "gpt_scored": 6,
+          "mean_slope": 0.9166666666666666,
+          "saturation_rate": 0,
+          "six_family_zero_items": 0,
+          "six_family_passed_cells": 13
+        },
+        "reasoning_gym": {
+          "tasks": 6,
+          "frontier_break_count": 0,
+          "gate_passed": 2,
+          "gate_candidates": 11,
+          "gpt_passed": 6,
+          "gpt_scored": 6,
+          "mean_slope": 0.6666666666666666,
+          "saturation_rate": 0.16666666666666666,
+          "six_family_zero_items": 0,
+          "six_family_passed_cells": 22
+        }
+      },
+      "usage_total": {
+        "requests": 1296,
+        "responses": 1248,
+        "prompt_tokens": 22040779,
+        "completion_tokens": 5140031,
+        "total_tokens": 27180810,
+        "reasoning_tokens": 4302868,
+        "latency_seconds": 68935.13307511574
+      }
+    }
+  },
+  "tests": [
+    {
+      "comparison": "GPT-6.2 Sol",
+      "n": 18,
+      "mean_a": 0.9444,
+      "mean_b": 1.0,
+      "mean_diff": -0.0556,
+      "p_value_exact_sign_flip": 1.0
+    },
+    {
+      "comparison": "Claude Opus 5.5",
+      "n": 18,
+      "mean_a": 0.7778,
+      "mean_b": 0.8333,
+      "mean_diff": -0.0556,
+      "p_value_exact_sign_flip": 1.0
+    },
+    {
+      "comparison": "Kimi K3.1 Pro",
+      "n": 17,
+      "mean_a": 0.5882,
+      "mean_b": 0.4118,
+      "mean_diff": 0.1765,
+      "p_value_exact_sign_flip": 0.375
+    },
+    {
+      "comparison": "Qwen4 Max",
+      "n": 18,
+      "mean_a": 0.2222,
+      "mean_b": 0.2778,
+      "mean_diff": -0.0556,
+      "p_value_exact_sign_flip": 1.0
+    },
+    {
+      "comparison": "DeepSeek V4.1 Flash",
+      "n": 18,
+      "mean_a": 0.1667,
+      "mean_b": 0.1111,
+      "mean_diff": 0.0556,
+      "p_value_exact_sign_flip": 1.0
+    },
+    {
+      "comparison": "GLM 5.3",
+      "n": 18,
+      "mean_a": 0.0,
+      "mean_b": 0.0556,
+      "mean_diff": -0.0556,
+      "p_value_exact_sign_flip": 1.0
+    },
+    {
+      "comparison": "Ladder slope",
+      "n": 18,
+      "mean_a": 0.75,
+      "mean_b": 0.8056,
+      "mean_diff": -0.0556,
+      "p_value_exact_sign_flip": 0.765625
+    },
+    {
+      "comparison": "Ladder saturation",
+      "n": 18,
+      "mean_a": 0.0556,
+      "mean_b": 0.0,
+      "mean_diff": 0.0556,
+      "p_value_exact_sign_flip": 1.0
+    },
+    {
+      "comparison": "IRT discrimination a, Frontier-Break − Standard",
+      "n": 18,
+      "mean_a": 8.3337,
+      "mean_b": 7.2779,
+      "mean_diff": 1.0558,
+      "p_value_exact_sign_flip": 0.1875
+    }
+  ],
+  "irt_2pl": {
+    "fit": {
+      "model_ids": [
+        "codex/gpt-6.2-sol:high",
+        "claude/claude-opus-5-5:high",
+        "pai/kimi-k3.1-pro",
+        "pai/qwen4-max",
+        "pai/deepseek-v4.1-flash",
+        "pai/glm-5.3"
+      ],
+      "item_ids": [
+        "standard:arc_agi2_25d8a9c8",
+        "standard:arc_agi2_44f52bb0",
+        "standard:arc_agi2_49d1d64f",
+        "standard:arc_agi2_9565186b",
+        "standard:arc_agi2_a79310a0",
+        "standard:arc_agi2_d037b0a7",
+        "standard:interactive_world_01",
+        "standard:interactive_world_02",
+        "standard:interactive_world_03",
+        "standard:interactive_world_06",
+        "standard:interactive_world_10",
+        "standard:interactive_world_11",
+        "standard:reasoning_gym_game_of_life",
+        "standard:reasoning_gym_jugs",
+        "standard:reasoning_gym_mini_sudoku",
+        "standard:reasoning_gym_n_queens",
+        "standard:reasoning_gym_rotten_oranges",
+        "standard:reasoning_gym_shortest_path",
+        "frontier_break:arc_agi2_25d8a9c8",
+        "frontier_break:arc_agi2_44f52bb0",
+        "frontier_break:arc_agi2_49d1d64f",
+        "frontier_break:arc_agi2_9565186b",
+        "frontier_break:arc_agi2_a79310a0",
+        "frontier_break:arc_agi2_d037b0a7",
+        "frontier_break:interactive_world_01",
+        "frontier_break:interactive_world_02",
+        "frontier_break:interactive_world_03",
+        "frontier_break:interactive_world_06",
+        "frontier_break:interactive_world_10",
+        "frontier_break:interactive_world_11",
+        "frontier_break:reasoning_gym_game_of_life",
+        "frontier_break:reasoning_gym_jugs",
+        "frontier_break:reasoning_gym_mini_sudoku",
+        "frontier_break:reasoning_gym_n_queens",
+        "frontier_break:reasoning_gym_rotten_oranges",
+        "frontier_break:reasoning_gym_shortest_path"
+      ],
+      "theta": {
+        "codex/gpt-6.2-sol:high": 1.5884,
+        "claude/claude-opus-5-5:high": 0.8355,
+        "pai/kimi-k3.1-pro": 0.1528,
+        "pai/qwen4-max": -0.3669,
+        "pai/deepseek-v4.1-flash": -0.8057,
+        "pai/glm-5.3": -1.4041
+      },
+      "discrimination_a": {
+        "standard:arc_agi2_25d8a9c8": 9.5432,
+        "standard:arc_agi2_44f52bb0": 9.5432,
+        "standard:arc_agi2_49d1d64f": 9.5432,
+        "standard:arc_agi2_9565186b": 9.5432,
+        "standard:arc_agi2_a79310a0": 9.5432,
+        "standard:arc_agi2_d037b0a7": 1.3918,
+        "standard:interactive_world_01": 7.029,
+        "standard:interactive_world_02": 9.5432,
+        "standard:interactive_world_03": 9.5432,
+        "standard:interactive_world_06": 9.5432,
+        "standard:interactive_world_10": 1.8187,
+        "standard:interactive_world_11": 2.1925,
+        "standard:reasoning_gym_game_of_life": 9.5432,
+        "standard:reasoning_gym_jugs": 9.5432,
+        "standard:reasoning_gym_mini_sudoku": 1.7187,
+        "standard:reasoning_gym_n_queens": 2.3329,
+        "standard:reasoning_gym_rotten_oranges": 9.5432,
+        "standard:reasoning_gym_shortest_path": 9.5432,
+        "frontier_break:arc_agi2_25d8a9c8": 9.5432,
+        "frontier_break:arc_agi2_44f52bb0": 2.3329,
+        "frontier_break:arc_agi2_49d1d64f": 9.5432,
+        "frontier_break:arc_agi2_9565186b": 9.5432,
+        "frontier_break:arc_agi2_a79310a0": 9.5432,
+        "frontier_break:arc_agi2_d037b0a7": 2.3329,
+        "frontier_break:interactive_world_01": 9.5432,
+        "frontier_break:interactive_world_02": 9.5432,
+        "frontier_break:interactive_world_03": 9.5432,
+        "frontier_break:interactive_world_06": 9.5432,
+        "frontier_break:interactive_world_10": 9.5432,
+        "frontier_break:interactive_world_11": 2.1925,
+        "frontier_break:reasoning_gym_game_of_life": 9.5432,
+        "frontier_break:reasoning_gym_jugs": 9.5432,
+        "frontier_break:reasoning_gym_mini_sudoku": 9.5432,
+        "frontier_break:reasoning_gym_n_queens": 9.5432,
+        "frontier_break:reasoning_gym_rotten_oranges": 9.5432,
+        "frontier_break:reasoning_gym_shortest_path": 9.5432
+      },
+      "difficulty_b": {
+        "standard:arc_agi2_25d8a9c8": 1.137,
+        "standard:arc_agi2_44f52bb0": 0.4738,
+        "standard:arc_agi2_49d1d64f": 0.4738,
+        "standard:arc_agi2_9565186b": 0.4738,
+        "standard:arc_agi2_a79310a0": 0.4738,
+        "standard:arc_agi2_d037b0a7": -0.0055,
+        "standard:interactive_world_01": 0.211,
+        "standard:interactive_world_02": 0.4738,
+        "standard:interactive_world_03": 1.137,
+        "standard:interactive_world_06": 0.4738,
+        "standard:interactive_world_10": 0.5483,
+        "standard:interactive_world_11": -0.0359,
+        "standard:reasoning_gym_game_of_life": -0.5724,
+        "standard:reasoning_gym_jugs": -0.5724,
+        "standard:reasoning_gym_mini_sudoku": -1.1717,
+        "standard:reasoning_gym_n_queens": -0.5611,
+        "standard:reasoning_gym_rotten_oranges": -0.1003,
+        "standard:reasoning_gym_shortest_path": -0.5724,
+        "frontier_break:arc_agi2_25d8a9c8": 1.137,
+        "frontier_break:arc_agi2_44f52bb0": -0.5611,
+        "frontier_break:arc_agi2_49d1d64f": 1.8621,
+        "frontier_break:arc_agi2_9565186b": -0.1003,
+        "frontier_break:arc_agi2_a79310a0": 1.137,
+        "frontier_break:arc_agi2_d037b0a7": -0.5611,
+        "frontier_break:interactive_world_01": 0.4738,
+        "frontier_break:interactive_world_02": 0.4738,
+        "frontier_break:interactive_world_03": 1.137,
+        "frontier_break:interactive_world_06": -0.1003,
+        "frontier_break:interactive_world_10": 0.4738,
+        "frontier_break:interactive_world_11": -0.0359,
+        "frontier_break:reasoning_gym_game_of_life": -0.1003,
+        "frontier_break:reasoning_gym_jugs": -0.1003,
+        "frontier_break:reasoning_gym_mini_sudoku": -0.1003,
+        "frontier_break:reasoning_gym_n_queens": -0.5724,
+        "frontier_break:reasoning_gym_rotten_oranges": -0.5724,
+        "frontier_break:reasoning_gym_shortest_path": -1.0605
+      },
+      "log_likelihood": -23.2462,
+      "converged": true,
+      "max_grad": 0.000998,
+      "connected": true,
+      "n_components": 1
+    },
+    "summary": {
+      "standard": {
+        "mean_a": 7.2778888888888895,
+        "mean_b": 0.1269111111111111,
+        "high_ability_info_area": 16.403119,
+        "all_pass_among_valid": 0,
+        "all_fail_among_valid": 0
+      },
+      "frontier_break": {
+        "mean_a": 8.333683333333333,
+        "mean_b": 0.1572,
+        "high_ability_info_area": 32.385785,
+        "all_pass_among_valid": 0,
+        "all_fail_among_valid": 1
+      }
+    },
+    "paired_a": {
+      "comparison": "IRT discrimination a, Frontier-Break − Standard",
+      "n": 18,
+      "mean_a": 8.3337,
+      "mean_b": 7.2779,
+      "mean_diff": 1.0558,
+      "p_value_exact_sign_flip": 0.1875
+    }
+  },
+  "frontier_break_tasks": [
+    {
+      "task_id": "arc_agi2_49d1d64f_rsi_g3_c1",
+      "domain": "arc_agi2",
+      "gate_passed_count": 7,
+      "gate_checks": {
+        "schema_structure": true,
+        "static_anti_cheat": true,
+        "oracle_pass": true,
+        "nop_reject": true,
+        "decoy_reject": true,
+        "parent_reject": true,
+        "determinism_recheck": true
+      },
+      "oracle_reward_1": 1.0,
+      "oracle_reward_2": 1.0,
+      "six_family_outcomes": {
+        "GPT-6.2 Sol": false,
+        "Claude Opus 5.5": false,
+        "Kimi K3.1 Pro": false,
+        "Qwen4 Max": false,
+        "DeepSeek V4.1 Flash": false,
+        "GLM 5.3": false
+      },
+      "agent_cutoffs_by_family": [
+        "Kimi K3.1 Pro",
+        "Qwen4 Max"
+      ],
+      "gpt": {
+        "reward": 0.0,
+        "error": false,
+        "agent_finish_reason": "finish",
+        "turns": 2,
+        "max_turns": 6,
+        "latency_s": 128.2153,
+        "test_exit_code": 0,
+        "submitted": true
+      },
+      "finding_zh": "提交按约定接口执行。模型在没有相邻全零 2×2 块时反向复制首末行，漏掉纵向周期外推，因而在隔离零格的隐藏例上输出不匹配。",
+      "finding_en": "The submission ran through the specified interface. It copied the outer rows in reverse when the zero-block condition was absent, missing vertical periodic continuation on the isolated-zero hidden case."
+    }
+  ]
+}

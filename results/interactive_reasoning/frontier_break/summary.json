@@ -1,0 +1,124 @@
+{
+  "arm": "rsi",
+  "seed": 42,
+  "generations": 3,
+  "domains": [
+    "arc_agi2",
+    "interactive_world",
+    "reasoning_gym"
+  ],
+  "ladder": [
+    {
+      "model_id": "pai/qwen4-max",
+      "tier": "weak",
+      "agent": "llm"
+    },
+    {
+      "model_id": "pai/deepseek-v4.1-flash",
+      "tier": "weak",
+      "agent": "llm"
+    },
+    {
+      "model_id": "codex/gpt-6.2-sol:high",
+      "tier": "strong",
+      "agent": "llm"
+    }
+  ],
+  "by_generation": {
+    "g0": {
+      "tasks": 18,
+      "scored": 18,
+      "fallbacks": 0,
+      "evolution_success_rate": 1.0,
+      "mean_fitness": 0.3513,
+      "mean_slope": 0.25,
+      "saturation_rate": 0.5
+    },
+    "g1": {
+      "tasks": 18,
+      "scored": 18,
+      "fallbacks": 0,
+      "evolution_success_rate": 1.0,
+      "mean_fitness": 0.669,
+      "mean_slope": 0.8056,
+      "saturation_rate": 0.0,
+      "candidates_evaluated": 20,
+      "gate_yield": 1.0,
+      "frontier_break_count": 2,
+      "frontier_break_rate": 0.1111
+    },
+    "g2": {
+      "tasks": 18,
+      "scored": 18,
+      "fallbacks": 1,
+      "evolution_success_rate": 0.9444,
+      "mean_fitness": 0.6122,
+      "mean_slope": 0.7222,
+      "saturation_rate": 0.0,
+      "candidates_evaluated": 26,
+      "gate_yield": 0.8077,
+      "frontier_break_count": 2,
+      "frontier_break_rate": 0.1111
+    },
+    "g3": {
+      "tasks": 18,
+      "scored": 18,
+      "fallbacks": 4,
+      "evolution_success_rate": 0.7778,
+      "mean_fitness": 0.5997,
+      "mean_slope": 0.75,
+      "saturation_rate": 0.0556,
+      "candidates_evaluated": 27,
+      "gate_yield": 0.6296,
+      "frontier_break_count": 1,
+      "frontier_break_rate": 0.0556
+    }
+  },
+  "held_out_final_pass_rate": {
+    "claude/claude-opus-5-5:high": 0.7778
+  },
+  "held_out_final_error_rate": {
+    "claude/claude-opus-5-5:high": 0
+  },
+  "isolation_mode": "jail",
+  "usage": {
+    "total": {
+      "requests": 1296,
+      "responses": 1248,
+      "prompt_tokens": 22040779,
+      "completion_tokens": 5140031,
+      "total_tokens": 27180810,
+      "reasoning_tokens": 4302868,
+      "latency_seconds": 68935.13307511574
+    },
+    "by_model": {
+      "codex-evolver/gpt-6.2-sol:high": {
+        "requests": 118,
+        "responses": 70,
+        "prompt_tokens": 18498877,
+        "completion_tokens": 1046978,
+        "total_tokens": 19545855,
+        "reasoning_tokens": 402628,
+        "latency_seconds": 31210.580064346548
+      },
+      "pai/deepseek-v4.1-flash": {
+        "requests": 576,
+        "responses": 576,
+        "prompt_tokens": 1431872,
+        "completion_tokens": 1548403,
+        "total_tokens": 2980275,
+        "reasoning_tokens": 1452030,
+        "latency_seconds": 9882.08187746373
+      },
+      "pai/qwen4-max": {
+        "requests": 602,
+        "responses": 602,
+        "prompt_tokens": 2110030,
+        "completion_tokens": 2544650,
+        "total_tokens": 4654680,
+        "reasoning_tokens": 2448210,
+        "latency_seconds": 27842.47113330546
+      }
+    }
+  }
+}
