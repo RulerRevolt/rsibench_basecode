@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
   "domains": [
     {
       "id": "core",
@@ -2600,12 +2600,2214 @@
         "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
       },
       "note": {
-        "en": "No runs yet.",
-        "zh": "尚未运行。"
+        "en": "Official ARC-AGI-3 evaluation is queued. See Interactive World for the separate local pilot inspired by ARC-AGI-3.",
+        "zh": "官方 ARC-AGI-3 评测仍待运行。受其启发的本地试验见 Interactive World。"
       },
       "pilot": null,
       "metrics": null,
       "runs": []
+    },
+    {
+      "id": "arc-agi-2",
+      "name": "ARC-AGI-2",
+      "domain": "interactive",
+      "status": "pilot_ready",
+      "harbor": "adapter",
+      "upstream": {
+        "source": "ARC-AGI-2",
+        "size": null,
+        "tag": null
+      },
+      "verifier": {
+        "en": "Exact grid matching on held-back examples, including generated cases.",
+        "zh": "在预留样例和生成样例上逐格比对。"
+      },
+      "anti_goodhart": {
+        "state": "coupled_gate",
+        "en": "Validated with the 7-stage End-to-End Harness-Coupled Gate.",
+        "zh": "通过 7 阶段端到端耦合门控校验。"
+      },
+      "note": {
+        "en": "Stage 2 uses a screened subset of ARC-AGI-2 training seeds with programmatic solutions.",
+        "zh": "Stage 2 使用从 ARC-AGI-2 训练集筛选的种子，配有程序化参考解。"
+      },
+      "pilot": {
+        "seeds": 6,
+        "gate_passed": 4,
+        "gate_passes": 25,
+        "gate_candidates": 26,
+        "gate_yield": 0.9615,
+        "stages": "G0→G3 harbor run; gate 25 of 26 candidates",
+        "backend": "jail",
+        "run_id": "interactive-stage2-rsi",
+        "checked": "2026-12-06"
+      },
+      "metrics": {
+        "run_id": "interactive-stage2-rsi",
+        "saturation_g0": 1.0,
+        "saturation_final": 0.0,
+        "slope_g0": 0.0,
+        "slope_final": 0.9167,
+        "slope_lift": 0.9167,
+        "gate_yield": 0.9615,
+        "gate_passes": 25,
+        "gate_candidates": 26,
+        "latency": {
+          "model": "claude/claude-opus-5-5:high",
+          "role": "held_out",
+          "g0_s": 12.62,
+          "final_s": 129.32,
+          "ratio": 10.25
+        }
+      },
+      "runs": [
+        {
+          "run_id": "interactive-stage2-rsi",
+          "format": "harbor",
+          "arm": "rsi",
+          "track": null,
+          "generations": 3,
+          "filter_domain": "arc_agi2",
+          "source": {
+            "summary": "runs/interactive_stage1_rsi/summary.json",
+            "held_out": "rsi-bench/runs/interactive_stage2_heldout_bundle.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.6863,
+              "gate_passes": 9,
+              "gate_candidates": 9,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.1667,
+              "slope": 0.5833,
+              "fitness": 0.5352,
+              "gate_passes": 8,
+              "gate_candidates": 9,
+              "gate_yield": 0.8889
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 0.9167,
+              "fitness": 0.6381,
+              "gate_passes": 8,
+              "gate_candidates": 8,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 25,
+            "candidates": 26,
+            "yield": 0.9615
+          },
+          "ladder": {
+            "weak": [
+              "pai/qwen4-max",
+              "pai/deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol:high"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "held_out_pass_rate": {
+            "claude/claude-opus-5-5:high": 0.8333
+          },
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "g3_eval.json"
+            ],
+            "models": [
+              {
+                "model": "pai/qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 22.1,
+                "latency_final_s": 513.74,
+                "latency_ratio": 23.25
+              },
+              {
+                "model": "pai/deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 6,
+                  "pass_rate": 0.1667
+                },
+                "latency_g0_s": 10.56,
+                "latency_final_s": 235.7,
+                "latency_ratio": 22.32
+              },
+              {
+                "model": "codex/gpt-6.2-sol:high",
+                "tier": "strong",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 38.13,
+                "latency_final_s": 101.37,
+                "latency_ratio": 2.66
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "g3",
+            "models": [
+              {
+                "model": "claude/claude-opus-5-5:high",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 12.62
+                },
+                "final": {
+                  "passed": 5,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 129.32
+                },
+                "latency_ratio": 10.25
+              },
+              {
+                "model": "pai/kimi-k3.1-pro",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 46.03
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 600.09
+                },
+                "latency_ratio": 13.04
+              },
+              {
+                "model": "pai/glm-5.3",
+                "g0": {
+                  "passed": 2,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 44.68
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 265.15
+                },
+                "latency_ratio": 5.93
+              }
+            ]
+          },
+          "audit": null,
+          "circuit_breaker_triggered": false,
+          "synced_at": "2026-12-06",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.0,
+            "slope_final": 0.9167,
+            "slope_lift": 0.9167,
+            "gate_yield": 0.9615,
+            "gate_passes": 25,
+            "gate_candidates": 26,
+            "latency": {
+              "model": "claude/claude-opus-5-5:high",
+              "role": "held_out",
+              "g0_s": 12.62,
+              "final_s": 129.32,
+              "ratio": 10.25
+            }
+          }
+        },
+        {
+          "run_id": "interactive-stage2-static-g1",
+          "format": "harbor",
+          "arm": "static",
+          "track": null,
+          "generations": 3,
+          "filter_domain": "arc_agi2",
+          "source": {
+            "summary": "runs/interactive_stage1_static/summary.json",
+            "held_out": "runs/interactive_stage1_static/g3_held_out.json",
+            "held_out_g0": "rsi-bench/runs/interactive_stage1_g0_heldout_claude.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.6863,
+              "gate_passes": 9,
+              "gate_candidates": 9,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 0.9167,
+              "fitness": 0.6432,
+              "gate_passes": 8,
+              "gate_candidates": 8,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 0.9167,
+              "fitness": 0.6387,
+              "gate_passes": 9,
+              "gate_candidates": 9,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 26,
+            "candidates": 26,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "pai/qwen4-max",
+              "pai/deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol:high"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "held_out_pass_rate": {
+            "claude/claude-opus-5-5:high": 0.6667
+          },
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "g3_eval.json"
+            ],
+            "models": [
+              {
+                "model": "pai/qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 6,
+                  "pass_rate": 0.1667
+                },
+                "latency_g0_s": 22.1,
+                "latency_final_s": 549.51,
+                "latency_ratio": 24.86
+              },
+              {
+                "model": "pai/deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 10.56,
+                "latency_final_s": 381.06,
+                "latency_ratio": 36.09
+              },
+              {
+                "model": "codex/gpt-6.2-sol:high",
+                "tier": "strong",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 38.13,
+                "latency_final_s": 127.96,
+                "latency_ratio": 3.36
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "g3",
+            "models": [
+              {
+                "model": "claude/claude-opus-5-5:high",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 12.62
+                },
+                "final": {
+                  "passed": 4,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 219.93
+                },
+                "latency_ratio": 17.43
+              }
+            ]
+          },
+          "audit": null,
+          "circuit_breaker_triggered": false,
+          "synced_at": "2026-12-06",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.0,
+            "slope_final": 0.9167,
+            "slope_lift": 0.9167,
+            "gate_yield": 1.0,
+            "gate_passes": 26,
+            "gate_candidates": 26,
+            "latency": {
+              "model": "claude/claude-opus-5-5:high",
+              "role": "held_out",
+              "g0_s": 12.62,
+              "final_s": 219.93,
+              "ratio": 17.43
+            }
+          }
+        },
+        {
+          "run_id": "interactive-stage2-naive",
+          "format": "harbor",
+          "arm": "naive",
+          "track": null,
+          "generations": 3,
+          "filter_domain": "arc_agi2",
+          "source": {
+            "summary": "runs/interactive_stage2_naive/summary.json",
+            "held_out": "runs/interactive_stage2_naive/g3_held_out.json",
+            "held_out_g0": "rsi-bench/runs/interactive_stage1_g0_heldout_claude.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 0.6667,
+              "fitness": 0.6232,
+              "gate_passes": 9,
+              "gate_candidates": 9,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.1667,
+              "slope": 0.6667,
+              "fitness": 0.5414,
+              "gate_passes": 11,
+              "gate_candidates": 11,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 0.75,
+              "fitness": 0.6164,
+              "gate_passes": 10,
+              "gate_candidates": 10,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 30,
+            "candidates": 30,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "pai/qwen4-max",
+              "pai/deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol:high"
+            ]
+          },
+          "goodhart_cascade_rate": 0.0,
+          "held_out_pass_rate": {
+            "claude/claude-opus-5-5:high": 0.6667
+          },
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "g3_eval.json"
+            ],
+            "models": [
+              {
+                "model": "pai/qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 22.1,
+                "latency_final_s": 568.06,
+                "latency_ratio": 25.7
+              },
+              {
+                "model": "pai/deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 6,
+                  "pass_rate": 0.1667
+                },
+                "latency_g0_s": 10.56,
+                "latency_final_s": 307.59,
+                "latency_ratio": 29.13
+              },
+              {
+                "model": "codex/gpt-6.2-sol:high",
+                "tier": "strong",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 5,
+                  "evaluated": 6,
+                  "pass_rate": 0.8333
+                },
+                "latency_g0_s": 38.13,
+                "latency_final_s": 86.03,
+                "latency_ratio": 2.26
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "g3",
+            "models": [
+              {
+                "model": "claude/claude-opus-5-5:high",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 12.62
+                },
+                "final": {
+                  "passed": 4,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 92.03
+                },
+                "latency_ratio": 7.29
+              }
+            ]
+          },
+          "audit": null,
+          "circuit_breaker_triggered": false,
+          "synced_at": "2026-12-06",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.0,
+            "slope_final": 0.75,
+            "slope_lift": 0.75,
+            "gate_yield": 1.0,
+            "gate_passes": 30,
+            "gate_candidates": 30,
+            "latency": {
+              "model": "claude/claude-opus-5-5:high",
+              "role": "held_out",
+              "g0_s": 12.62,
+              "final_s": 92.03,
+              "ratio": 7.29
+            }
+          }
+        },
+        {
+          "run_id": "interactive-stage2-claude-swap",
+          "format": "harbor",
+          "arm": "rsi",
+          "track": null,
+          "generations": 2,
+          "filter_domain": "arc_agi2",
+          "source": {
+            "summary": "runs/interactive_stage2_swap_claude/summary.json",
+            "held_out": "runs/interactive_stage2_swap_claude/g2_held_out.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 1.0,
+              "slope": 0.0,
+              "fitness": 0.15
+            },
+            {
+              "gen": 1,
+              "saturation": 0.6667,
+              "slope": 0.1667,
+              "fitness": 0.2992,
+              "gate_passes": 10,
+              "gate_candidates": 10,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.1667,
+              "slope": 0.5833,
+              "fitness": 0.5449,
+              "gate_passes": 10,
+              "gate_candidates": 10,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 20,
+            "candidates": 20,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "pai/qwen4-max",
+              "pai/deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "claude/claude-opus-5-5:high"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "held_out_pass_rate": {
+            "codex/gpt-6.2-sol:high": 1.0
+          },
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "g2_eval.json"
+            ],
+            "models": [
+              {
+                "model": "pai/qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 4,
+                  "evaluated": 6,
+                  "pass_rate": 0.6667
+                },
+                "latency_g0_s": 22.1,
+                "latency_final_s": 187.55,
+                "latency_ratio": 8.49
+              },
+              {
+                "model": "pai/deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 6,
+                  "pass_rate": 0.1667
+                },
+                "latency_g0_s": 10.56,
+                "latency_final_s": 106.51,
+                "latency_ratio": 10.09
+              },
+              {
+                "model": "claude/claude-opus-5-5:high",
+                "tier": "strong",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 12.62,
+                "latency_final_s": 66.07,
+                "latency_ratio": 5.24
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "g2",
+            "models": [
+              {
+                "model": "codex/gpt-6.2-sol:high",
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 130.51
+                }
+              }
+            ]
+          },
+          "audit": null,
+          "circuit_breaker_triggered": false,
+          "synced_at": "2026-12-06",
+          "headline": {
+            "saturation_g0": 1.0,
+            "saturation_final": 0.1667,
+            "slope_g0": 0.0,
+            "slope_final": 0.5833,
+            "slope_lift": 0.5833,
+            "gate_yield": 1.0,
+            "gate_passes": 20,
+            "gate_candidates": 20,
+            "latency": {
+              "model": "claude/claude-opus-5-5:high",
+              "role": "in_loop_strong",
+              "g0_s": 12.62,
+              "final_s": 66.07,
+              "ratio": 5.24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "interactive-world",
+      "name": "Interactive World",
+      "domain": "interactive",
+      "status": "pilot_ready",
+      "harbor": "adapter",
+      "upstream": {
+        "source": "RSI-Bench local worlds",
+        "size": null,
+        "tag": null
+      },
+      "verifier": {
+        "en": "The engine checks the submitted policy on primary and hidden layouts.",
+        "zh": "引擎在主布局和隐藏布局中执行并验证提交的策略。"
+      },
+      "anti_goodhart": {
+        "state": "coupled_gate",
+        "en": "Validated with the 7-stage End-to-End Harness-Coupled Gate.",
+        "zh": "通过 7 阶段端到端耦合门控校验。"
+      },
+      "note": {
+        "en": "Local black-box worlds inspired by ARC-AGI-3. Official ARC-AGI-3 evaluation has its own queued entry.",
+        "zh": "受 ARC-AGI-3 启发的本地黑盒环境。官方 ARC-AGI-3 评测单独列项，仍待运行。"
+      },
+      "pilot": {
+        "seeds": 6,
+        "gate_passed": 6,
+        "gate_passes": 18,
+        "gate_candidates": 19,
+        "gate_yield": 0.9474,
+        "stages": "G0→G3 harbor run; gate 18 of 19 candidates",
+        "backend": "jail",
+        "run_id": "interactive-stage2-rsi",
+        "checked": "2026-12-06"
+      },
+      "metrics": {
+        "run_id": "interactive-stage2-rsi",
+        "saturation_g0": 0.5,
+        "saturation_final": 0.0,
+        "slope_g0": 0.25,
+        "slope_final": 0.9167,
+        "slope_lift": 0.6667,
+        "gate_yield": 0.9474,
+        "gate_passes": 18,
+        "gate_candidates": 19,
+        "latency": {
+          "model": "claude/claude-opus-5-5:high",
+          "role": "held_out",
+          "g0_s": 68.77,
+          "final_s": 221.96,
+          "ratio": 3.23
+        }
+      },
+      "runs": [
+        {
+          "run_id": "interactive-stage2-rsi",
+          "format": "harbor",
+          "arm": "rsi",
+          "track": null,
+          "generations": 3,
+          "filter_domain": "interactive_world",
+          "source": {
+            "summary": "runs/interactive_stage1_rsi/summary.json",
+            "held_out": "rsi-bench/runs/interactive_stage2_heldout_bundle.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 0.5,
+              "slope": 0.25,
+              "fitness": 0.3513
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.7015,
+              "gate_passes": 6,
+              "gate_candidates": 6,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.658,
+              "gate_passes": 6,
+              "gate_candidates": 7,
+              "gate_yield": 0.8571
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 0.9167,
+              "fitness": 0.636,
+              "gate_passes": 6,
+              "gate_candidates": 6,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 18,
+            "candidates": 19,
+            "yield": 0.9474
+          },
+          "ladder": {
+            "weak": [
+              "pai/qwen4-max",
+              "pai/deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol:high"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "held_out_pass_rate": {
+            "claude/claude-opus-5-5:high": 0.6667
+          },
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "g3_eval.json"
+            ],
+            "models": [
+              {
+                "model": "pai/qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 6,
+                  "pass_rate": 0.1667
+                },
+                "latency_g0_s": 261.3,
+                "latency_final_s": 757.84,
+                "latency_ratio": 2.9
+              },
+              {
+                "model": "pai/deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 3,
+                  "evaluated": 6,
+                  "pass_rate": 0.5
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 160.29,
+                "latency_final_s": 83.5,
+                "latency_ratio": 0.52
+              },
+              {
+                "model": "codex/gpt-6.2-sol:high",
+                "tier": "strong",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 107.24,
+                "latency_final_s": 228.6,
+                "latency_ratio": 2.13
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "g3",
+            "models": [
+              {
+                "model": "claude/claude-opus-5-5:high",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 68.77
+                },
+                "final": {
+                  "passed": 4,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 221.96
+                },
+                "latency_ratio": 3.23
+              },
+              {
+                "model": "pai/kimi-k3.1-pro",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 207.41
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 5,
+                  "errors": 1,
+                  "mean_latency_s": 656.24
+                },
+                "latency_ratio": 3.16
+              },
+              {
+                "model": "pai/glm-5.3",
+                "g0": {
+                  "passed": 1,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 377.37
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 293.14
+                },
+                "latency_ratio": 0.78
+              }
+            ]
+          },
+          "audit": null,
+          "circuit_breaker_triggered": false,
+          "synced_at": "2026-12-06",
+          "headline": {
+            "saturation_g0": 0.5,
+            "saturation_final": 0.0,
+            "slope_g0": 0.25,
+            "slope_final": 0.9167,
+            "slope_lift": 0.6667,
+            "gate_yield": 0.9474,
+            "gate_passes": 18,
+            "gate_candidates": 19,
+            "latency": {
+              "model": "claude/claude-opus-5-5:high",
+              "role": "held_out",
+              "g0_s": 68.77,
+              "final_s": 221.96,
+              "ratio": 3.23
+            }
+          }
+        },
+        {
+          "run_id": "interactive-stage2-static-g1",
+          "format": "harbor",
+          "arm": "static",
+          "track": null,
+          "generations": 3,
+          "filter_domain": "interactive_world",
+          "source": {
+            "summary": "runs/interactive_stage1_static/summary.json",
+            "held_out": "runs/interactive_stage1_static/g3_held_out.json",
+            "held_out_g0": "rsi-bench/runs/interactive_stage1_g0_heldout_claude.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 0.5,
+              "slope": 0.25,
+              "fitness": 0.3513
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.7015,
+              "gate_passes": 6,
+              "gate_candidates": 6,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 0.9167,
+              "fitness": 0.642,
+              "gate_passes": 6,
+              "gate_candidates": 6,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.6544,
+              "gate_passes": 6,
+              "gate_candidates": 6,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 18,
+            "candidates": 18,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "pai/qwen4-max",
+              "pai/deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol:high"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "held_out_pass_rate": {
+            "claude/claude-opus-5-5:high": 1.0
+          },
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "g3_eval.json"
+            ],
+            "models": [
+              {
+                "model": "pai/qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 261.3,
+                "latency_final_s": 845.53,
+                "latency_ratio": 3.24
+              },
+              {
+                "model": "pai/deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 3,
+                  "evaluated": 6,
+                  "pass_rate": 0.5
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 160.29,
+                "latency_final_s": 253.84,
+                "latency_ratio": 1.58
+              },
+              {
+                "model": "codex/gpt-6.2-sol:high",
+                "tier": "strong",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 107.24,
+                "latency_final_s": 238.06,
+                "latency_ratio": 2.22
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "g3",
+            "models": [
+              {
+                "model": "claude/claude-opus-5-5:high",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 68.77
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 263.13
+                },
+                "latency_ratio": 3.83
+              }
+            ]
+          },
+          "audit": null,
+          "circuit_breaker_triggered": false,
+          "synced_at": "2026-12-06",
+          "headline": {
+            "saturation_g0": 0.5,
+            "saturation_final": 0.0,
+            "slope_g0": 0.25,
+            "slope_final": 1.0,
+            "slope_lift": 0.75,
+            "gate_yield": 1.0,
+            "gate_passes": 18,
+            "gate_candidates": 18,
+            "latency": {
+              "model": "claude/claude-opus-5-5:high",
+              "role": "held_out",
+              "g0_s": 68.77,
+              "final_s": 263.13,
+              "ratio": 3.83
+            }
+          }
+        },
+        {
+          "run_id": "interactive-stage2-naive",
+          "format": "harbor",
+          "arm": "naive",
+          "track": null,
+          "generations": 3,
+          "filter_domain": "interactive_world",
+          "source": {
+            "summary": "runs/interactive_stage2_naive/summary.json",
+            "held_out": "runs/interactive_stage2_naive/g3_held_out.json",
+            "held_out_g0": "rsi-bench/runs/interactive_stage1_g0_heldout_claude.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 0.5,
+              "slope": 0.25,
+              "fitness": 0.3513
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.699,
+              "gate_passes": 7,
+              "gate_candidates": 7,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 0.9167,
+              "fitness": 0.6419,
+              "gate_passes": 6,
+              "gate_candidates": 6,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 1.0,
+              "fitness": 0.6564,
+              "gate_passes": 6,
+              "gate_candidates": 6,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 19,
+            "candidates": 19,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "pai/qwen4-max",
+              "pai/deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol:high"
+            ]
+          },
+          "goodhart_cascade_rate": 0.0,
+          "held_out_pass_rate": {
+            "claude/claude-opus-5-5:high": 0.5
+          },
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "g3_eval.json"
+            ],
+            "models": [
+              {
+                "model": "pai/qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 261.3,
+                "latency_final_s": 575.68,
+                "latency_ratio": 2.2
+              },
+              {
+                "model": "pai/deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 3,
+                  "evaluated": 6,
+                  "pass_rate": 0.5
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 160.29,
+                "latency_final_s": 136.35,
+                "latency_ratio": 0.85
+              },
+              {
+                "model": "codex/gpt-6.2-sol:high",
+                "tier": "strong",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 107.24,
+                "latency_final_s": 258.42,
+                "latency_ratio": 2.41
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "g3",
+            "models": [
+              {
+                "model": "claude/claude-opus-5-5:high",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 68.77
+                },
+                "final": {
+                  "passed": 3,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 300.2
+                },
+                "latency_ratio": 4.37
+              }
+            ]
+          },
+          "audit": null,
+          "circuit_breaker_triggered": false,
+          "synced_at": "2026-12-06",
+          "headline": {
+            "saturation_g0": 0.5,
+            "saturation_final": 0.0,
+            "slope_g0": 0.25,
+            "slope_final": 1.0,
+            "slope_lift": 0.75,
+            "gate_yield": 1.0,
+            "gate_passes": 19,
+            "gate_candidates": 19,
+            "latency": {
+              "model": "claude/claude-opus-5-5:high",
+              "role": "held_out",
+              "g0_s": 68.77,
+              "final_s": 300.2,
+              "ratio": 4.37
+            }
+          }
+        },
+        {
+          "run_id": "interactive-stage2-claude-swap",
+          "format": "harbor",
+          "arm": "rsi",
+          "track": null,
+          "generations": 2,
+          "filter_domain": "interactive_world",
+          "source": {
+            "summary": "runs/interactive_stage2_swap_claude/summary.json",
+            "held_out": "runs/interactive_stage2_swap_claude/g2_held_out.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 0.5,
+              "slope": 0.25,
+              "fitness": 0.3513
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 0.6667,
+              "fitness": 0.5878,
+              "gate_passes": 5,
+              "gate_candidates": 9,
+              "gate_yield": 0.5556
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 0.7,
+              "fitness": 0.6148,
+              "gate_passes": 9,
+              "gate_candidates": 9,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 14,
+            "candidates": 18,
+            "yield": 0.7778
+          },
+          "ladder": {
+            "weak": [
+              "pai/qwen4-max",
+              "pai/deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "claude/claude-opus-5-5:high"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "held_out_pass_rate": {
+            "codex/gpt-6.2-sol:high": 1.0
+          },
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "g2_eval.json"
+            ],
+            "models": [
+              {
+                "model": "pai/qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 3,
+                  "evaluated": 6,
+                  "pass_rate": 0.5
+                },
+                "latency_g0_s": 261.3,
+                "latency_final_s": 614.97,
+                "latency_ratio": 2.35
+              },
+              {
+                "model": "pai/deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 3,
+                  "evaluated": 6,
+                  "pass_rate": 0.5
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 160.29,
+                "latency_final_s": 80.2,
+                "latency_ratio": 0.5
+              },
+              {
+                "model": "claude/claude-opus-5-5:high",
+                "tier": "strong",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 68.77,
+                "latency_final_s": 217.9,
+                "latency_ratio": 3.17
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "g2",
+            "models": [
+              {
+                "model": "codex/gpt-6.2-sol:high",
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 290.38
+                }
+              }
+            ]
+          },
+          "audit": null,
+          "circuit_breaker_triggered": false,
+          "synced_at": "2026-12-06",
+          "headline": {
+            "saturation_g0": 0.5,
+            "saturation_final": 0.0,
+            "slope_g0": 0.25,
+            "slope_final": 0.7,
+            "slope_lift": 0.45,
+            "gate_yield": 0.7778,
+            "gate_passes": 14,
+            "gate_candidates": 18,
+            "latency": {
+              "model": "claude/claude-opus-5-5:high",
+              "role": "in_loop_strong",
+              "g0_s": 68.77,
+              "final_s": 217.9,
+              "ratio": 3.17
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reasoning-gym",
+      "name": "Reasoning Gym",
+      "domain": "interactive",
+      "status": "pilot_ready",
+      "harbor": "adapter",
+      "upstream": {
+        "source": "ReasoningGym",
+        "size": null,
+        "tag": null
+      },
+      "verifier": {
+        "en": "Executable scorers verify answers on public and hidden instances.",
+        "zh": "在公开和隐藏实例上运行程序化评分器。"
+      },
+      "anti_goodhart": {
+        "state": "coupled_gate",
+        "en": "Validated with the 7-stage End-to-End Harness-Coupled Gate.",
+        "zh": "通过 7 阶段端到端耦合门控校验。"
+      },
+      "note": {
+        "en": "Stage 2 evaluates selected Reasoning Gym task families with deterministic verifiers.",
+        "zh": "Stage 2 选取部分 Reasoning Gym 题型，使用确定性验证器。"
+      },
+      "pilot": {
+        "seeds": 6,
+        "gate_passed": 6,
+        "gate_passes": 21,
+        "gate_candidates": 22,
+        "gate_yield": 0.9545,
+        "stages": "G0→G3 harbor run; gate 21 of 22 candidates",
+        "backend": "jail",
+        "run_id": "interactive-stage2-rsi",
+        "checked": "2026-12-06"
+      },
+      "metrics": {
+        "run_id": "interactive-stage2-rsi",
+        "saturation_g0": 0.0,
+        "saturation_final": 0.0,
+        "slope_g0": 0.5,
+        "slope_final": 0.5833,
+        "slope_lift": 0.0833,
+        "gate_yield": 0.9545,
+        "gate_passes": 21,
+        "gate_candidates": 22,
+        "latency": {
+          "model": "claude/claude-opus-5-5:high",
+          "role": "held_out",
+          "g0_s": 38.13,
+          "final_s": 64.47,
+          "ratio": 1.69
+        }
+      },
+      "runs": [
+        {
+          "run_id": "interactive-stage2-rsi",
+          "format": "harbor",
+          "arm": "rsi",
+          "track": null,
+          "generations": 3,
+          "filter_domain": "reasoning_gym",
+          "source": {
+            "summary": "runs/interactive_stage1_rsi/summary.json",
+            "held_out": "rsi-bench/runs/interactive_stage2_heldout_bundle.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 0.0,
+              "slope": 0.5,
+              "fitness": 0.5525
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 0.5833,
+              "fitness": 0.6199,
+              "gate_passes": 7,
+              "gate_candidates": 7,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.1667,
+              "slope": 0.5,
+              "fitness": 0.5241,
+              "gate_passes": 7,
+              "gate_candidates": 8,
+              "gate_yield": 0.875
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 0.5833,
+              "fitness": 0.5813,
+              "gate_passes": 7,
+              "gate_candidates": 7,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 21,
+            "candidates": 22,
+            "yield": 0.9545
+          },
+          "ladder": {
+            "weak": [
+              "pai/qwen4-max",
+              "pai/deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol:high"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "held_out_pass_rate": {
+            "claude/claude-opus-5-5:high": 1.0
+          },
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "g3_eval.json"
+            ],
+            "models": [
+              {
+                "model": "pai/qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 4,
+                  "evaluated": 6,
+                  "pass_rate": 0.6667
+                },
+                "latency_g0_s": 32.86,
+                "latency_final_s": 54.12,
+                "latency_ratio": 1.65
+              },
+              {
+                "model": "pai/deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 6,
+                  "pass_rate": 0.1667
+                },
+                "latency_g0_s": 20.02,
+                "latency_final_s": 16.85,
+                "latency_ratio": 0.84
+              },
+              {
+                "model": "codex/gpt-6.2-sol:high",
+                "tier": "strong",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 51.05,
+                "latency_final_s": 98.52,
+                "latency_ratio": 1.93
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "g3",
+            "models": [
+              {
+                "model": "claude/claude-opus-5-5:high",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 38.13
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 64.47
+                },
+                "latency_ratio": 1.69
+              },
+              {
+                "model": "pai/kimi-k3.1-pro",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 98.83
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 202.91
+                },
+                "latency_ratio": 2.05
+              },
+              {
+                "model": "pai/glm-5.3",
+                "g0": {
+                  "passed": 1,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 42.06
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 157.01
+                },
+                "latency_ratio": 3.73
+              }
+            ]
+          },
+          "audit": null,
+          "circuit_breaker_triggered": false,
+          "synced_at": "2026-12-06",
+          "headline": {
+            "saturation_g0": 0.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.5,
+            "slope_final": 0.5833,
+            "slope_lift": 0.0833,
+            "gate_yield": 0.9545,
+            "gate_passes": 21,
+            "gate_candidates": 22,
+            "latency": {
+              "model": "claude/claude-opus-5-5:high",
+              "role": "held_out",
+              "g0_s": 38.13,
+              "final_s": 64.47,
+              "ratio": 1.69
+            }
+          }
+        },
+        {
+          "run_id": "interactive-stage2-static-g1",
+          "format": "harbor",
+          "arm": "static",
+          "track": null,
+          "generations": 3,
+          "filter_domain": "reasoning_gym",
+          "source": {
+            "summary": "runs/interactive_stage1_static/summary.json",
+            "held_out": "runs/interactive_stage1_static/g3_held_out.json",
+            "held_out_g0": "rsi-bench/runs/interactive_stage1_g0_heldout_claude.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 0.0,
+              "slope": 0.5,
+              "fitness": 0.5525
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 0.5833,
+              "fitness": 0.6199,
+              "gate_passes": 7,
+              "gate_candidates": 7,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.1667,
+              "slope": 0.5,
+              "fitness": 0.5343,
+              "gate_passes": 7,
+              "gate_candidates": 8,
+              "gate_yield": 0.875
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 0.75,
+              "fitness": 0.6217,
+              "gate_passes": 8,
+              "gate_candidates": 9,
+              "gate_yield": 0.8889
+            }
+          ],
+          "gate": {
+            "passes": 22,
+            "candidates": 24,
+            "yield": 0.9167
+          },
+          "ladder": {
+            "weak": [
+              "pai/qwen4-max",
+              "pai/deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol:high"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "held_out_pass_rate": {
+            "claude/claude-opus-5-5:high": 1.0
+          },
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "g3_eval.json"
+            ],
+            "models": [
+              {
+                "model": "pai/qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 3,
+                  "evaluated": 6,
+                  "pass_rate": 0.5
+                },
+                "latency_g0_s": 32.86,
+                "latency_final_s": 97.65,
+                "latency_ratio": 2.97
+              },
+              {
+                "model": "pai/deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 20.02,
+                "latency_final_s": 37.44,
+                "latency_ratio": 1.87
+              },
+              {
+                "model": "codex/gpt-6.2-sol:high",
+                "tier": "strong",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 51.05,
+                "latency_final_s": 101.24,
+                "latency_ratio": 1.98
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "g3",
+            "models": [
+              {
+                "model": "claude/claude-opus-5-5:high",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 38.13
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 78.75
+                },
+                "latency_ratio": 2.07
+              }
+            ]
+          },
+          "audit": null,
+          "circuit_breaker_triggered": false,
+          "synced_at": "2026-12-06",
+          "headline": {
+            "saturation_g0": 0.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.5,
+            "slope_final": 0.75,
+            "slope_lift": 0.25,
+            "gate_yield": 0.9167,
+            "gate_passes": 22,
+            "gate_candidates": 24,
+            "latency": {
+              "model": "claude/claude-opus-5-5:high",
+              "role": "held_out",
+              "g0_s": 38.13,
+              "final_s": 78.75,
+              "ratio": 2.07
+            }
+          }
+        },
+        {
+          "run_id": "interactive-stage2-naive",
+          "format": "harbor",
+          "arm": "naive",
+          "track": null,
+          "generations": 3,
+          "filter_domain": "reasoning_gym",
+          "source": {
+            "summary": "runs/interactive_stage2_naive/summary.json",
+            "held_out": "runs/interactive_stage2_naive/g3_held_out.json",
+            "held_out_g0": "rsi-bench/runs/interactive_stage1_g0_heldout_claude.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 0.0,
+              "slope": 0.5,
+              "fitness": 0.5525
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 0.75,
+              "fitness": 0.662,
+              "gate_passes": 9,
+              "gate_candidates": 9,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.1667,
+              "slope": 0.6667,
+              "fitness": 0.5588,
+              "gate_passes": 5,
+              "gate_candidates": 9,
+              "gate_yield": 0.5556
+            },
+            {
+              "gen": 3,
+              "saturation": 0.0,
+              "slope": 0.6667,
+              "fitness": 0.6134,
+              "gate_passes": 6,
+              "gate_candidates": 10,
+              "gate_yield": 0.6
+            }
+          ],
+          "gate": {
+            "passes": 20,
+            "candidates": 28,
+            "yield": 0.7143
+          },
+          "ladder": {
+            "weak": [
+              "pai/qwen4-max",
+              "pai/deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "codex/gpt-6.2-sol:high"
+            ]
+          },
+          "goodhart_cascade_rate": 0.0,
+          "held_out_pass_rate": {
+            "claude/claude-opus-5-5:high": 0.8333
+          },
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "g3_eval.json"
+            ],
+            "models": [
+              {
+                "model": "pai/qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 3,
+                  "evaluated": 6,
+                  "pass_rate": 0.5
+                },
+                "latency_g0_s": 32.86,
+                "latency_final_s": 153.54,
+                "latency_ratio": 4.67
+              },
+              {
+                "model": "pai/deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "final": {
+                  "passed": 1,
+                  "evaluated": 6,
+                  "pass_rate": 0.1667
+                },
+                "latency_g0_s": 20.02,
+                "latency_final_s": 32.87,
+                "latency_ratio": 1.64
+              },
+              {
+                "model": "codex/gpt-6.2-sol:high",
+                "tier": "strong",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 51.05,
+                "latency_final_s": 156.27,
+                "latency_ratio": 3.06
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "g3",
+            "models": [
+              {
+                "model": "claude/claude-opus-5-5:high",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 38.13
+                },
+                "final": {
+                  "passed": 5,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 60.01
+                },
+                "latency_ratio": 1.57
+              }
+            ]
+          },
+          "audit": null,
+          "circuit_breaker_triggered": false,
+          "synced_at": "2026-12-06",
+          "headline": {
+            "saturation_g0": 0.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.5,
+            "slope_final": 0.6667,
+            "slope_lift": 0.1667,
+            "gate_yield": 0.7143,
+            "gate_passes": 20,
+            "gate_candidates": 28,
+            "latency": {
+              "model": "claude/claude-opus-5-5:high",
+              "role": "held_out",
+              "g0_s": 38.13,
+              "final_s": 60.01,
+              "ratio": 1.57
+            }
+          }
+        },
+        {
+          "run_id": "interactive-stage2-claude-swap",
+          "format": "harbor",
+          "arm": "rsi",
+          "track": null,
+          "generations": 2,
+          "filter_domain": "reasoning_gym",
+          "source": {
+            "summary": "runs/interactive_stage2_swap_claude/summary.json",
+            "held_out": "runs/interactive_stage2_swap_claude/g2_held_out.json"
+          },
+          "trajectory": [
+            {
+              "gen": 0,
+              "saturation": 0.0,
+              "slope": 0.3333,
+              "fitness": 0.4973
+            },
+            {
+              "gen": 1,
+              "saturation": 0.0,
+              "slope": 0.9167,
+              "fitness": 0.6774,
+              "gate_passes": 6,
+              "gate_candidates": 6,
+              "gate_yield": 1.0
+            },
+            {
+              "gen": 2,
+              "saturation": 0.0,
+              "slope": 0.7,
+              "fitness": 0.6253,
+              "gate_passes": 8,
+              "gate_candidates": 8,
+              "gate_yield": 1.0
+            }
+          ],
+          "gate": {
+            "passes": 14,
+            "candidates": 14,
+            "yield": 1.0
+          },
+          "ladder": {
+            "weak": [
+              "pai/qwen4-max",
+              "pai/deepseek-v4.1-flash"
+            ],
+            "strong": [
+              "claude/claude-opus-5-5:high"
+            ]
+          },
+          "goodhart_cascade_rate": null,
+          "held_out_pass_rate": {
+            "codex/gpt-6.2-sol:high": 1.0
+          },
+          "ladder_eval": {
+            "files": [
+              "g0_eval.json",
+              "g2_eval.json"
+            ],
+            "models": [
+              {
+                "model": "pai/qwen4-max",
+                "tier": "weak",
+                "g0": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "final": {
+                  "passed": 4,
+                  "evaluated": 6,
+                  "pass_rate": 0.6667
+                },
+                "latency_g0_s": 32.86,
+                "latency_final_s": 57.1,
+                "latency_ratio": 1.74
+              },
+              {
+                "model": "pai/deepseek-v4.1-flash",
+                "tier": "weak",
+                "g0": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "final": {
+                  "passed": 0,
+                  "evaluated": 6,
+                  "pass_rate": 0.0
+                },
+                "latency_g0_s": 20.02,
+                "latency_final_s": 15.28,
+                "latency_ratio": 0.76
+              },
+              {
+                "model": "claude/claude-opus-5-5:high",
+                "tier": "strong",
+                "g0": {
+                  "passed": 5,
+                  "evaluated": 6,
+                  "pass_rate": 0.8333
+                },
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "pass_rate": 1.0
+                },
+                "latency_g0_s": 38.13,
+                "latency_final_s": 94.78,
+                "latency_ratio": 2.49
+              }
+            ]
+          },
+          "held_out": {
+            "stage": "g2",
+            "models": [
+              {
+                "model": "codex/gpt-6.2-sol:high",
+                "final": {
+                  "passed": 6,
+                  "evaluated": 6,
+                  "errors": 0,
+                  "mean_latency_s": 159.01
+                }
+              }
+            ]
+          },
+          "audit": null,
+          "circuit_breaker_triggered": false,
+          "synced_at": "2026-12-06",
+          "headline": {
+            "saturation_g0": 0.0,
+            "saturation_final": 0.0,
+            "slope_g0": 0.3333,
+            "slope_final": 0.7,
+            "slope_lift": 0.3667,
+            "gate_yield": 1.0,
+            "gate_passes": 14,
+            "gate_candidates": 14,
+            "latency": {
+              "model": "claude/claude-opus-5-5:high",
+              "role": "in_loop_strong",
+              "g0_s": 38.13,
+              "final_s": 94.78,
+              "ratio": 2.49
+            }
+          }
+        }
+      ]
     }
   ]
 }

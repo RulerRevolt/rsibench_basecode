@@ -243,23 +243,23 @@ export const DOMAIN_META: Record<string, DomainMeta> = {
     slug: "interactive-reasoning",
     title: { en: "Interactive Reasoning", zh: "交互式推理" },
     tagline: {
-      en: "Game worlds where the engine, not a model, decides who won.",
-      zh: "在游戏世界里，由引擎而不是模型判定输赢。",
+      en: "Grid puzzles, hidden-rule worlds, and executable reasoning tasks.",
+      zh: "网格谜题、隐藏规则世界与可执行判分的推理任务。",
     },
     why: {
-      en: "Interactive puzzles test exploration and learning on the fly. A game engine's win state is a verifier nothing can sweet-talk.",
-      zh: "交互式谜题考察探索与即时学习。游戏引擎的胜负状态，是任何话术都骗不过的验证器。",
+      en: "The tasks test rule induction, exploration, and multi-step problem solving.",
+      zh: "这些任务考察规则归纳、探索和多步求解。",
     },
     thesis: {
-      en: "ARC-AGI-3 runs agents inside a CPU game engine and reads the win / score state directly. Evolving levels while the engine stays the only judge is the interactive analogue of the coupled gate.",
-      zh: "ARC-AGI-3 让 agent 在 CPU 游戏引擎里行动，直接读取胜负 / 分数状态。只演化关卡、让引擎始终是唯一裁判，就是耦合门控在交互场景里的对应物。",
+      en: "Stage 2 covers ARC-AGI-2, Interactive World, and Reasoning Gym. Interactive World is a local pilot inspired by ARC-AGI-3. Official ARC-AGI-3 evaluation is tracked separately.",
+      zh: "Stage 2 涵盖 ARC-AGI-2、Interactive World 与 Reasoning Gym。Interactive World 是受 ARC-AGI-3 启发的本地试验。官方 ARC-AGI-3 评测单独列项。",
     },
-    verifier: { en: "Game-engine win / score state · no LLM judge", zh: "游戏引擎胜负 / 分数状态 · 无 LLM 裁判" },
+    verifier: { en: "Exact grids, hidden layouts, and executable scorers", zh: "精确网格比对、隐藏布局与程序化评分" },
     harbor: {
-      en: "ARC-AGI-3 needs a Harbor adapter around its CPU game engine.",
-      zh: "ARC-AGI-3 需要围绕其 CPU 游戏引擎写一个 Harbor 适配器。",
+      en: "Each Stage 2 task family has a Harbor adapter and a deterministic verifier.",
+      zh: "Stage 2 的各类任务使用 Harbor 适配器和确定性验证器。",
     },
-    contract: { en: "Engine-scored win state", zh: "引擎判定胜负" },
+    contract: { en: "Deterministic task scoring", zh: "确定性任务判分" },
     accent: "#A23E6B",
     wash: "#F6E8EF",
     emblem: {
