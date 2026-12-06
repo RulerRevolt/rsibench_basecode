@@ -440,3 +440,101 @@ def test_claude_weekly_limit_detected_and_sign_in_warning_not_masking():
     assert not fe.is_claude_quota_error(warn)
     other = _sp.CompletedProcess(["claude"], 1, stdout="API Error: 500 internal\n", stderr=warn + "\n")
     assert fe._last_err_line(other) == "API Error: 500 internal"
+
+
+def test_frontier_break_cap_prevents_all_zero_collapse():
+    from rsi_harbor.engine import _frontier_break_cap
+
+    assert _frontier_break_cap(6, 0.0) == 0
+    assert _frontier_break_cap(6, 0.35) == 2
+    assert _frontier_break_cap(6, 0.50) == 3
+    assert _frontier_break_cap(6, 0.99) == 5  # never allows 6/6 all-zero when frac < 1.0
+    assert _frontier_break_cap(2, 0.35) == 1  # leaves at least 1 strong-solvable
+    assert _frontier_break_cap(1, 0.35) == 0
+    assert _frontier_break_cap(10, 0.35) == 3
+
+
+def test_frontier_break_admits_capped_breakers_and_blocks_collapse(tmp_path, passing_gate):
+    from rsi_harbor.adapters import get_adapter
+    from rsi_harbor.task_format import materialize_task, write_dataset_inventory
+
+    ds = tmp_path / "ds6"
+    ds.mkdir()
+    adapter = get_adapter("bird_sql")
+    base_specs = adapter.build_starter_seeds()
+    dirs = []
+    for idx in range(6):
+        src = base_specs[idx % len(base_specs)]
+        spec = replace(src, task_id=f"seed_{idx:02d}_g0", seed_id=f"seed_{idx:02d}")
+        dirs.append(materialize_task(spec, ds, overwrite=True))
+    write_dataset_inventory(ds, "ds6", dirs)
+
+    # Every candidate stumps BOTH strong and weak; G0 parents remain strong-solvable.
+    def outcome(path: Path, model: str) -> tuple[bool, str]:
+        if path.parent.name == "g1_candidates":
+            return False, ""
+        return (model == "strong"), ""
+
+    out = tmp_path / "run_fb"
+    cfg = EngineConfig(
+        arm="static",
+        generations=1,
+        candidates_per_seed=1,
+        adaptive_candidates=False,
+        frontier_break=True,
+        frontier_break_max_fraction=0.35,
+    )
+    summary = run_evolution(ds, out, TrialBackend(outcome), DeterministicMockEvolver(), LADDER, cfg)
+    g1 = read_json(out / "g1_eval.json")
+    fb_tasks = [t for t in g1["tasks"] if t.get("frontier_break")]
+    non_fb_tasks = [t for t in g1["tasks"] if not t.get("frontier_break")]
+    assert len(fb_tasks) == 2  # floor(6 * 0.35) = 2 admitted
+    assert len(non_fb_tasks) == 4  # 4/6 remain strong-solvable (no all-zero collapse)
+    assert all(t["metrics"]["p_strong"] == 0.0 and t["metrics"]["p_weak"] == 0.0 for t in fb_tasks)
+    assert all(t["metrics"]["p_strong"] == 1.0 for t in non_fb_tasks)
+    assert summary["by_generation"]["g1"]["frontier_break_count"] == 2
+    assert summary["by_generation"]["g1"]["frontier_break_rate"] == round(2 / 6, 4)
+
+
+def test_frontier_break_prefers_clean_split_and_rejects_inverted(dataset, tmp_path, passing_gate):
+    # Candidate 1 is a clean split (strong=1, weak=0); candidate 2 is frontier-break (strong=0, weak=0).
+    # Clean split (~0.68) must still win over frontier-breaker (~0.60).
+    def outcome_split_wins(path: Path, model: str) -> tuple[bool, str]:
+        if path.parent.name == "g1_candidates" and path.name.endswith("_c1"):
+            return (model == "strong"), ""
+        if path.parent.name == "g1_candidates" and path.name.endswith("_c2"):
+            return False, ""
+        return True, ""
+
+    out1 = tmp_path / "run_split"
+    cfg = EngineConfig(
+        arm="static", generations=1, candidates_per_seed=2, adaptive_candidates=False,
+        frontier_break=True, frontier_break_max_fraction=0.5,
+    )
+    run_evolution(dataset, out1, TrialBackend(outcome_split_wins), DeterministicMockEvolver(), LADDER, cfg)
+    g1 = read_json(out1 / "g1_eval.json")["tasks"]
+    assert all(not t.get("frontier_break") and t["metrics"]["p_strong"] == 1.0 for t in g1)
+
+    # Inverted candidate (weak=1, strong=0) must NEVER be tagged as a frontier-breaker.
+    def outcome_inverted(path: Path, model: str) -> tuple[bool, str]:
+        if path.parent.name == "g1_candidates":
+            return (model == "weak"), ""
+        return (model == "strong"), ""
+
+    out2 = tmp_path / "run_inv"
+    run_evolution(dataset, out2, TrialBackend(outcome_inverted), DeterministicMockEvolver(), LADDER, cfg)
+    telemetry = [json.loads(line) for line in (out2 / "telemetry.jsonl").read_text().splitlines()]
+    assert all(not row["frontier_break_candidate"] for row in telemetry)
+
+
+def test_cli_enables_frontier_break(dataset, tmp_path, monkeypatch):
+    def capture(**kwargs):
+        assert kwargs["config"].frontier_break is True
+        assert kwargs["config"].frontier_break_max_fraction == 0.4
+        return {}
+
+    monkeypatch.setattr(cli, "run_evolution", capture)
+    assert cli.main([
+        "run", "--dataset", str(dataset), "--out", str(tmp_path / "run"), "--mock",
+        "--frontier-break", "--frontier-break-max-fraction", "0.4",
+    ]) == 0

@@ -260,6 +260,8 @@ def cmd_run(args: argparse.Namespace) -> int:
         max_repairs=args.max_repairs,
         adaptive_candidates=not args.no_adaptive,
         strong_first_pruning=not args.no_strong_first_pruning,
+        frontier_break=args.frontier_break,
+        frontier_break_max_fraction=args.frontier_break_max_fraction,
         adaptive_threshold=args.adaptive_threshold,
         seed=args.seed,
         resume=args.resume,
@@ -380,6 +382,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--no-adaptive", action="store_true")
     p_run.add_argument("--no-strong-first-pruning", action="store_true",
                        help="Evaluate both ladder tiers on every candidate")
+    p_run.add_argument("--frontier-break", action="store_true",
+                       help="Allow coupled-gate-verified p_strong==0 tasks up to --frontier-break-max-fraction per domain instead of pruning to fitness=0")
+    p_run.add_argument("--frontier-break-max-fraction", type=float, default=0.35,
+                       help="Max fraction of tasks per domain allowed to be p_strong==0 frontier-breakers (default: 0.35; prevents all-zero collapse)")
     p_run.add_argument("--adaptive-threshold", type=float, default=0.55)
     p_run.add_argument("--seed", type=int, default=42)
     p_run.add_argument("--resume", action="store_true", help="Resume from saved per-generation checkpoints")

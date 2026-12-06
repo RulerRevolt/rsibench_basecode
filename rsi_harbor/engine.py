@@ -742,6 +742,32 @@ def _should_early_stop(metrics: TaskMetrics | None, threshold: float) -> bool:
     return metrics.fitness >= threshold
 
 
+def _frontier_break_cap(domain_size: int, max_fraction: float) -> int:
+    """Maximum p_strong==0 frontier-breaking tasks allowed per domain in one generation.
+
+    Prevents all-zero floor collapse while letting coupled-gate-verified tasks
+    break strong-tier saturation in a calibrated proportion.
+    """
+    if domain_size <= 0 or max_fraction <= 0.0:
+        return 0
+    if domain_size == 1:
+        return 1 if max_fraction >= 1.0 else 0
+    if max_fraction >= 1.0:
+        return domain_size
+    return min(domain_size - 1, max(1, int(domain_size * max_fraction)))
+
+
+def _is_frontier_break_metrics(metrics: TaskMetrics | None) -> bool:
+    """True when a gate-verified candidate cleanly stumps both strong and weak tiers."""
+    return metrics is not None and metrics.p_strong == 0.0 and metrics.p_weak == 0.0
+
+
+def _calibrated_frontier_break_metrics(metrics: TaskMetrics) -> TaskMetrics:
+    """Calibrate a verified frontier-breaker so it beats saturation/fallback without overriding clean splits."""
+    calibrated_fitness = min(0.64, max(metrics.fitness, 0.58 + 0.05 * metrics.novelty))
+    return replace(metrics, fitness=round(calibrated_fitness, 4))
+
+
 @dataclass
 class EngineConfig:
     arm: str = "rsi"
@@ -764,6 +790,8 @@ class EngineConfig:
     circuit_max_pai_error_rate: float = 0.10
     circuit_max_tokens: int | None = None
     strong_first_pruning: bool = True
+    frontier_break: bool = False
+    frontier_break_max_fraction: float = 0.35
 
 
 class CircuitBreakerTriggered(RuntimeError):
@@ -931,6 +959,8 @@ def run_evolution(
         if fork_gen > config.generations:
             raise ValueError("--fork-from generation exceeds --generations")
 
+    if not 0.0 <= config.frontier_break_max_fraction <= 1.0:
+        raise ValueError("frontier_break_max_fraction must be between 0.0 and 1.0")
     resumed_g0 = config.resume and g0_eval_path.is_file() and g0_dir.is_dir()
     checkpoints = {}
     if resumed_g0 or source is not None:
@@ -1122,12 +1152,10 @@ def run_evolution(
 
         gen_telemetry: list[dict[str, Any]] = []
 
-        def evolve_parent(parent: HarborTaskDir) -> tuple[HarborTaskDir, dict[str, Any]]:
+        def evolve_parent(parent: HarborTaskDir) -> dict[str, Any]:
             nonlocal quota_error
-            best_cand_dir: Path | None = None
-            best_evals: list[dict[str, Any]] | None = None
-            best_metrics: TaskMetrics | None = None
-            best_operator = ""
+            best_cand: tuple[Path, list[dict[str, Any]], TaskMetrics, str] | None = None
+            best_fb: tuple[Path, list[dict[str, Any]], TaskMetrics, str] | None = None
 
             for c_idx in range(1, config.candidates_per_seed + 1):
                 rng = _derive_rng(config.seed, parent.seed_id, gen, c_idx)
@@ -1205,12 +1233,14 @@ def run_evolution(
                 evals = None
                 metrics = None
                 weak_pruned = False
+                is_frontier_break = False
                 if gate_report.passed and cand_dir is not None:
                     check_stopped()
                     loaded_cand = load_task_dir(cand_dir)
+                    use_pruning = config.strong_first_pruning and not config.frontier_break
                     evals = evaluate_candidate_on_ladder(
                         loaded_cand.path, ladder, backend, agent_runner,
-                        max_workers=config.ladder_workers, strong_first_pruning=config.strong_first_pruning,
+                        max_workers=config.ladder_workers, strong_first_pruning=use_pruning,
                     )
                     nov = prompt_novelty(parent.instruction, loaded_cand.instruction)
                     weak_pruned = not any(row["tier"] == "weak" for row in evals)
@@ -1219,13 +1249,16 @@ def run_evolution(
                     else:
                         metrics = compute_ladder_metrics(evals, novelty=nov)
 
-                    if not weak_pruned and metrics is not None and (
-                        best_metrics is None or metrics.fitness > best_metrics.fitness
+                    if config.frontier_break and _is_frontier_break_metrics(metrics):
+                        assert metrics is not None
+                        is_frontier_break = True
+                        metrics = _calibrated_frontier_break_metrics(metrics)
+                        if best_fb is None or metrics.fitness > best_fb[2].fitness:
+                            best_fb = (cand_dir, evals, metrics, operator.name)
+                    elif not weak_pruned and metrics is not None and (
+                        best_cand is None or metrics.fitness > best_cand[2].fitness
                     ):
-                        best_cand_dir = cand_dir
-                        best_evals = evals
-                        best_metrics = metrics
-                        best_operator = operator.name
+                        best_cand = (cand_dir, evals, metrics, operator.name)
 
                 rec = {
                     "generation": gen,
@@ -1242,6 +1275,7 @@ def run_evolution(
                     "shadow_coupled_passed": shadow_coupled_passed,
                     "shadow_failed_stage": shadow_failed_stage,
                     "weak_pruned": weak_pruned,
+                    "frontier_break_candidate": is_frontier_break,
                     "metrics": metrics.to_dict() if metrics else None,
                 }
                 record_candidate(rec)
@@ -1254,11 +1288,48 @@ def run_evolution(
                     break
 
             check_stopped()
-            if best_cand_dir is not None and best_evals is not None and best_metrics is not None:
-                selected_dest = sel_root / best_cand_dir.name
+            return {"parent": parent, "best_cand": best_cand, "best_fb": best_fb}
+
+        try:
+            if config.seed_workers > 1:
+                with ThreadPoolExecutor(max_workers=config.seed_workers) as executor:
+                    outcomes = list(executor.map(evolve_parent, current_tasks))
+                parent_order = {parent.task_id: index for index, parent in enumerate(current_tasks)}
+                gen_telemetry.sort(key=lambda row: (parent_order[row["parent_id"]], row["candidate_idx"]))
+            else:
+                outcomes = [evolve_parent(parent) for parent in current_tasks]
+        except ClaudeQuotaExhausted as exc:
+            return stop_for_quota(exc, gen)
+
+        admitted_fb_seeds: set[str] = set()
+        if config.frontier_break:
+            by_domain: dict[str, list[dict[str, Any]]] = {}
+            for outcome in outcomes:
+                by_domain.setdefault(outcome["parent"].domain, []).append(outcome)
+            for domain_outcomes in by_domain.values():
+                cap = _frontier_break_cap(len(domain_outcomes), config.frontier_break_max_fraction)
+                if cap <= 0:
+                    continue
+                requesters = [
+                    o for o in domain_outcomes
+                    if o["best_fb"] is not None and (
+                        o["best_cand"] is None or o["best_fb"][2].fitness > o["best_cand"][2].fitness
+                    )
+                ]
+                requesters.sort(key=lambda o: (-o["best_fb"][2].fitness, o["parent"].seed_id))
+                admitted_fb_seeds.update(o["parent"].seed_id for o in requesters[:cap])
+
+        selections: list[tuple[HarborTaskDir, dict[str, Any]]] = []
+        for outcome in outcomes:
+            parent = outcome["parent"]
+            use_fb = parent.seed_id in admitted_fb_seeds and outcome["best_fb"] is not None
+            chosen = outcome["best_fb"] if use_fb else outcome["best_cand"]
+            if chosen is not None:
+                chosen_dir, best_evals, best_metrics, best_operator = chosen
+                selected_dest = sel_root / chosen_dir.name
                 if selected_dest.exists():
                     shutil.rmtree(selected_dest)
-                shutil.copytree(best_cand_dir, selected_dest, symlinks=True)
+                shutil.copytree(chosen_dir, selected_dest, symlinks=True)
                 sel_task = load_task_dir(selected_dest)
                 fallback = False
             else:
@@ -1267,8 +1338,7 @@ def run_evolution(
                 best_metrics = compute_ladder_metrics(best_evals, novelty=0.0)
                 best_operator = "fallback"
                 fallback = True
-
-            return sel_task, {
+            task_rec: dict[str, Any] = {
                 "task_id": sel_task.task_id,
                 "seed_id": sel_task.seed_id,
                 "domain": sel_task.domain,
@@ -1279,17 +1349,10 @@ def run_evolution(
                 "evals": best_evals,
                 "metrics": best_metrics.to_dict() if best_metrics else None,
             }
+            if config.frontier_break:
+                task_rec["frontier_break"] = use_fb
+            selections.append((sel_task, task_rec))
 
-        try:
-            if config.seed_workers > 1:
-                with ThreadPoolExecutor(max_workers=config.seed_workers) as executor:
-                    selections = list(executor.map(evolve_parent, current_tasks))
-                parent_order = {parent.task_id: index for index, parent in enumerate(current_tasks)}
-                gen_telemetry.sort(key=lambda row: (parent_order[row["parent_id"]], row["candidate_idx"]))
-            else:
-                selections = [evolve_parent(parent) for parent in current_tasks]
-        except ClaudeQuotaExhausted as exc:
-            return stop_for_quota(exc, gen)
         next_tasks = [task for task, _ in selections]
         gen_selected_records = [record for _, record in selections]
         write_dataset_inventory(sel_root, f"{config.arm}_g{gen}", [t.path for t in next_tasks])
@@ -1300,6 +1363,10 @@ def run_evolution(
             if gen_telemetry
             else 0.0,
         }
+        if config.frontier_break:
+            fb_count = sum(1 for r in gen_selected_records if r.get("frontier_break"))
+            gen_summary["frontier_break_count"] = fb_count
+            gen_summary["frontier_break_rate"] = round(fb_count / len(gen_selected_records), 4) if gen_selected_records else 0.0
         shadow_checked = [r for r in gen_telemetry if r["shadow_coupled_passed"] is not None]
         if shadow_checked:
             gen_summary["goodhart_cascade_rate"] = round(
