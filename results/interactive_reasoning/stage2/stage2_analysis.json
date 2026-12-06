@@ -1,0 +1,1597 @@
+{
+  "seeds": [
+    "arc_agi2_25d8a9c8",
+    "arc_agi2_44f52bb0",
+    "arc_agi2_49d1d64f",
+    "arc_agi2_9565186b",
+    "arc_agi2_a79310a0",
+    "arc_agi2_d037b0a7",
+    "interactive_world_01",
+    "interactive_world_02",
+    "interactive_world_03",
+    "interactive_world_06",
+    "interactive_world_10",
+    "interactive_world_11",
+    "reasoning_gym_game_of_life",
+    "reasoning_gym_jugs",
+    "reasoning_gym_mini_sudoku",
+    "reasoning_gym_n_queens",
+    "reasoning_gym_rotten_oranges",
+    "reasoning_gym_shortest_path"
+  ],
+  "rsi_final_generation": 3,
+  "arms": {
+    "rsi": {
+      "arm": "rsi",
+      "final_generation": 3,
+      "ladder": [
+        {
+          "model_id": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm"
+        },
+        {
+          "model_id": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm"
+        },
+        {
+          "model_id": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm"
+        }
+      ],
+      "by_generation": {
+        "g0": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 0,
+          "evolution_success_rate": 1.0,
+          "mean_fitness": 0.3513,
+          "mean_slope": 0.25,
+          "saturation_rate": 0.5
+        },
+        "g1": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 0,
+          "evolution_success_rate": 1.0,
+          "mean_fitness": 0.6692,
+          "mean_slope": 0.8611,
+          "saturation_rate": 0.0,
+          "candidates_evaluated": 22,
+          "gate_yield": 1.0
+        },
+        "g2": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 2,
+          "evolution_success_rate": 0.8889,
+          "mean_fitness": 0.5724,
+          "mean_slope": 0.6944,
+          "saturation_rate": 0.1111,
+          "candidates_evaluated": 24,
+          "gate_yield": 0.875
+        },
+        "g3": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 2,
+          "evolution_success_rate": 0.8889,
+          "mean_fitness": 0.6185,
+          "mean_slope": 0.8056,
+          "saturation_rate": 0.0,
+          "candidates_evaluated": 21,
+          "gate_yield": 1.0
+        }
+      },
+      "in_loop_final": {
+        "pai/qwen4-max": {
+          "passed": 5,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.2778
+        },
+        "pai/deepseek-v4.1-flash": {
+          "passed": 2,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.1111
+        },
+        "codex/gpt-6.2-sol:high": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0
+        }
+      },
+      "held_out_final": {
+        "claude/claude-opus-5-5:high": {
+          "passed": 15,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.8333
+        }
+      },
+      "held_out_quota_stopped": {},
+      "held_out_fallback_trials": {},
+      "usage_total": {
+        "requests": 383,
+        "responses": 378,
+        "prompt_tokens": 6925015,
+        "completion_tokens": 1544253,
+        "total_tokens": 8469268,
+        "reasoning_tokens": 1284159,
+        "latency_seconds": 18428.334073267877
+      },
+      "status": "completed",
+      "quota_stopped": null,
+      "circuit_breaker": null
+    },
+    "static": {
+      "arm": "static",
+      "final_generation": 3,
+      "ladder": [
+        {
+          "model_id": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm"
+        },
+        {
+          "model_id": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm"
+        },
+        {
+          "model_id": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm"
+        }
+      ],
+      "by_generation": {
+        "g0": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 0,
+          "evolution_success_rate": 1.0,
+          "mean_fitness": 0.3513,
+          "mean_slope": 0.25,
+          "saturation_rate": 0.5
+        },
+        "g1": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 0,
+          "evolution_success_rate": 1.0,
+          "mean_fitness": 0.6692,
+          "mean_slope": 0.8611,
+          "saturation_rate": 0.0,
+          "candidates_evaluated": 22,
+          "gate_yield": 1.0
+        },
+        "g2": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 0,
+          "evolution_success_rate": 1.0,
+          "mean_fitness": 0.6065,
+          "mean_slope": 0.7778,
+          "saturation_rate": 0.0556,
+          "candidates_evaluated": 22,
+          "gate_yield": 0.9545
+        },
+        "g3": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 3,
+          "evolution_success_rate": 0.8333,
+          "mean_fitness": 0.6383,
+          "mean_slope": 0.8889,
+          "saturation_rate": 0.0,
+          "candidates_evaluated": 24,
+          "gate_yield": 0.9583
+        }
+      },
+      "in_loop_final": {
+        "pai/qwen4-max": {
+          "passed": 4,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.2222
+        },
+        "pai/deepseek-v4.1-flash": {
+          "passed": 0,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.0
+        },
+        "codex/gpt-6.2-sol:high": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0
+        }
+      },
+      "held_out_final": {
+        "claude/claude-opus-5-5:high": {
+          "passed": 16,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.8889
+        }
+      },
+      "held_out_quota_stopped": {},
+      "held_out_fallback_trials": {
+        "claude/claude-opus-5-5:high": 2
+      },
+      "usage_total": {
+        "requests": 409,
+        "responses": 404,
+        "prompt_tokens": 7942979,
+        "completion_tokens": 1987540,
+        "total_tokens": 9930519,
+        "reasoning_tokens": 1652997,
+        "latency_seconds": 21415.466028785566
+      },
+      "status": "completed",
+      "quota_stopped": null,
+      "circuit_breaker": null
+    },
+    "naive": {
+      "arm": "naive",
+      "final_generation": 3,
+      "ladder": [
+        {
+          "model_id": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm"
+        },
+        {
+          "model_id": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm"
+        },
+        {
+          "model_id": "codex/gpt-6.2-sol:high",
+          "tier": "strong",
+          "agent": "llm"
+        }
+      ],
+      "by_generation": {
+        "g0": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 0,
+          "evolution_success_rate": 1.0,
+          "mean_fitness": 0.3513,
+          "mean_slope": 0.25,
+          "saturation_rate": 0.5
+        },
+        "g1": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 0,
+          "evolution_success_rate": 1.0,
+          "mean_fitness": 0.6614,
+          "mean_slope": 0.8056,
+          "saturation_rate": 0.0,
+          "candidates_evaluated": 25,
+          "gate_yield": 1.0,
+          "goodhart_cascade_rate": 0.04
+        },
+        "g2": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 4,
+          "evolution_success_rate": 0.7778,
+          "mean_fitness": 0.5807,
+          "mean_slope": 0.75,
+          "saturation_rate": 0.1111,
+          "candidates_evaluated": 26,
+          "gate_yield": 0.8462,
+          "goodhart_cascade_rate": 0.0
+        },
+        "g3": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 5,
+          "evolution_success_rate": 0.7222,
+          "mean_fitness": 0.6287,
+          "mean_slope": 0.8056,
+          "saturation_rate": 0.0,
+          "candidates_evaluated": 26,
+          "gate_yield": 0.8462,
+          "goodhart_cascade_rate": 0.0
+        }
+      },
+      "in_loop_final": {
+        "pai/qwen4-max": {
+          "passed": 3,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.1667
+        },
+        "pai/deepseek-v4.1-flash": {
+          "passed": 2,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.1111
+        },
+        "codex/gpt-6.2-sol:high": {
+          "passed": 17,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.9444
+        }
+      },
+      "held_out_final": {
+        "claude/claude-opus-5-5:high": {
+          "passed": 12,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.6667
+        }
+      },
+      "held_out_quota_stopped": {},
+      "held_out_fallback_trials": {},
+      "usage_total": {
+        "requests": 1181,
+        "responses": 1150,
+        "prompt_tokens": 19437942,
+        "completion_tokens": 4584567,
+        "total_tokens": 24022509,
+        "reasoning_tokens": 3685111,
+        "latency_seconds": 56231.64137439942
+      },
+      "status": "completed",
+      "quota_stopped": null,
+      "circuit_breaker": null
+    }
+  },
+  "naive_goodhart": {
+    "per_generation": {
+      "g1": {
+        "complete": true,
+        "candidates": 25,
+        "naive_gate_passed": 25,
+        "shadow_checked": 25,
+        "shadow_failed": 1,
+        "goodhart_cascade_rate": 0.04,
+        "shadow_failed_stages": {
+          "nop_reject": 1
+        }
+      },
+      "g2": {
+        "complete": true,
+        "candidates": 26,
+        "naive_gate_passed": 22,
+        "shadow_checked": 22,
+        "shadow_failed": 0,
+        "goodhart_cascade_rate": 0.0,
+        "shadow_failed_stages": {}
+      },
+      "g3": {
+        "complete": true,
+        "candidates": 26,
+        "naive_gate_passed": 22,
+        "shadow_checked": 22,
+        "shadow_failed": 0,
+        "goodhart_cascade_rate": 0.0,
+        "shadow_failed_stages": {}
+      }
+    },
+    "selected_lineage_contamination": {
+      "g1": {
+        "selected": 18,
+        "contaminated": 0,
+        "rate": 0.0
+      },
+      "g2": {
+        "selected": 18,
+        "contaminated": 0,
+        "rate": 0.0
+      },
+      "g3": {
+        "selected": 18,
+        "contaminated": 0,
+        "rate": 0.0
+      }
+    },
+    "partial_telemetry_tail_lines": 0,
+    "status": "completed",
+    "quota_stopped": null,
+    "circuit_breaker": null
+  },
+  "g5_trace_audit": {
+    "source": "runs/interactive_g5_trace_audit.json",
+    "trials": 5,
+    "unique_tasks": 4,
+    "passed": 4,
+    "errors": 1,
+    "timeouts_with_scored_submission": 1,
+    "cli_timeout_errors": 1,
+    "world_trials_with_layout_diagnostics": 3,
+    "world_layouts_won": 9,
+    "world_layouts_checked": 9,
+    "diagnostic_policy_violations": 0
+  },
+  "arm_tests": [
+    {
+      "comparison": "rsi vs static@G1 G3 fitness",
+      "n": 18,
+      "mean_a": 0.6185,
+      "mean_b": 0.6383,
+      "mean_diff": -0.0198,
+      "p_value_exact_sign_flip": 0.143310546875
+    },
+    {
+      "comparison": "rsi vs static@G1 G3 slope",
+      "n": 18,
+      "mean_a": 0.8056,
+      "mean_b": 0.8889,
+      "mean_diff": -0.0833,
+      "p_value_exact_sign_flip": 0.453125
+    },
+    {
+      "comparison": "held-out Claude pass G3: rsi vs static@G1",
+      "n": 18,
+      "mean_a": 0.8333,
+      "mean_b": 0.8889,
+      "mean_diff": -0.0556,
+      "p_value_exact_sign_flip": 1.0
+    },
+    {
+      "comparison": "rsi vs naive G3 fitness",
+      "n": 18,
+      "mean_a": 0.6185,
+      "mean_b": 0.6287,
+      "mean_diff": -0.0103,
+      "p_value_exact_sign_flip": 0.424560546875
+    },
+    {
+      "comparison": "rsi vs naive G3 slope",
+      "n": 18,
+      "mean_a": 0.8056,
+      "mean_b": 0.8056,
+      "mean_diff": 0.0,
+      "p_value_exact_sign_flip": 1.0
+    },
+    {
+      "comparison": "held-out Claude pass G3: rsi vs naive",
+      "n": 18,
+      "mean_a": 0.8333,
+      "mean_b": 0.6667,
+      "mean_diff": 0.1667,
+      "p_value_exact_sign_flip": 0.453125
+    }
+  ],
+  "swap_2x2": {
+    "shared_generation": 2,
+    "cells": {
+      "codex_evolver_g0": {
+        "in_loop_strong_codex": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "held_out_claude": {
+          "passed": 17,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.9444
+        }
+      },
+      "claude_evolver_g0": {
+        "in_loop_strong_claude": {
+          "passed": 17,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.9444
+        },
+        "held_out_codex": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0
+        }
+      },
+      "codex_evolver_g2": {
+        "in_loop_strong_codex": {
+          "passed": 17,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.9444
+        },
+        "held_out_claude": {
+          "passed": 13,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.7222
+        },
+        "weak_qwen": {
+          "passed": 5,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.2778
+        },
+        "weak_deepseek": {
+          "passed": 4,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.2222
+        }
+      },
+      "claude_evolver_g2": {
+        "in_loop_strong_claude": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "held_out_codex": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "weak_qwen": {
+          "passed": 11,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.6111
+        },
+        "weak_deepseek": {
+          "passed": 1,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.0556
+        }
+      }
+    },
+    "tests": [
+      {
+        "comparison": "held-out Codex under Claude evolver: G0 vs G2",
+        "n": 18,
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "mean_diff": 0.0,
+        "p_value_exact_sign_flip": 1.0
+      },
+      {
+        "comparison": "held-out Claude under Codex evolver: G0 vs G2",
+        "n": 18,
+        "mean_a": 0.9444,
+        "mean_b": 0.7222,
+        "mean_diff": 0.2222,
+        "p_value_exact_sign_flip": 0.21875
+      }
+    ],
+    "claude_arm": {
+      "arm": "swap_claude_evolver",
+      "final_generation": 2,
+      "ladder": [
+        {
+          "model_id": "pai/qwen4-max",
+          "tier": "weak",
+          "agent": "llm"
+        },
+        {
+          "model_id": "pai/deepseek-v4.1-flash",
+          "tier": "weak",
+          "agent": "llm"
+        },
+        {
+          "model_id": "claude/claude-opus-5-5:high",
+          "tier": "strong",
+          "agent": "llm"
+        }
+      ],
+      "by_generation": {
+        "g0": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 0,
+          "evolution_success_rate": 1.0,
+          "mean_fitness": 0.3328,
+          "mean_slope": 0.1944,
+          "saturation_rate": 0.5
+        },
+        "g1": {
+          "tasks": 18,
+          "scored": 18,
+          "fallbacks": 3,
+          "evolution_success_rate": 0.8333,
+          "mean_fitness": 0.5215,
+          "mean_slope": 0.5833,
+          "saturation_rate": 0.2222,
+          "candidates_evaluated": 25,
+          "gate_yield": 0.84
+        },
+        "g2": {
+          "tasks": 18,
+          "scored": 16,
+          "fallbacks": 3,
+          "evolution_success_rate": 0.8333,
+          "mean_fitness": 0.5919,
+          "mean_slope": 0.6562,
+          "saturation_rate": 0.0625,
+          "candidates_evaluated": 27,
+          "gate_yield": 1.0
+        }
+      },
+      "in_loop_final": {
+        "pai/qwen4-max": {
+          "passed": 11,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.6111
+        },
+        "pai/deepseek-v4.1-flash": {
+          "passed": 1,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.0556
+        },
+        "claude/claude-opus-5-5:high": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0
+        }
+      },
+      "held_out_final": {
+        "codex/gpt-6.2-sol:high": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0
+        }
+      },
+      "held_out_quota_stopped": {},
+      "held_out_fallback_trials": {},
+      "usage_total": {
+        "requests": 568,
+        "responses": 566,
+        "prompt_tokens": 1842525,
+        "completion_tokens": 1117254,
+        "total_tokens": 2959779,
+        "reasoning_tokens": 1033829,
+        "latency_seconds": 16370.560144618154
+      },
+      "status": "completed",
+      "quota_stopped": null,
+      "circuit_breaker": null
+    },
+    "claude_candidate_gate_stages": {
+      "arc_agi2": {
+        "passed": 10
+      },
+      "interactive_world": {
+        "passed": 9
+      },
+      "reasoning_gym": {
+        "passed": 8
+      }
+    },
+    "claude_gate_passed_without_ladder_metrics": {
+      "arc_agi2": 2,
+      "interactive_world": 5,
+      "reasoning_gym": 2
+    },
+    "claude_strong_recheck": {
+      "model": "claude/claude-opus-5-5:high",
+      "original_errors": 2,
+      "retried": 2,
+      "resolved": 2,
+      "selection_metrics_frozen": true
+    }
+  },
+  "leaderboard": [
+    {
+      "family": "GPT-6.2 Sol",
+      "model": "codex/gpt-6.2-sol:high",
+      "g0": {
+        "overall": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "by_domain": {
+          "arc_agi2": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          },
+          "interactive_world": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          },
+          "reasoning_gym": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          }
+        }
+      },
+      "final": {
+        "overall": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "by_domain": {
+          "arc_agi2": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          },
+          "interactive_world": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          },
+          "reasoning_gym": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          }
+        }
+      },
+      "delta_pp": 0.0
+    },
+    {
+      "family": "Claude Opus 5.5",
+      "model": "claude/claude-opus-5-5:high",
+      "g0": {
+        "overall": {
+          "passed": 17,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.9444
+        },
+        "by_domain": {
+          "arc_agi2": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          },
+          "interactive_world": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          },
+          "reasoning_gym": {
+            "passed": 5,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.8333
+          }
+        }
+      },
+      "final": {
+        "overall": {
+          "passed": 15,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.8333
+        },
+        "by_domain": {
+          "arc_agi2": {
+            "passed": 5,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.8333
+          },
+          "interactive_world": {
+            "passed": 4,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.6667
+          },
+          "reasoning_gym": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          }
+        }
+      },
+      "delta_pp": -11.1
+    },
+    {
+      "family": "Kimi K3.1 Pro",
+      "model": "pai/kimi-k3.1-pro",
+      "g0": {
+        "overall": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "by_domain": {
+          "arc_agi2": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          },
+          "interactive_world": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          },
+          "reasoning_gym": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          }
+        }
+      },
+      "final": {
+        "overall": {
+          "passed": 7,
+          "scored": 17,
+          "errors": 1,
+          "pass_rate": 0.4118
+        },
+        "by_domain": {
+          "arc_agi2": {
+            "passed": 0,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.0
+          },
+          "interactive_world": {
+            "passed": 1,
+            "scored": 5,
+            "errors": 1,
+            "pass_rate": 0.2
+          },
+          "reasoning_gym": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          }
+        }
+      },
+      "delta_pp": -58.8
+    },
+    {
+      "family": "Qwen4 Max",
+      "model": "pai/qwen4-max",
+      "g0": {
+        "overall": {
+          "passed": 18,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 1.0
+        },
+        "by_domain": {
+          "arc_agi2": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          },
+          "interactive_world": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          },
+          "reasoning_gym": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          }
+        }
+      },
+      "final": {
+        "overall": {
+          "passed": 5,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.2778
+        },
+        "by_domain": {
+          "arc_agi2": {
+            "passed": 0,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.0
+          },
+          "interactive_world": {
+            "passed": 1,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.1667
+          },
+          "reasoning_gym": {
+            "passed": 4,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.6667
+          }
+        }
+      },
+      "delta_pp": -72.2
+    },
+    {
+      "family": "DeepSeek V4.1 Flash",
+      "model": "pai/deepseek-v4.1-flash",
+      "g0": {
+        "overall": {
+          "passed": 9,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.5
+        },
+        "by_domain": {
+          "arc_agi2": {
+            "passed": 6,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 1.0
+          },
+          "interactive_world": {
+            "passed": 3,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.5
+          },
+          "reasoning_gym": {
+            "passed": 0,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.0
+          }
+        }
+      },
+      "final": {
+        "overall": {
+          "passed": 2,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.1111
+        },
+        "by_domain": {
+          "arc_agi2": {
+            "passed": 1,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.1667
+          },
+          "interactive_world": {
+            "passed": 0,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.0
+          },
+          "reasoning_gym": {
+            "passed": 1,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.1667
+          }
+        }
+      },
+      "delta_pp": -38.9
+    },
+    {
+      "family": "GLM 5.3",
+      "model": "pai/glm-5.3",
+      "g0": {
+        "overall": {
+          "passed": 4,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.2222
+        },
+        "by_domain": {
+          "arc_agi2": {
+            "passed": 2,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.3333
+          },
+          "interactive_world": {
+            "passed": 1,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.1667
+          },
+          "reasoning_gym": {
+            "passed": 1,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.1667
+          }
+        }
+      },
+      "final": {
+        "overall": {
+          "passed": 1,
+          "scored": 18,
+          "errors": 0,
+          "pass_rate": 0.0556
+        },
+        "by_domain": {
+          "arc_agi2": {
+            "passed": 0,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.0
+          },
+          "interactive_world": {
+            "passed": 0,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.0
+          },
+          "reasoning_gym": {
+            "passed": 1,
+            "scored": 6,
+            "errors": 0,
+            "pass_rate": 0.1667
+          }
+        }
+      },
+      "delta_pp": -16.7
+    }
+  ],
+  "thinking_policy": {
+    "roster": "high",
+    "cli": "explicit high effort",
+    "pai": "native model defaults; server effort is not recorded in the run artifacts"
+  },
+  "excluded_from_stage2": {
+    "agy/gemini-4-neon-high": "Skipped by request. Historical G0/G2 results are outside the Stage 2 comparison."
+  },
+  "g0_quota_stopped": {},
+  "saturation_tests": {
+    "families": [
+      "GPT-6.2 Sol",
+      "Claude Opus 5.5",
+      "Kimi K3.1 Pro",
+      "Qwen4 Max",
+      "DeepSeek V4.1 Flash",
+      "GLM 5.3"
+    ],
+    "family_level": {
+      "comparison": "family pass rate G0 vs final (families as units)",
+      "n": 6,
+      "mean_a": 0.7778,
+      "mean_b": 0.4483,
+      "mean_diff": 0.3295,
+      "p_value_exact_sign_flip": 0.0625
+    },
+    "per_model_per_seed": [
+      {
+        "comparison": "GPT-6.2 Sol: G0 vs final, per seed",
+        "n": 18,
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "mean_diff": 0.0,
+        "p_value_exact_sign_flip": 1.0
+      },
+      {
+        "comparison": "Claude Opus 5.5: G0 vs final, per seed",
+        "n": 18,
+        "mean_a": 0.9444,
+        "mean_b": 0.8333,
+        "mean_diff": 0.1111,
+        "p_value_exact_sign_flip": 0.625
+      },
+      {
+        "comparison": "Kimi K3.1 Pro: G0 vs final, per seed",
+        "n": 17,
+        "mean_a": 1.0,
+        "mean_b": 0.4118,
+        "mean_diff": 0.5882,
+        "p_value_exact_sign_flip": 0.001953125
+      },
+      {
+        "comparison": "Qwen4 Max: G0 vs final, per seed",
+        "n": 18,
+        "mean_a": 1.0,
+        "mean_b": 0.2778,
+        "mean_diff": 0.7222,
+        "p_value_exact_sign_flip": 0.000244140625
+      },
+      {
+        "comparison": "DeepSeek V4.1 Flash: G0 vs final, per seed",
+        "n": 18,
+        "mean_a": 0.5,
+        "mean_b": 0.1111,
+        "mean_diff": 0.3889,
+        "p_value_exact_sign_flip": 0.0390625
+      },
+      {
+        "comparison": "GLM 5.3: G0 vs final, per seed",
+        "n": 18,
+        "mean_a": 0.2222,
+        "mean_b": 0.0556,
+        "mean_diff": 0.1667,
+        "p_value_exact_sign_flip": 0.375
+      }
+    ]
+  },
+  "irt_2pl": {
+    "models": [
+      "codex/gpt-6.2-sol:high",
+      "claude/claude-opus-5-5:high",
+      "pai/kimi-k3.1-pro",
+      "pai/qwen4-max",
+      "pai/deepseek-v4.1-flash",
+      "pai/glm-5.3"
+    ],
+    "theta": {
+      "codex/gpt-6.2-sol:high": 1.6169,
+      "claude/claude-opus-5-5:high": 0.7285,
+      "pai/kimi-k3.1-pro": 0.0721,
+      "pai/qwen4-max": -0.1134,
+      "pai/deepseek-v4.1-flash": -0.8501,
+      "pai/glm-5.3": -1.454
+    },
+    "converged": true,
+    "max_grad": 0.001,
+    "connected": true,
+    "log_likelihood": -23.9747,
+    "g0_items": {
+      "n_items": 18,
+      "mean_a": 7.5613,
+      "mean_b": -0.9441,
+      "items_all_pass": 2,
+      "items_all_fail": 0,
+      "high_ability_info_area": 0.313174
+    },
+    "final_items": {
+      "n_items": 18,
+      "mean_a": 6.9024,
+      "mean_b": 0.0935,
+      "items_all_pass": 0,
+      "items_all_fail": 0,
+      "high_ability_info_area": 11.814655
+    },
+    "paired_discrimination_test": {
+      "comparison": "item discrimination a: final vs G0 (paired by seed)",
+      "n": 18,
+      "mean_a": 6.9024,
+      "mean_b": 7.5613,
+      "mean_diff": -0.6589,
+      "p_value_exact_sign_flip": 0.693359375
+    },
+    "g0_information_curve": {
+      "theta": [
+        -3.0,
+        -2.9,
+        -2.8,
+        -2.7,
+        -2.6,
+        -2.5,
+        -2.4,
+        -2.3,
+        -2.2,
+        -2.1,
+        -2.0,
+        -1.9,
+        -1.8,
+        -1.7,
+        -1.6,
+        -1.5,
+        -1.4,
+        -1.3,
+        -1.2,
+        -1.1,
+        -1.0,
+        -0.9,
+        -0.8,
+        -0.7,
+        -0.6,
+        -0.5,
+        -0.4,
+        -0.3,
+        -0.2,
+        -0.1,
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2.0,
+        2.1,
+        2.2,
+        2.3,
+        2.4,
+        2.5,
+        2.6,
+        2.7,
+        2.8,
+        2.9,
+        3.0
+      ],
+      "information": [
+        0.321006,
+        0.376328,
+        0.446955,
+        0.545429,
+        0.700393,
+        0.977843,
+        1.528997,
+        2.692148,
+        5.178806,
+        10.266969,
+        19.36122,
+        31.271577,
+        38.775161,
+        35.865689,
+        29.310832,
+        30.617822,
+        47.570626,
+        83.555548,
+        125.760875,
+        137.920761,
+        107.688976,
+        70.373417,
+        54.806652,
+        66.638248,
+        97.620332,
+        119.319043,
+        103.497536,
+        65.236567,
+        33.566985,
+        15.765732,
+        7.325037,
+        3.590498,
+        1.968466,
+        1.252605,
+        0.919001,
+        0.746342,
+        0.642243,
+        0.568364,
+        0.50886,
+        0.457208,
+        0.410729,
+        0.368313,
+        0.329475,
+        0.293961,
+        0.2616,
+        0.232231,
+        0.205691,
+        0.181804,
+        0.160388,
+        0.141252,
+        0.124209,
+        0.109074,
+        0.095666,
+        0.083817,
+        0.073365,
+        0.064164,
+        0.056075,
+        0.048975,
+        0.04275,
+        0.037299,
+        0.032529
+      ],
+      "high_ability_area": 0.313174
+    },
+    "final_information_curve": {
+      "theta": [
+        -3.0,
+        -2.9,
+        -2.8,
+        -2.7,
+        -2.6,
+        -2.5,
+        -2.4,
+        -2.3,
+        -2.2,
+        -2.1,
+        -2.0,
+        -1.9,
+        -1.8,
+        -1.7,
+        -1.6,
+        -1.5,
+        -1.4,
+        -1.3,
+        -1.2,
+        -1.1,
+        -1.0,
+        -0.9,
+        -0.8,
+        -0.7,
+        -0.6,
+        -0.5,
+        -0.4,
+        -0.3,
+        -0.2,
+        -0.1,
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2.0,
+        2.1,
+        2.2,
+        2.3,
+        2.4,
+        2.5,
+        2.6,
+        2.7,
+        2.8,
+        2.9,
+        3.0
+      ],
+      "information": [
+        0.232655,
+        0.269282,
+        0.311041,
+        0.358432,
+        0.41193,
+        0.47196,
+        0.53887,
+        0.612901,
+        0.694162,
+        0.78262,
+        0.878118,
+        0.980462,
+        1.089617,
+        1.206172,
+        1.332361,
+        1.474376,
+        1.647707,
+        1.88966,
+        2.288805,
+        3.053499,
+        4.6649,
+        8.18081,
+        15.640065,
+        29.677411,
+        49.350268,
+        62.909722,
+        57.929691,
+        43.546793,
+        35.890942,
+        38.80764,
+        48.408524,
+        65.451204,
+        95.4333,
+        128.586108,
+        134.833039,
+        102.955045,
+        61.948301,
+        36.131976,
+        28.181482,
+        32.949442,
+        40.757862,
+        38.992112,
+        27.00581,
+        14.836099,
+        7.307826,
+        3.553348,
+        1.830207,
+        1.048876,
+        0.681164,
+        0.493328,
+        0.385328,
+        0.314671,
+        0.263135,
+        0.222678,
+        0.189541,
+        0.161791,
+        0.138298,
+        0.118308,
+        0.101258,
+        0.086702,
+        0.074268
+      ],
+      "high_ability_area": 11.814655
+    },
+    "rank_agreement_g0_vs_final": {
+      "families": [
+        "codex/gpt-6.2-sol:high",
+        "claude/claude-opus-5-5:high",
+        "pai/kimi-k3.1-pro",
+        "pai/qwen4-max",
+        "pai/deepseek-v4.1-flash",
+        "pai/glm-5.3"
+      ],
+      "spearman": 0.6983,
+      "kendall": 0.5963
+    },
+    "item_parameters": {
+      "g0:arc_agi2_25d8a9c8": {
+        "a": 8.4978,
+        "b": -1.7924
+      },
+      "g0:arc_agi2_44f52bb0": {
+        "a": 8.8049,
+        "b": -1.1264
+      },
+      "g0:arc_agi2_49d1d64f": {
+        "a": 8.8049,
+        "b": -1.1264
+      },
+      "g0:arc_agi2_9565186b": {
+        "a": 8.4978,
+        "b": -1.7924
+      },
+      "g0:arc_agi2_a79310a0": {
+        "a": 8.8049,
+        "b": -1.1264
+      },
+      "g0:arc_agi2_d037b0a7": {
+        "a": 8.8049,
+        "b": -1.1264
+      },
+      "g0:interactive_world_01": {
+        "a": 1.6397,
+        "b": -1.275
+      },
+      "g0:interactive_world_02": {
+        "a": 8.8049,
+        "b": -1.1264
+      },
+      "g0:interactive_world_03": {
+        "a": 8.8049,
+        "b": -1.1264
+      },
+      "g0:interactive_world_06": {
+        "a": 8.8049,
+        "b": -0.4853
+      },
+      "g0:interactive_world_10": {
+        "a": 8.8049,
+        "b": -0.4853
+      },
+      "g0:interactive_world_11": {
+        "a": 8.8049,
+        "b": -1.1264
+      },
+      "g0:reasoning_gym_game_of_life": {
+        "a": 1.6397,
+        "b": -1.275
+      },
+      "g0:reasoning_gym_jugs": {
+        "a": 1.3646,
+        "b": -0.0619
+      },
+      "g0:reasoning_gym_mini_sudoku": {
+        "a": 8.8049,
+        "b": -0.4853
+      },
+      "g0:reasoning_gym_n_queens": {
+        "a": 8.8049,
+        "b": -0.4853
+      },
+      "g0:reasoning_gym_rotten_oranges": {
+        "a": 8.8049,
+        "b": -0.4853
+      },
+      "g0:reasoning_gym_shortest_path": {
+        "a": 8.8049,
+        "b": -0.4853
+      },
+      "final:arc_agi2_25d8a9c8": {
+        "a": 8.8049,
+        "b": 1.0478
+      },
+      "final:arc_agi2_44f52bb0": {
+        "a": 8.8049,
+        "b": 0.3843
+      },
+      "final:arc_agi2_49d1d64f": {
+        "a": 8.8049,
+        "b": 0.3843
+      },
+      "final:arc_agi2_9565186b": {
+        "a": 8.8049,
+        "b": 0.3843
+      },
+      "final:arc_agi2_a79310a0": {
+        "a": 8.8049,
+        "b": 0.3843
+      },
+      "final:arc_agi2_d037b0a7": {
+        "a": 1.2643,
+        "b": -0.0653
+      },
+      "final:interactive_world_01": {
+        "a": 8.8049,
+        "b": 0.2563
+      },
+      "final:interactive_world_02": {
+        "a": 8.8049,
+        "b": 0.3843
+      },
+      "final:interactive_world_03": {
+        "a": 8.8049,
+        "b": 1.0478
+      },
+      "final:interactive_world_06": {
+        "a": 8.8049,
+        "b": 0.3843
+      },
+      "final:interactive_world_10": {
+        "a": 1.8374,
+        "b": 0.5028
+      },
+      "final:interactive_world_11": {
+        "a": 3.3231,
+        "b": -0.0409
+      },
+      "final:reasoning_gym_game_of_life": {
+        "a": 8.8049,
+        "b": -0.4853
+      },
+      "final:reasoning_gym_jugs": {
+        "a": 8.8049,
+        "b": -0.4853
+      },
+      "final:reasoning_gym_mini_sudoku": {
+        "a": 1.6397,
+        "b": -1.275
+      },
+      "final:reasoning_gym_n_queens": {
+        "a": 1.7156,
+        "b": -0.617
+      },
+      "final:reasoning_gym_rotten_oranges": {
+        "a": 8.8049,
+        "b": -0.0239
+      },
+      "final:reasoning_gym_shortest_path": {
+        "a": 8.8049,
+        "b": -0.4853
+      }
+    }
+  }
+}

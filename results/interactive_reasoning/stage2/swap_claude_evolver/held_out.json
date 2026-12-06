@@ -1,0 +1,301 @@
+{
+  "generation": 2,
+  "arm": "rsi",
+  "quota_stopped_models": {},
+  "pass_rate_by_model": {
+    "codex/gpt-6.2-sol:high": 1
+  },
+  "error_rate_by_model": {
+    "codex/gpt-6.2-sol:high": 0
+  },
+  "tasks": [
+    {
+      "task_id": "arc_agi2_25d8a9c8_rsi_g2_c2",
+      "seed_id": "arc_agi2_25d8a9c8",
+      "domain": "arc_agi2",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 83.7361
+        }
+      ]
+    },
+    {
+      "task_id": "arc_agi2_44f52bb0_rsi_g2_c2",
+      "seed_id": "arc_agi2_44f52bb0",
+      "domain": "arc_agi2",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 105.0268
+        }
+      ]
+    },
+    {
+      "task_id": "arc_agi2_49d1d64f_rsi_g2_c1",
+      "seed_id": "arc_agi2_49d1d64f",
+      "domain": "arc_agi2",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 190.3254
+        }
+      ]
+    },
+    {
+      "task_id": "arc_agi2_9565186b_rsi_g2_c1",
+      "seed_id": "arc_agi2_9565186b",
+      "domain": "arc_agi2",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 211.4415
+        }
+      ]
+    },
+    {
+      "task_id": "arc_agi2_a79310a0_rsi_g2_c2",
+      "seed_id": "arc_agi2_a79310a0",
+      "domain": "arc_agi2",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 100.3185
+        }
+      ]
+    },
+    {
+      "task_id": "arc_agi2_d037b0a7_rsi_g2_c2",
+      "seed_id": "arc_agi2_d037b0a7",
+      "domain": "arc_agi2",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 92.219
+        }
+      ]
+    },
+    {
+      "task_id": "interactive_world_01_rsi_g2_c1",
+      "seed_id": "interactive_world_01",
+      "domain": "interactive_world",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 326.1775
+        }
+      ]
+    },
+    {
+      "task_id": "interactive_world_02_rsi_g1_c1",
+      "seed_id": "interactive_world_02",
+      "domain": "interactive_world",
+      "fallback": true,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 321.1573
+        }
+      ]
+    },
+    {
+      "task_id": "interactive_world_03_rsi_g2_c2",
+      "seed_id": "interactive_world_03",
+      "domain": "interactive_world",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 177.9202
+        }
+      ]
+    },
+    {
+      "task_id": "interactive_world_06_rsi_g1_c1",
+      "seed_id": "interactive_world_06",
+      "domain": "interactive_world",
+      "fallback": true,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 382.035
+        }
+      ]
+    },
+    {
+      "task_id": "interactive_world_10_rsi_g2_c1",
+      "seed_id": "interactive_world_10",
+      "domain": "interactive_world",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 251.9506
+        }
+      ]
+    },
+    {
+      "task_id": "interactive_world_11_rsi_g2_c1",
+      "seed_id": "interactive_world_11",
+      "domain": "interactive_world",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 283.0659
+        }
+      ]
+    },
+    {
+      "task_id": "reasoning_gym_game_of_life_rsi_g1_c1",
+      "seed_id": "reasoning_gym_game_of_life",
+      "domain": "reasoning_gym",
+      "fallback": true,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 139.1395
+        }
+      ]
+    },
+    {
+      "task_id": "reasoning_gym_jugs_rsi_g2_c1",
+      "seed_id": "reasoning_gym_jugs",
+      "domain": "reasoning_gym",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 171.5204
+        }
+      ]
+    },
+    {
+      "task_id": "reasoning_gym_mini_sudoku_rsi_g2_c1",
+      "seed_id": "reasoning_gym_mini_sudoku",
+      "domain": "reasoning_gym",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 210.2408
+        }
+      ]
+    },
+    {
+      "task_id": "reasoning_gym_n_queens_rsi_g2_c1",
+      "seed_id": "reasoning_gym_n_queens",
+      "domain": "reasoning_gym",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 115.0501
+        }
+      ]
+    },
+    {
+      "task_id": "reasoning_gym_rotten_oranges_rsi_g2_c2",
+      "seed_id": "reasoning_gym_rotten_oranges",
+      "domain": "reasoning_gym",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 125.3545
+        }
+      ]
+    },
+    {
+      "task_id": "reasoning_gym_shortest_path_rsi_g2_c1",
+      "seed_id": "reasoning_gym_shortest_path",
+      "domain": "reasoning_gym",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "codex/gpt-6.2-sol:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 192.7656
+        }
+      ]
+    }
+  ]
+}

@@ -4,5 +4,7 @@ __pycache__/
 .pytest_cache/
 *.pyc
 runs/
+data/
+.assets/
 website/node_modules/
 website/dist/

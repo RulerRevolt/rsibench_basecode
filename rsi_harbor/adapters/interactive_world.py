@@ -2173,7 +2173,7 @@ def _build_task(world_raw: dict[str, Any], seed_id: str) -> HarborTaskSpec:
             "explore_budget": explore_budget,
             "spec_sha256": hashlib.sha256(_encode_spec(spec)).hexdigest(),
         },
-        verifier_timeout_sec=max(60.0, 35.0 * len(world["layouts"])), agent_timeout_sec=900.0,
+        verifier_timeout_sec=max(60.0, 35.0 * len(world["layouts"])), agent_timeout_sec=1200.0,
     )
 
 

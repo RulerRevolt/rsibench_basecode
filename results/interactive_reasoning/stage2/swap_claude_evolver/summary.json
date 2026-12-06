@@ -1,0 +1,107 @@
+{
+  "arm": "rsi",
+  "seed": 42,
+  "generations": 2,
+  "domains": [
+    "arc_agi2",
+    "interactive_world",
+    "reasoning_gym"
+  ],
+  "ladder": [
+    {
+      "model_id": "pai/qwen4-max",
+      "tier": "weak",
+      "agent": "llm"
+    },
+    {
+      "model_id": "pai/deepseek-v4.1-flash",
+      "tier": "weak",
+      "agent": "llm"
+    },
+    {
+      "model_id": "claude/claude-opus-5-5:high",
+      "tier": "strong",
+      "agent": "llm"
+    }
+  ],
+  "by_generation": {
+    "g0": {
+      "tasks": 18,
+      "scored": 18,
+      "fallbacks": 0,
+      "evolution_success_rate": 1.0,
+      "mean_fitness": 0.3328,
+      "mean_slope": 0.1944,
+      "saturation_rate": 0.5
+    },
+    "g1": {
+      "tasks": 18,
+      "scored": 18,
+      "fallbacks": 3,
+      "evolution_success_rate": 0.8333,
+      "mean_fitness": 0.5215,
+      "mean_slope": 0.5833,
+      "saturation_rate": 0.2222,
+      "candidates_evaluated": 25,
+      "gate_yield": 0.84
+    },
+    "g2": {
+      "tasks": 18,
+      "scored": 16,
+      "fallbacks": 3,
+      "evolution_success_rate": 0.8333,
+      "mean_fitness": 0.5919,
+      "mean_slope": 0.6562,
+      "saturation_rate": 0.0625,
+      "candidates_evaluated": 27,
+      "gate_yield": 1.0
+    }
+  },
+  "held_out_final_pass_rate": {
+    "codex/gpt-6.2-sol:high": 1
+  },
+  "held_out_final_error_rate": {
+    "codex/gpt-6.2-sol:high": 0
+  },
+  "isolation_mode": "jail",
+  "usage": {
+    "total": {
+      "requests": 568,
+      "responses": 566,
+      "prompt_tokens": 1842525,
+      "completion_tokens": 1117254,
+      "total_tokens": 2959779,
+      "reasoning_tokens": 1033829,
+      "latency_seconds": 16370.560144618154
+    },
+    "by_model": {
+      "claude-evolver/claude-opus-5-5:high": {
+        "requests": 30,
+        "responses": 28,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0,
+        "reasoning_tokens": 0,
+        "latency_seconds": 4872.884366029641
+      },
+      "pai/deepseek-v4.1-flash": {
+        "requests": 265,
+        "responses": 265,
+        "prompt_tokens": 653665,
+        "completion_tokens": 299576,
+        "total_tokens": 953241,
+        "reasoning_tokens": 274571,
+        "latency_seconds": 1932.3717105276883
+      },
+      "pai/qwen4-max": {
+        "requests": 273,
+        "responses": 273,
+        "prompt_tokens": 1188860,
+        "completion_tokens": 817678,
+        "total_tokens": 2006538,
+        "reasoning_tokens": 759258,
+        "latency_seconds": 9565.304068060825
+      }
+    }
+  }
+}

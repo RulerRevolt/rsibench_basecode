@@ -31,6 +31,8 @@ import tempfile
 import tomllib
 from typing import Any
 
+from .asset_store import _normalize_sha256
+
 
 HARBOR_SCHEMA_VERSION = "1.4"
 ARMS = ("seed", "rsi", "static", "naive", "perturbation", "best_of_n")
@@ -41,6 +43,10 @@ WORKDIR /workspace
 COPY workspace/ /workspace/
 CMD ["tail", "-f", "/dev/null"]
 """
+_SECRET_PATTERN = re.compile(
+    r"(?<![A-Za-z0-9_-])(?:sk-(?:ant-|proj-)[A-Za-z0-9_-]+|sk-[A-Za-z0-9]{20,}"
+    r"|ghp_[A-Za-z0-9]{20,}|PAI_API_KEY=)"
+)
 
 
 def _toml_quote(value: str) -> str:
@@ -55,7 +61,7 @@ def _toml_quote(value: str) -> str:
 
 
 def _safe_rel_path(rel_path: str, label: str = "path") -> Path:
-    if not isinstance(rel_path, str) or not rel_path.strip():
+    if not isinstance(rel_path, str) or not rel_path.strip() or "\0" in rel_path:
         raise ValueError(f"{label} must be a non-empty relative path")
     p = Path(rel_path)
     if p.is_absolute() or ".." in p.parts:
@@ -63,6 +69,25 @@ def _safe_rel_path(rel_path: str, label: str = "path") -> Path:
     normalized = Path(*[part for part in p.parts if part not in ("", ".")])
     if not normalized.parts:
         raise ValueError(f"Empty normalized {label}: {rel_path!r}")
+    return normalized
+
+
+def _validate_asset_refs(
+    refs: dict[str, dict[str, str]],
+) -> dict[str, dict[str, str]]:
+    if not isinstance(refs, dict):
+        raise ValueError("asset_refs must be a mapping")
+    normalized = {}
+    for rel, ref in refs.items():
+        path = _safe_rel_path(rel, "asset path")
+        if len(path.parts) < 2 or not rel.startswith(("workspace/", "tests/")):
+            raise ValueError(f"Asset path must start with workspace/ or tests/: {rel!r}")
+        if not isinstance(ref, dict) or ref.keys() != {"sha256", "mode"} or ref["mode"] not in ("copy", "ro"):
+            raise ValueError(f"Asset reference must have sha256 and mode (copy or ro): {rel!r}")
+        key = path.as_posix()
+        if key in normalized:
+            raise ValueError(f"Duplicate normalized asset path: {key!r}")
+        normalized[key] = {"sha256": _normalize_sha256(ref["sha256"]), "mode": ref["mode"]}
     return normalized
 
 
@@ -109,6 +134,7 @@ class HarborTaskSpec:
     memory_mb: int = 1024
     fallback: bool = False
     extra_metadata: dict[str, Any] = field(default_factory=dict)
+    asset_refs: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def normalized_decoys(self) -> dict[str, str]:
         out: dict[str, str] = {}
@@ -152,8 +178,11 @@ class HarborTaskSpec:
                 raise ValueError(f"decoy {name!r} script must be non-empty")
         if not isinstance(self.workspace_files, dict):
             raise ValueError("workspace_files must be a dict[str, str]")
+        refs = _validate_asset_refs(self.asset_refs)
         for rel, content in self.workspace_files.items():
-            _safe_rel_path(rel, "workspace file path")
+            path = _safe_rel_path(rel, "workspace file path")
+            if f"workspace/{path.as_posix()}" in refs:
+                raise ValueError(f"Path collision between workspace_files and asset_refs: {path}")
             if not isinstance(content, str):
                 raise ValueError(f"workspace file {rel!r} content must be a string")
         for rel, blob in self.extra_environment_bytes.items():
@@ -214,6 +243,7 @@ class HarborTaskSpec:
             "decoy_names": sorted(self.normalized_decoys().keys()),
             "fallback": bool(self.fallback),
             "extra_metadata": self.extra_metadata,
+            "asset_refs": _validate_asset_refs(self.asset_refs),
         }
 
     def to_dict(self) -> dict[str, Any]:
@@ -297,8 +327,17 @@ class HarborTaskDir:
         return float(self.task_toml.get("environment", {}).get("build_timeout_sec", 600.0))
 
     @property
+    def memory_mb(self) -> int | None:
+        memory = self.task_toml.get("environment", {}).get("memory_mb")
+        return None if memory is None else int(memory)
+
+    @property
     def workspace_dir(self) -> Path:
         return self.path / "environment" / "workspace"
+
+    @property
+    def asset_refs(self) -> dict[str, dict[str, str]]:
+        return _validate_asset_refs(self.rsi_meta.get("asset_refs", {}))
 
     def to_spec(self) -> HarborTaskSpec:
         workspace_files: dict[str, str] = {}
@@ -373,6 +412,7 @@ class HarborTaskDir:
             memory_mb=int(env_cfg.get("memory_mb", 1024)),
             fallback=self.fallback,
             extra_metadata=dict(self.rsi_meta.get("extra_metadata", {})),
+            asset_refs=self.asset_refs,
         )
 
 
@@ -387,6 +427,11 @@ def _write_executable(path: Path, content: str) -> None:
 
 def materialize_task(spec: HarborTaskSpec, parent_dir: Path, overwrite: bool = True) -> Path:
     """Atomically write a Harbor-compliant task directory to `<parent_dir>/<task_id>`."""
+    for field_name in ("instruction", "solve_script", "test_script", "workspace_files", "decoys"):
+        content = getattr(spec, field_name)
+        texts = (*content.keys(), *content.values()) if isinstance(content, dict) else (content,)
+        if any(isinstance(value, str) and _SECRET_PATTERN.search(value) for value in texts):
+            raise ValueError(f"Possible leaked secret in task {field_name}")
     spec.validate()
     parent_dir = Path(parent_dir)
     parent_dir.mkdir(parents=True, exist_ok=True)

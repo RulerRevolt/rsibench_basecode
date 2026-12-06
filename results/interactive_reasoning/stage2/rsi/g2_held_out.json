@@ -1,0 +1,301 @@
+{
+  "generation": 2,
+  "arm": "rsi",
+  "quota_stopped_models": {},
+  "pass_rate_by_model": {
+    "claude/claude-opus-5-5:high": 0.7222
+  },
+  "error_rate_by_model": {
+    "claude/claude-opus-5-5:high": 0
+  },
+  "tasks": [
+    {
+      "task_id": "arc_agi2_25d8a9c8_rsi_g2_c1",
+      "seed_id": "arc_agi2_25d8a9c8",
+      "domain": "arc_agi2",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 154.0923
+        }
+      ]
+    },
+    {
+      "task_id": "arc_agi2_44f52bb0_rsi_g1_c2",
+      "seed_id": "arc_agi2_44f52bb0",
+      "domain": "arc_agi2",
+      "fallback": true,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 48.024
+        }
+      ]
+    },
+    {
+      "task_id": "arc_agi2_49d1d64f_rsi_g1_c2",
+      "seed_id": "arc_agi2_49d1d64f",
+      "domain": "arc_agi2",
+      "fallback": true,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 34.0927
+        }
+      ]
+    },
+    {
+      "task_id": "arc_agi2_9565186b_rsi_g2_c2",
+      "seed_id": "arc_agi2_9565186b",
+      "domain": "arc_agi2",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": false,
+          "reward": 0.0,
+          "error": false,
+          "latency_seconds": 149.8728
+        }
+      ]
+    },
+    {
+      "task_id": "arc_agi2_a79310a0_rsi_g2_c1",
+      "seed_id": "arc_agi2_a79310a0",
+      "domain": "arc_agi2",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 70.8263
+        }
+      ]
+    },
+    {
+      "task_id": "arc_agi2_d037b0a7_rsi_g2_c1",
+      "seed_id": "arc_agi2_d037b0a7",
+      "domain": "arc_agi2",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 83.9501
+        }
+      ]
+    },
+    {
+      "task_id": "interactive_world_01_rsi_g2_c1",
+      "seed_id": "interactive_world_01",
+      "domain": "interactive_world",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 334.0638
+        }
+      ]
+    },
+    {
+      "task_id": "interactive_world_02_rsi_g2_c2",
+      "seed_id": "interactive_world_02",
+      "domain": "interactive_world",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 313.4439
+        }
+      ]
+    },
+    {
+      "task_id": "interactive_world_03_rsi_g2_c1",
+      "seed_id": "interactive_world_03",
+      "domain": "interactive_world",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": false,
+          "reward": 0.0,
+          "error": false,
+          "latency_seconds": 175.7686
+        }
+      ]
+    },
+    {
+      "task_id": "interactive_world_06_rsi_g2_c1",
+      "seed_id": "interactive_world_06",
+      "domain": "interactive_world",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": false,
+          "reward": 0.0,
+          "error": false,
+          "latency_seconds": 70.4752
+        }
+      ]
+    },
+    {
+      "task_id": "interactive_world_10_rsi_g2_c1",
+      "seed_id": "interactive_world_10",
+      "domain": "interactive_world",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 198.1593
+        }
+      ]
+    },
+    {
+      "task_id": "interactive_world_11_rsi_g2_c1",
+      "seed_id": "interactive_world_11",
+      "domain": "interactive_world",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": false,
+          "reward": 0.0,
+          "error": false,
+          "latency_seconds": 223.4341
+        }
+      ]
+    },
+    {
+      "task_id": "reasoning_gym_game_of_life_rsi_g2_c1",
+      "seed_id": "reasoning_gym_game_of_life",
+      "domain": "reasoning_gym",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 278.288
+        }
+      ]
+    },
+    {
+      "task_id": "reasoning_gym_jugs_rsi_g2_c1",
+      "seed_id": "reasoning_gym_jugs",
+      "domain": "reasoning_gym",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 41.0247
+        }
+      ]
+    },
+    {
+      "task_id": "reasoning_gym_mini_sudoku_rsi_g2_c1",
+      "seed_id": "reasoning_gym_mini_sudoku",
+      "domain": "reasoning_gym",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 23.8811
+        }
+      ]
+    },
+    {
+      "task_id": "reasoning_gym_n_queens_rsi_g2_c1",
+      "seed_id": "reasoning_gym_n_queens",
+      "domain": "reasoning_gym",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 211.1435
+        }
+      ]
+    },
+    {
+      "task_id": "reasoning_gym_rotten_oranges_rsi_g2_c1",
+      "seed_id": "reasoning_gym_rotten_oranges",
+      "domain": "reasoning_gym",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": false,
+          "reward": 0.0,
+          "error": false,
+          "latency_seconds": 49.6978
+        }
+      ]
+    },
+    {
+      "task_id": "reasoning_gym_shortest_path_rsi_g2_c2",
+      "seed_id": "reasoning_gym_shortest_path",
+      "domain": "reasoning_gym",
+      "fallback": false,
+      "evals": [
+        {
+          "model": "claude/claude-opus-5-5:high",
+          "tier": "held_out",
+          "passed": true,
+          "reward": 1.0,
+          "error": false,
+          "latency_seconds": 42.116
+        }
+      ]
+    }
+  ]
+}

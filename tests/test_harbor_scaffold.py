@@ -63,7 +63,8 @@ def _all_starter_specs() -> list[HarborTaskSpec]:
 def test_all_starter_seeds_match_harbor_contract_and_pass_coupled_gate(tmp_path: Path):
     backend = LocalSandboxBackend()
     specs = _all_starter_specs()
-    assert len(specs) == 6
+    assert len(specs) == 2 * len(ADAPTER_REGISTRY)
+    assert len(specs) == 2 * len(ADAPTER_REGISTRY)
 
     task_dirs = []
     for spec in specs:
@@ -91,7 +92,7 @@ def test_all_starter_seeds_match_harbor_contract_and_pass_coupled_gate(tmp_path:
     inv = write_dataset_inventory(tmp_path, "pilot-g0", task_dirs)
     assert inv.name == "rsi_dataset.json"
     assert not (tmp_path / "dataset.toml").exists()  # Never collides with Harbor Hub manifest
-    assert len(discover_tasks(tmp_path)) == 6
+    assert len(discover_tasks(tmp_path)) == len(specs)
 
 
 def test_harbor_reward_parser_strict_precedence_and_numeric_contract(tmp_path: Path):
@@ -506,6 +507,29 @@ def test_irt_2pl_validation_and_calibration():
     assert res.test_information_curve(items[25:])["high_ability_area"] > res.test_information_curve(items[:25])["high_ability_area"]
 
 
+def test_irt_final_standardization_preserves_fitted_probabilities():
+    from rsi_harbor.psychometrics import _sigmoid, _standardize_scale
+
+    theta = np.array([-3.0, -0.5, 1.0, 4.5])
+    b = np.array([-1.0, 0.5, 2.0])
+    a = np.array([0.4, 1.7, 4.9])
+    t2, b2, a2 = _standardize_scale(theta, b, a)
+    assert t2.mean() == pytest.approx(0.0, abs=1e-12) and t2.std() == pytest.approx(1.0)
+    before = _sigmoid(a[None, :] * (theta[:, None] - b[None, :]))
+    after = _sigmoid(a2[None, :] * (t2[:, None] - b2[None, :]))
+    assert np.allclose(before, after, atol=1e-12)
+
+
+def test_irt_2pl_converges_with_bounded_log_discrimination():
+    abilities = np.arange(6)
+    thresholds = np.repeat(np.arange(1, 6), 4)
+    scores = (abilities[:, None] >= thresholds[None, :]).astype(float)
+    result = fit_irt_2pl(scores, [f"m{i}" for i in range(6)],
+                         [f"i{i}" for i in range(20)], max_iter=5000)
+    assert result.converged
+    assert result.max_grad <= 0.001
+
+
 def test_paired_bootstrap_exact_sign_flip_p_value():
     res = paired_bootstrap_ci([0.8, 0.75, 0.9, 0.85, 0.7, 0.88], [0.3, 0.35, 0.4, 0.25, 0.3, 0.32])
     assert res["p_value_method"] == "exact_sign_flip"
@@ -533,7 +557,7 @@ def test_double_blind_audit_zero_leaks_fallback_exclusion_and_strict_scoring(tmp
             outdir=tmp_path / f"run_{arm}",
             backend=LocalSandboxBackend(),
             evolver=DeterministicMockEvolver(),
-            ladder=[LadderModel("w1", "weak", "llm"), LadderModel("s1", "strong", "llm")],
+            ladder=[LadderModel("weak-1", "weak", "llm"), LadderModel("strong-1", "strong", "llm")],
             config=EngineConfig(arm=arm, generations=1, candidates_per_seed=1, seed=42),
             agent_runner=runner,
         )
@@ -594,7 +618,8 @@ def test_cli_init_validate_mock_run_and_non_mock_preflight(tmp_path: Path):
         [sys.executable, "-m", "rsi_harbor", "validate", "--dataset", str(seeds_dir), "--backend", "local"],
         cwd=str(repo_root), capture_output=True, text=True, check=False,
     )
-    assert p_val.returncode == 0 and "6/6 tasks passed coupled gate" in p_val.stdout
+    expected_count = 2 * len(ADAPTER_REGISTRY)
+    assert p_val.returncode == 0 and f"{expected_count}/{expected_count} tasks passed coupled gate" in p_val.stdout
 
     # Non-mock local run MUST fail preflight immediately!
     p_bad = subprocess.run(

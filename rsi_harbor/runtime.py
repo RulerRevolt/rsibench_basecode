@@ -19,6 +19,7 @@ import json
 import math
 import os
 from pathlib import Path
+import selectors
 import shutil
 import signal
 import subprocess
@@ -27,7 +28,8 @@ import tempfile
 import time
 from typing import Any, Callable
 
-from .task_format import load_task_dir
+from .asset_store import AssetStore
+from .task_format import HarborTaskDir, load_task_dir
 
 
 SECRET_ENV_SUBSTRINGS = (
@@ -53,6 +55,8 @@ class AgentTaskView:
     domain: str
     generation: int
     instruction: str
+    agent_timeout_sec: float = 120.0
+    memory_mb: int | None = None
 
 
 @dataclass
@@ -145,6 +149,74 @@ def _run_bash_script(
         return proc.returncode, stdout, stderr, False
 
 
+def _run_command(
+    cmd: list[str], cwd: Path, env: dict[str, str], timeout_sec: float,
+    *, pass_fds: tuple[int, ...] = (),
+) -> tuple[int, str, str, bool]:
+    """Drain both streams while retaining bounded head and tail output."""
+    with subprocess.Popen(
+        cmd, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE, start_new_session=True, pass_fds=pass_fds,
+    ) as proc, selectors.DefaultSelector() as pipes:
+        output = [bytearray(), bytearray()]
+        for index, stream in enumerate((proc.stdout, proc.stderr)):
+            pipes.register(stream, selectors.EVENT_READ, output[index])
+        deadline = time.monotonic() + timeout_sec
+
+        def stop_group() -> None:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+
+        finished = False
+        try:
+            while pipes.get_map() and time.monotonic() < deadline:
+                events = pipes.select(min(0.05, max(0, deadline - time.monotonic())))
+                for key, _ in events:
+                    chunk = os.read(key.fd, 65536)
+                    if not chunk:
+                        pipes.unregister(key.fileobj)
+                    key.data.extend(chunk)
+                    if len(key.data) > MAX_CAPTURE_BYTES:
+                        head = MAX_CAPTURE_BYTES // 2
+                        del key.data[head:head + len(key.data) - MAX_CAPTURE_BYTES]
+                if not finished and proc.poll() is not None:
+                    stop_group()
+                    finished = True
+            remaining = max(0, deadline - time.monotonic())
+            proc.wait(timeout=remaining)
+            timed_out = False
+        except subprocess.TimeoutExpired:
+            timed_out = True
+        finally:
+            if not finished:
+                stop_group()
+            proc.wait()
+        stdout, stderr = (part.decode("utf-8", errors="replace") for part in output)
+        if timed_out:
+            marker = f"\n[TIMEOUT after {timeout_sec:.1f}s]"
+            stderr = stderr[:MAX_CAPTURE_BYTES - len(marker)] + marker
+        return (-9 if timed_out else proc.returncode), stdout, stderr, timed_out
+
+
+def _stage_assets(task: HarborTaskDir, section: str, target: Path) -> list[Path]:
+    """Stage one phase's assets and return the read-only blobs that phase needs."""
+    store = AssetStore()
+    read_only = []
+    for key, ref in task.asset_refs.items():
+        prefix, rel = key.split("/", 1)
+        if prefix != section:
+            continue
+        dest = target / rel
+        if not dest.parent.resolve().is_relative_to(target.resolve()):
+            raise ValueError(f"Asset path escapes its staging directory: {key!r}")
+        store.stage_asset(ref["sha256"], dest, ref["mode"])
+        if ref["mode"] == "ro":
+            read_only.append(store.get_path(ref["sha256"]))
+    return read_only
+
+
 def _is_valid_numeric(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
 
@@ -228,10 +300,33 @@ class LocalSandboxBackend(ExecutionBackend):
     """
 
     name = "local"
+    _preserve_symlinks = False
 
     def __init__(self, pass_threshold: float = 1.0, default_agent_runner: AgentRunnerFn | None = None):
         self.pass_threshold = pass_threshold
         self.default_agent_runner = default_agent_runner
+
+    def _trial_metadata(self) -> dict[str, Any]:
+        return {}
+
+    def _validate_trial_paths(self, task_dir: Path, agent: str) -> None:
+        pass
+
+    def _execute_script(
+        self, script: Path, workspace: Path, env: dict[str, str], timeout: float, assets: list[Path],
+        memory_mb: int | None = None,
+    ) -> tuple[int, str, str, bool]:
+        return _run_bash_script(script, workspace, env, timeout)
+
+    def _run_agent(
+        self, runner: AgentRunnerFn, view: AgentTaskView, workspace: Path, model: str,
+        assets: list[Path], task: HarborTaskDir | None = None,
+    ) -> dict[str, Any]:
+        del assets, task
+        return runner(view, workspace, model)
+
+    def _read_reward(self, logs: Path) -> tuple[float, dict[str, Any], str]:
+        return parse_harbor_reward_dir(logs)
 
     def run_trial(
         self,
@@ -241,10 +336,28 @@ class LocalSandboxBackend(ExecutionBackend):
         timeout_sec: float | None = None,
         agent_runner: AgentRunnerFn | None = None,
     ) -> TrialResult:
-        task = load_task_dir(task_dir)
+        started = time.perf_counter()
+        task_id = Path(task_dir).name
+        try:
+            self._validate_trial_paths(task_dir, agent)
+            task = load_task_dir(task_dir)
+            task_id = task.task_id
+            return self._run_trial(task, agent, model, timeout_sec, agent_runner, started)
+        except Exception as exc:
+            return TrialResult(
+                task_id=task_id, agent=agent, model=model, backend=self.name, reward=0.0,
+                passed=False, latency_seconds=time.perf_counter() - started, exit_code=1,
+                error=True, error_reason=f"trial infrastructure failed: {type(exc).__name__}: {exc}",
+                metadata=self._trial_metadata(),
+            )
+
+    def _run_trial(
+        self, task: HarborTaskDir, agent: str, model: str | None, timeout_sec: float | None,
+        agent_runner: AgentRunnerFn | None, started: float,
+    ) -> TrialResult:
         agent_timeout = float(timeout_sec or task.agent_timeout_sec)
         verifier_timeout = float(task.verifier_timeout_sec)
-        started = time.perf_counter()
+        memory_mb = task.memory_mb
 
         with tempfile.TemporaryDirectory(prefix=f"rsi_trial_{task.task_id}_") as tmp_root_str:
             tmp_root = Path(tmp_root_str)
@@ -252,13 +365,13 @@ class LocalSandboxBackend(ExecutionBackend):
             logs_dir = tmp_root / "logs" / "verifier"
             tests_copy = tmp_root / "tests"
             script_stage = tmp_root / "agent_script"
-            logs_dir.mkdir(parents=True, exist_ok=True)
             script_stage.mkdir(parents=True, exist_ok=True)
 
             if task.workspace_dir.is_dir():
-                shutil.copytree(task.workspace_dir, workspace)
+                shutil.copytree(task.workspace_dir, workspace, symlinks=self._preserve_symlinks)
             else:
                 workspace.mkdir(parents=True, exist_ok=True)
+            workspace_assets = _stage_assets(task, "workspace", workspace)
 
             agent_env = _sanitized_env({
                 "WORKSPACE_DIR": str(workspace),
@@ -280,8 +393,8 @@ class LocalSandboxBackend(ExecutionBackend):
                 staged_solve = script_stage / "solve.sh"
                 shutil.copy2(task.solve_script_path, staged_solve)
                 os.chmod(staged_solve, 0o755)
-                agent_rc, agent_stdout, agent_stderr, timed_out = _run_bash_script(
-                    staged_solve, workspace, agent_env, agent_timeout
+                agent_rc, agent_stdout, agent_stderr, timed_out = self._execute_script(
+                    staged_solve, workspace, agent_env, agent_timeout, workspace_assets, memory_mb,
                 )
                 if timed_out:
                     agent_error = True
@@ -300,12 +413,13 @@ class LocalSandboxBackend(ExecutionBackend):
                         exit_code=127,
                         error=True,
                         error_reason=f"script not found: {script_path}",
+                        metadata=self._trial_metadata(),
                     )
                 staged_script = script_stage / "candidate.sh"
                 shutil.copy2(script_path, staged_script)
                 os.chmod(staged_script, 0o755)
-                agent_rc, agent_stdout, agent_stderr, timed_out = _run_bash_script(
-                    staged_script, workspace, agent_env, agent_timeout
+                agent_rc, agent_stdout, agent_stderr, timed_out = self._execute_script(
+                    staged_script, workspace, agent_env, agent_timeout, workspace_assets, memory_mb,
                 )
                 agent_meta["script_rc"] = agent_rc
                 if timed_out:
@@ -323,7 +437,8 @@ class LocalSandboxBackend(ExecutionBackend):
                         latency_seconds=time.perf_counter() - started,
                         exit_code=1,
                         error=True,
-                        error_reason="agent='llm' on local backend requires an explicit agent_runner callback",
+                        error_reason=f"agent='llm' on {self.name} backend requires an explicit agent_runner callback",
+                        metadata=self._trial_metadata(),
                     )
                 view = AgentTaskView(
                     task_id=task.task_id,
@@ -331,9 +446,13 @@ class LocalSandboxBackend(ExecutionBackend):
                     domain=task.domain,
                     generation=task.generation,
                     instruction=task.instruction,
+                    agent_timeout_sec=agent_timeout,
+                    memory_mb=memory_mb,
                 )
                 try:
-                    agent_meta = dict(runner(view, workspace, model or "unknown") or {})
+                    agent_meta = dict(
+                        self._run_agent(runner, view, workspace, model or "unknown", workspace_assets, task=task) or {}
+                    )
                 except Exception as exc:
                     return TrialResult(
                         task_id=task.task_id,
@@ -346,6 +465,7 @@ class LocalSandboxBackend(ExecutionBackend):
                         exit_code=1,
                         error=True,
                         error_reason=f"agent runner failed: {exc}",
+                        metadata=self._trial_metadata(),
                     )
             else:
                 return TrialResult(
@@ -362,27 +482,36 @@ class LocalSandboxBackend(ExecutionBackend):
                         f"unsupported local agent spec {agent!r}; "
                         "use --backend harbor-cli for real container agents (codex, claude-code, openhands)"
                     ),
+                    metadata=self._trial_metadata(),
                 )
 
             # Stage 2: Mount fresh tests/ after agent finishes and run tests/test.sh.
-            shutil.copytree(task.path / "tests", tests_copy)
+            logs_dir.parent.mkdir()
+            logs_dir.mkdir()
+            shutil.copytree(task.path / "tests", tests_copy, symlinks=self._preserve_symlinks)
+            test_assets = _stage_assets(task, "tests", tests_copy)
             verifier_env = _sanitized_env({
                 "WORKSPACE_DIR": str(workspace),
                 "TESTS_DIR": str(tests_copy),
                 "VERIFIER_LOG_DIR": str(logs_dir),
                 "RSI_TASK_ID": task.task_id,
                 "RSI_DOMAIN": task.domain,
+                "PYTHONSAFEPATH": "1",
             })
-            test_rc, test_stdout, test_stderr, test_timed_out = _run_bash_script(
-                tests_copy / "test.sh", workspace, verifier_env, verifier_timeout
+            test_rc, test_stdout, test_stderr, test_timed_out = self._execute_script(
+                tests_copy / "test.sh", workspace, verifier_env, verifier_timeout, workspace_assets + test_assets,
+                memory_mb,
             )
 
-            reward, reward_meta, parse_error = parse_harbor_reward_dir(logs_dir)
+            reward, reward_meta, parse_error = self._read_reward(logs_dir)
             elapsed = time.perf_counter() - started
 
-            verifier_error = test_timed_out or bool(parse_error)
+            verifier_error = test_timed_out or test_rc != 0 or bool(parse_error)
             error = agent_error or verifier_error
-            reasons = [r for r in (agent_error_reason, "verifier timed out" if test_timed_out else "", parse_error) if r]
+            verifier_reason = (
+                "verifier timed out" if test_timed_out else f"verifier exited with code {test_rc}" if test_rc else ""
+            )
+            reasons = [r for r in (agent_error_reason, verifier_reason, parse_error) if r]
 
             passed = (not error) and (reward >= self.pass_threshold)
             return TrialResult(
@@ -398,7 +527,7 @@ class LocalSandboxBackend(ExecutionBackend):
                 stderr=(agent_stderr + "\n--- VERIFIER ---\n" + test_stderr).strip()[:4000],
                 error=error,
                 error_reason="; ".join(reasons),
-                metadata={**agent_meta, **reward_meta, "agent_rc": agent_rc, "test_rc": test_rc},
+                metadata={**agent_meta, **reward_meta, **self._trial_metadata(), "agent_rc": agent_rc, "test_rc": test_rc},
             )
 
 
@@ -469,6 +598,12 @@ class HarborCLIBackend(ExecutionBackend):
     ) -> TrialResult:
         del agent_runner
         task = load_task_dir(task_dir)
+        if task.asset_refs:
+            return TrialResult(
+                task_id=task.task_id, agent=agent, model=model, backend=self.name, reward=0.0,
+                passed=False, latency_seconds=0.0, exit_code=2, error=True,
+                error_reason="harbor-cli does not support tasks with asset_refs",
+            )
         if not self.is_available():
             raise RuntimeError(
                 f"Harbor CLI ({self.harbor_bin!r}) is not installed on PATH. "

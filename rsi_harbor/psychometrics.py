@@ -103,6 +103,15 @@ class IRT2PLResult:
         return asdict(self)
 
 
+def _standardize_scale(theta: np.ndarray, b: np.ndarray, a: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Report abilities with mean 0 / std 1; a(theta - b) and so every fitted probability is unchanged."""
+    mu = float(theta.mean())
+    sigma = float(theta.std())
+    if sigma <= 1e-6:
+        return theta - mu, b - mu, a
+    return (theta - mu) / sigma, (b - mu) / sigma, a * sigma
+
+
 def fit_irt_2pl(
     response_matrix: np.ndarray,
     model_ids: list[str],
@@ -174,6 +183,9 @@ def fit_irt_2pl(
         grad_b = -(err * a[None, :]).sum(axis=0) - l2_reg * b
         grad_log_a = (err * (theta[:, None] - b[None, :]) * a[None, :]).sum(axis=0) - l2_reg * log_a
 
+        at_lower = (log_a <= -1.6) & (grad_log_a < 0.0)
+        at_upper = (log_a >= 1.6) & (grad_log_a > 0.0)
+        grad_log_a = np.where(at_lower | at_upper, 0.0, grad_log_a)
         max_grad = float(
             max(
                 np.max(np.abs(grad_theta)) / max(1, N),
@@ -186,29 +198,11 @@ def fit_irt_2pl(
         b = b + lr * grad_b / max(1.0, M / 4.0)
         log_a = np.clip(log_a + lr * grad_log_a / max(1.0, M / 4.0), -1.6, 1.6)
 
-        # Identifiability normalization: center theta; rescale only when log_a stays in interior
-        mu = float(theta.mean())
-        theta = theta - mu
-        b = b - mu
-        sigma = float(theta.std())
-        if sigma > 1e-6:
-            proposed_log_a = log_a + math.log(sigma)
-            if np.all(np.abs(proposed_log_a) <= 1.6):
-                theta = theta / sigma
-                b = b / sigma
-                log_a = proposed_log_a
-
         if max_grad < tol:
             converged = True
             break
 
-    # Final standardization of reported ability scale
-    sigma = float(theta.std())
-    if sigma > 1e-6:
-        theta = (theta - float(theta.mean())) / sigma
-        b = (b - float(theta.mean())) / sigma
-
-    a = np.exp(np.clip(log_a, -1.6, 1.6))
+    theta, b, a = _standardize_scale(theta, b, np.exp(np.clip(log_a, -1.6, 1.6)))
     P = _sigmoid(a[None, :] * (theta[:, None] - b[None, :]))
     eps = 1e-12
     ll = float(np.where(mask, Y_obs * np.log(P + eps) + (1.0 - Y_obs) * np.log(1.0 - P + eps), 0.0).sum())

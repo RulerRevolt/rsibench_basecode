@@ -12,6 +12,12 @@ dependencies = [
     "requests>=2.31",
     "numpy>=1.26",
     "matplotlib>=3.8",
+    "dbt-core==1.12.8",
+    "dbt-duckdb==1.11.1",
+    "duckdb==2.0.1",
+    "openpyxl==3.1.5",
+    "PyYAML>=6.0.2",
+    "reasoning-gym==0.1.25",
 ]
 
 [project.optional-dependencies]
