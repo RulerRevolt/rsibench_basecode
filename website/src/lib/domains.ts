@@ -1,6 +1,6 @@
 import { metaFor, type DomainMeta } from "../data/domains";
-import type { Benchmark, Localized, Status } from "../data/types";
-import { registry, STATUS_ORDER } from "./data";
+import type { Benchmark, Localized } from "../data/types";
+import { registry, STATUS_ORDER, tierOf, type Tier } from "./data";
 
 export interface DomainView {
   id: string;
@@ -8,20 +8,19 @@ export interface DomainView {
   label: Localized;
   meta: DomainMeta;
   benches: Benchmark[];
-  status: Status;
-  counts: Record<Status, number>;
+  tier: Tier;
+  counts: Record<Tier, number>;
 }
 
-/** A direction is as far along as its most advanced benchmark. */
-const rollup = (benches: Benchmark[]): Status => STATUS_ORDER.find((s) => benches.some((b) => b.status === s)) ?? "queued";
+const benchOrder = (a: Benchmark, b: Benchmark) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status);
 
+/** A direction counts as evaluated once any of its benchmarks is. */
 export const DOMAINS: DomainView[] = registry.domains.map((d, index) => {
-  const benches = registry.benchmarks
-    .filter((b) => b.domain === d.id)
-    .sort((a, b) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status));
-  const counts = { verified: 0, pilot_ready: 0, queued: 0 } as Record<Status, number>;
-  benches.forEach((b) => (counts[b.status] += 1));
-  return { id: d.id, index, label: d.label, meta: metaFor(d.id, d.label), benches, status: rollup(benches), counts };
+  const benches = registry.benchmarks.filter((b) => b.domain === d.id).sort(benchOrder);
+  const counts = { evaluated: 0, unrun: 0 } as Record<Tier, number>;
+  benches.forEach((b) => (counts[tierOf(b.status)] += 1));
+  const tier: Tier = counts.evaluated > 0 ? "evaluated" : "unrun";
+  return { id: d.id, index, label: d.label, meta: metaFor(d.id, d.label), benches, tier, counts };
 });
 
 export const domainById = (id: string) => DOMAINS.find((d) => d.id === id);
@@ -39,9 +38,6 @@ export function domainStats(d: DomainView) {
   const lat = m.map((x) => x.latency).filter((l): l is NonNullable<typeof l> => !!l && l.ratio != null);
   const peakLat = lat.reduce<(typeof lat)[number] | null>((a, l) => (!a || l.ratio! > a.ratio! ? l : a), null);
 
-  const pilots = d.benches.filter((b) => b.pilot);
-  const stage = pilots.map((b) => /^(\d+\/\d+)/.exec(b.pilot!.stages)?.[1]).find(Boolean) ?? null;
-
   return {
     verified: withMetrics.length,
     runIds: [...new Set(m.map((x) => x.run_id))],
@@ -51,10 +47,6 @@ export function domainStats(d: DomainView) {
     gatePasses: m.reduce((a, x) => a + x.gate_passes, 0),
     gateCandidates: m.reduce((a, x) => a + x.gate_candidates, 0),
     peakLatency: peakLat,
-    pilotSeeds: pilots.reduce((a, b) => a + b.pilot!.seeds, 0),
-    pilotPassed: pilots.reduce((a, b) => a + b.pilot!.gate_passed, 0),
-    pilotStages: stage,
-    pilotBackend: pilots[0]?.pilot?.backend ?? null,
   };
 }
 

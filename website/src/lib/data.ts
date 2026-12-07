@@ -7,6 +7,14 @@ export const experiments = experimentsJson as unknown as ExperimentFile;
 
 export const STATUS_ORDER: Status[] = ["verified", "pilot_ready", "queued"];
 
+/**
+ * The site shows two tiers only. JSON keeps its three statuses for sync_run.py and
+ * validate_data.py, but a row is "evaluated" only once a real run is published.
+ */
+export type Tier = "evaluated" | "unrun";
+export const TIERS: Tier[] = ["evaluated", "unrun"];
+export const tierOf = (s: Status): Tier => (s === "verified" ? "evaluated" : "unrun");
+
 export const runById = (id: string): ExperimentRun | undefined => experiments.runs.find((r) => r.id === id);
 
 // ---------------------------------------------------------------- formatting
@@ -27,7 +35,7 @@ export const ratio = (a: number | null | undefined, b: number | null | undefined
 export const compact = (n: number): string =>
   n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 1 : 2).replace(/0$/, "")}M` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : `${n}`;
 
-export const shortModel = (m: string): string => m.replace(/^codex\//, "").replace(/^gemini\//, "");
+export const shortModel = (m: string): string => m.replace(/^(?:codex|gemini|claude|pai)\//, "");
 
 // ------------------------------------------------------------ derived values
 
@@ -64,7 +72,7 @@ export function computeKpis() {
     runsCount: experiments.runs.length,
     tracked: benches.length,
     domains: domainsInUse.size,
-    byStatus: STATUS_ORDER.map((s) => ({ status: s, n: benches.filter((b) => b.status === s).length })),
+    byTier: TIERS.map((tier) => ({ tier, n: benches.filter((b) => tierOf(b.status) === tier).length })),
     bestClean,
     peakSeam,
     zeroSeamRun,

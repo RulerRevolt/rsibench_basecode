@@ -75,11 +75,9 @@ export function Maintain() {
             <h3>{t("maintain.lifecycle")}</h3>
             <p>{t("maintain.lifecycle.body")}</p>
             <div className="life-track">
-              <StatusPill status="queued" />
+              <StatusPill tier="unrun" />
               <span className="arrow">→</span>
-              <StatusPill status="pilot_ready" />
-              <span className="arrow">→</span>
-              <StatusPill status="verified" />
+              <StatusPill tier="evaluated" />
             </div>
           </div>
           <div className="card schema">

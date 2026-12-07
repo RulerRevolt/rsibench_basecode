@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { spell, useLang } from "../i18n";
+import { spell, useLang, type StringKey } from "../i18n";
 import { CodeBlock } from "../components/CodeBlock";
 import { Emblem } from "../components/Emblem";
 import { HeroRings, HeroVisual } from "../components/HeroVisual";
@@ -29,6 +29,13 @@ export function Home() {
 
 // ---------------------------------------------------------------- act 1: hero
 
+/** Why the ruler holds: harder, solvable, judged by code. */
+const HERO_POINTS: [StringKey, StringKey][] = [
+  ["hero.pt1", "hero.pt1.body"],
+  ["hero.pt2", "hero.pt2.body"],
+  ["hero.pt3", "hero.pt3.body"],
+];
+
 function Hero() {
   const { t, lang } = useLang();
   return (
@@ -44,7 +51,20 @@ function Hero() {
           RSI-Bench
         </h1>
         <p className="hero-subtitle">{t("hero.subtitle")}</p>
-        <p className="hero-intro">{t("hero.intro")}</p>
+        <p className="hero-intro">
+          {t("hero.intro")} <strong>{t("hero.answer")}</strong>
+        </p>
+        <ul className="hero-points" aria-label={t("hero.points")}>
+          {HERO_POINTS.map(([title, body], i) => (
+            <li key={title}>
+              <span className="hp-index" aria-hidden="true">
+                0{i + 1}
+              </span>
+              <strong>{t(title)}</strong>
+              <span className="hp-body">{t(body)}</span>
+            </li>
+          ))}
+        </ul>
         <div className="hero-ctas">
           <a className="btn btn-primary" href={href.domains}>
             {t("hero.cta.explore")}
@@ -86,7 +106,8 @@ const ECOSYSTEM = [
   "Lean 4",
   "AlgoTune",
   "KernelBench",
-  "ARC-AGI-3",
+  "ARC-AGI-2",
+  "Reasoning Gym",
   "Docker · Daytona · Modal",
 ];
 
@@ -245,26 +266,30 @@ function ArtLoops() {
 
 function Directions() {
   const { t, lang } = useLang();
+  // Evaluated directions alternate sides so the two big cards zig-zag down the grid.
+  const featured = DOMAINS.filter((d) => d.tier === "evaluated").map((d) => d.id);
   return (
     <section className="block directions" id="domains" aria-labelledby="dir-title">
       <div className="wrap">
         <SectionHead id="dir-title" kicker={t("dir.kicker")} title={t("dir.title", { n: spell(DOMAINS.length, lang) })} dek={t("dir.dek")} />
         <div className="domain-grid">
           {DOMAINS.map((d, i) => (
-            <DomainCard key={d.id} d={d} featured={d.status === "verified"} delay={i} />
+            <DomainCard key={d.id} d={d} flip={featured.indexOf(d.id) % 2 === 1} delay={i} />
           ))}
-          <div className="dc-cell" data-reveal>
-          <a className="domain-card propose" href={href.maintain}>
-            <span className="propose-plus" aria-hidden="true">
-              +
-            </span>
-            <h3>{t("dir.propose.title")}</h3>
-            <p className="dc-why">{t("dir.propose.body")}</p>
-            <span className="dc-cta">
-              {t("dir.propose.cta")}
-              <ArrowRight />
-            </span>
-          </a>
+          <div className="dc-cell propose-cell" data-reveal>
+            <a className="domain-card propose" href={href.maintain}>
+              <span className="propose-plus" aria-hidden="true">
+                +
+              </span>
+              <div className="propose-text">
+                <h3>{t("dir.propose.title")}</h3>
+                <p className="dc-why">{t("dir.propose.body")}</p>
+              </div>
+              <span className="dc-cta">
+                {t("dir.propose.cta")}
+                <ArrowRight />
+              </span>
+            </a>
           </div>
         </div>
       </div>
@@ -276,69 +301,65 @@ const lastGen = (b: Benchmark | undefined) => b?.runs.find((r) => r.run_id === b
 
 const shortName = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, "");
 
-function DomainCard({ d, featured, delay }: { d: DomainView; featured: boolean; delay: number }) {
+function DomainCard({ d, flip, delay }: { d: DomainView; flip: boolean; delay: number }) {
   const { t, l } = useLang();
-  const s = domainStats(d);
+  const featured = d.tier === "evaluated";
   const style = { "--accent": d.meta.accent, "--wash": d.meta.wash } as CSSProperties;
-
-  const highlights: { value: string; label: string }[] =
-    d.status === "verified"
-      ? [
-          { value: `${pct(s.satG0)} → ${pct(s.satFinalMax)}`, label: t("dir.hl.sat") },
-          { value: signed(s.slopeMean), label: t("dir.hl.slope") },
-          { value: `${s.gatePasses}/${s.gateCandidates}`, label: t("dir.hl.gate") },
-        ]
-      : d.status === "pilot_ready"
-        ? [
-            { value: `${s.pilotPassed}/${s.pilotSeeds}`, label: t("dir.hl.seeds") },
-            ...(s.pilotStages ? [{ value: s.pilotStages, label: t("dir.hl.stages") }] : []),
-            ...(d.counts.queued ? [{ value: String(d.counts.queued), label: t("dir.hl.queued") }] : []),
-          ]
-        : [{ value: String(d.counts.queued), label: t("dir.hl.queued") }];
+  const s = domainStats(d);
+  const highlights = [
+    { value: `${pct(s.satG0)} → ${pct(s.satFinalMax)}`, label: t("dir.hl.sat") },
+    { value: signed(s.slopeMean), label: t("dir.hl.slope") },
+    { value: `${s.gatePasses}/${s.gateCandidates}`, label: t("dir.hl.gate") },
+  ];
 
   return (
-    <div className={`dc-cell${featured ? " featured" : ""}`} data-reveal style={{ transitionDelay: `${(delay % 3) * 70}ms` }}>
-    <a className={`domain-card${featured ? " featured" : ""}`} href={href.domain(d.meta.slug)} style={style}>
-      <div className="dc-main">
-        <div className="dc-top">
-          <span className="dc-emblem">
-            <Emblem meta={d.meta} size={featured ? 52 : 44} />
-          </span>
-          <StatusPill status={d.status} variant="domain" />
-        </div>
-        <p className="dc-index">
-          {String(d.index + 1).padStart(2, "0")} · {d.benches.length === 1 ? t("dir.benchmark") : t("dir.benchmarks", { n: d.benches.length })}
-        </p>
-        <h3>{l(d.meta.title)}</h3>
-        <p className="dc-why">{l(d.meta.why)}</p>
-        <ul className="dc-benches">
-          {d.benches.map((b) => (
-            <li key={b.id}>{shortName(b.name)}</li>
-          ))}
-        </ul>
-        <div className="dc-foot">
-          <dl className="dc-hl">
-            {highlights.map((h) => (
-              <div key={h.label}>
-                <dt>{h.label}</dt>
-                <dd>{h.value}</dd>
-              </div>
+    <div
+      className={`dc-cell${featured ? " featured" : ""}${flip ? " flip" : ""}`}
+      data-reveal
+      style={{ transitionDelay: `${(delay % 3) * 70}ms` }}
+    >
+      <a className={`domain-card ${featured ? "featured" : "muted"}`} href={href.domain(d.meta.slug)} style={style}>
+        <div className="dc-main">
+          <div className="dc-top">
+            <span className="dc-emblem">
+              <Emblem meta={d.meta} size={featured ? 52 : 40} />
+            </span>
+            <StatusPill tier={d.tier} />
+          </div>
+          <p className="dc-index">
+            {String(d.index + 1).padStart(2, "0")} · {d.benches.length === 1 ? t("dir.benchmark") : t("dir.benchmarks", { n: d.benches.length })}
+          </p>
+          <h3>{l(d.meta.title)}</h3>
+          <p className="dc-why">{l(d.meta.why)}</p>
+          <ul className="dc-benches">
+            {d.benches.map((b) => (
+              <li key={b.id}>{shortName(b.name)}</li>
             ))}
-            {d.status === "queued" && (
-              <div>
-                <dt>{t("dp.hl.contract")}</dt>
-                <dd className="contract">{l(d.meta.contract)}</dd>
-              </div>
+          </ul>
+          <div className="dc-foot">
+            {featured ? (
+              <dl className="dc-hl">
+                {highlights.map((h) => (
+                  <div key={h.label}>
+                    <dt>{h.label}</dt>
+                    <dd>{h.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : (
+              <p className="dc-contract">
+                <span>{t("dir.hl.verifier")}</span>
+                {l(d.meta.contract)}
+              </p>
             )}
-          </dl>
-          <span className="dc-cta">
-            {t("dir.explore")}
-            <ArrowRight />
-          </span>
+            <span className="dc-cta">
+              {t("dir.explore")}
+              <ArrowRight />
+            </span>
+          </div>
         </div>
-      </div>
-      {featured && <TrackPreview d={d} />}
-    </a>
+        {featured && <TrackPreview d={d} />}
+      </a>
     </div>
   );
 }

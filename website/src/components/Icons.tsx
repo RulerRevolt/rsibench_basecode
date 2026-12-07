@@ -50,20 +50,13 @@ export const MenuIcon = (p: P) => (
   </svg>
 );
 
-/** Status glyphs: each status carries a shape as well as a color. */
-export const StatusGlyph = ({ status, ...p }: P & { status: "verified" | "pilot_ready" | "queued" }) => {
-  if (status === "verified")
+/** Tier glyphs: a filled check for evaluated, a quiet dashed ring for not yet run. */
+export const StatusGlyph = ({ tier, ...p }: P & { tier: "evaluated" | "unrun" }) => {
+  if (tier === "evaluated")
     return (
       <svg viewBox="0 0 16 16" aria-hidden="true" {...p}>
         <circle cx="8" cy="8" r="7" fill="currentColor" />
         <path d="M4.8 8.2l2.1 2.1 4.3-4.6" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  if (status === "pilot_ready")
-    return (
-      <svg viewBox="0 0 16 16" aria-hidden="true" {...p}>
-        <circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M8 1.8a6.2 6.2 0 010 12.4z" fill="currentColor" />
       </svg>
     );
   return (

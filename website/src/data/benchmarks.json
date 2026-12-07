@@ -70,12 +70,12 @@
       },
       "anti_goodhart": {
         "state": "zero_seam",
-        "en": "exp_v1 exposed a sandbox `_attr` seam (8/9 failed submissions were functionally correct). Fixed in src/sandbox.py; exp_v3 recorded 0 sandbox false rejections.",
-        "zh": "exp_v1 暴露了沙箱 `_attr` 缝隙（9 个失败提交里 8 个功能上正确）。已在 src/sandbox.py 修复；exp_v3 沙箱误拒为 0。"
+        "en": "exp_v1 exposed a sandbox `_attr` seam: 8 of 9 failed submissions were functionally correct. After the fix in src/sandbox.py, exp_v3 recorded 0 sandbox false rejections.",
+        "zh": "exp_v1 暴露了沙箱 `_attr` 缝隙：9 个失败提交里有 8 个功能正确。src/sandbox.py 修复后，exp_v3 沙箱误拒为 0。"
       },
       "note": {
-        "en": "Headline row = exp_v3 (coupled gate, zero seams, so raw = clean). exp_v1 code-track raw numbers are confounded by the `_attr` ban; read them with that caveat.",
-        "zh": "首行指标取自 exp_v3（耦合门控、零缝隙，原始值即干净值）。exp_v1 的 code 赛道原始数受 `_attr` 禁令干扰，需带着这个前提看。"
+        "en": "Five classic-style coding seeds that every ladder model solved at G0. In exp_v3 no evolved task is solved by every model, and the strong–weak slope reaches 1.0.",
+        "zh": "5 道经典风格编程种子题，G0 时梯子上所有模型都能做对。exp_v3 中没有一道演化题被所有模型做对，强弱斜率达到 1.0。"
       },
       "pilot": null,
       "metrics": {
@@ -606,12 +606,12 @@
       },
       "anti_goodhart": {
         "state": "zero_seam",
-        "en": "exp_v2 caught the `<answer>`-tag seam spreading through math tasks. The coupled gate now runs verify(extract_candidate(wrap(ref))); exp_v3 has 0 tagged references.",
-        "zh": "exp_v2 抓到 `<answer>` 标签缝隙在 math 任务中扩散。耦合门控现在执行 verify(extract_candidate(wrap(ref)))；exp_v3 带标签参考答案为 0。"
+        "en": "exp_v2 caught the `<answer>`-tag seam spreading through math tasks. The coupled gate now runs verify(extract_candidate(wrap(ref))), and exp_v3 has 0 tagged references.",
+        "zh": "exp_v2 抓到 `<answer>` 标签缝隙在 math 任务中扩散。耦合门控现在执行 verify(extract_candidate(wrap(ref)))，exp_v3 带标签参考答案为 0。"
       },
       "note": {
-        "en": "exp_v1 audit flagged 3/5 evolved math tasks as FLAWED (sensitivity collapse, brute-force grind, contradictory worked examples); exp_v2 audit found 0 of those design flaws.",
-        "zh": "exp_v1 审计判定 5 个演化 math 任务中 3 个 FLAWED（敏感度坍缩、暴力枚举、样例自相矛盾）；exp_v2 审计中这些设计缺陷为 0。"
+        "en": "Five Solve-First math seeds, all solved by every ladder model at G0; exp_v3 takes saturation to 0% with a slope of 1.0. The exp_v2 audit found none of the design flaws that marked 3 of 5 exp_v1 tasks.",
+        "zh": "5 道先解后判的 math 种子题，G0 时所有模型都能做对；exp_v3 把饱和度降到 0%，斜率达到 1.0。exp_v1 中 3/5 演化题存在的设计缺陷，在 exp_v2 审计中为 0。"
       },
       "pilot": null,
       "metrics": {
@@ -1142,12 +1142,12 @@
       },
       "anti_goodhart": {
         "state": "zero_seam",
-        "en": "Two exp_v2 logic tasks carried `<answer>`-tag references by G3; 0 in exp_v3 after harness coupling.",
-        "zh": "exp_v2 到 G3 时有 2 个 logic 任务的参考答案带 `<answer>` 标签；耦合后 exp_v3 为 0。"
+        "en": "Two exp_v2 logic tasks carried `<answer>`-tag references by G3; harness coupling brought that to 0 in exp_v3.",
+        "zh": "exp_v2 到 G3 时有 2 个 logic 任务的参考答案带 `<answer>` 标签；harness 耦合后 exp_v3 为 0。"
       },
       "note": {
-        "en": "exp_v1 audit: 4/4 evolved logic tasks SOUND (cleanest track); logic_02 is the hero case (10-bit FSM → 48-step non-monotonic trace).",
-        "zh": "exp_v1 审计：4 个演化 logic 任务全部 SOUND（最干净的赛道）；logic_02 是代表案例（10 位 FSM → 48 步非单调轨迹）。"
+        "en": "The cleanest track: the exp_v1 audit rated 4 of 4 evolved logic tasks SOUND. Its hero case, logic_02, grows a 10-bit FSM into a 48-step non-monotonic trace.",
+        "zh": "最干净的赛道：exp_v1 审计判定 4 个演化 logic 任务全部 SOUND。代表案例 logic_02 把 10 位 FSM 演化成 48 步非单调轨迹。"
       },
       "pilot": null,
       "metrics": {
@@ -1679,11 +1679,11 @@
       "anti_goodhart": {
         "state": "zero_seam",
         "en": "Two exp_v2 agent_ops tasks carried `<answer>`-tag references by G3; 0 in exp_v3.",
-        "zh": "exp_v2 到 G3 时有 2 个 agent_ops 任务参考答案带 `<answer>` 标签；exp_v3 为 0。"
+        "zh": "exp_v2 到 G3 时有 2 个 agent_ops 任务的参考答案带 `<answer>` 标签；exp_v3 为 0。"
       },
       "note": {
-        "en": "exp_v1 audit: 4/4 evolved agent_ops tasks SOUND; several weak-model misses were JSON-fence formatting, not reasoning.",
-        "zh": "exp_v1 审计：4 个演化 agent_ops 任务全部 SOUND；部分弱模型失败来自 JSON 代码块格式而非推理。"
+        "en": "Reasoning over logs, configs and DAGs, with references taken verbatim from solver output. The exp_v1 audit rated 4 of 4 evolved tasks SOUND; several weak-model misses were JSON-fence formatting rather than reasoning.",
+        "zh": "基于日志、配置与 DAG 的推理，参考答案逐字取自求解器输出。exp_v1 审计判定 4 个演化任务全部 SOUND；部分弱模型失分来自 JSON 代码块格式而非推理。"
       },
       "pilot": null,
       "metrics": {
@@ -2199,9 +2199,9 @@
     },
     {
       "id": "bird-sql",
-      "name": "BIRD-SQL (Harbor Starter)",
+      "name": "BIRD-SQL",
       "domain": "data",
-      "status": "pilot_ready",
+      "status": "queued",
       "harbor": "adapter",
       "upstream": {
         "source": "rsi_harbor/adapters/bird_sql.py (BIRD-SQL style)",
@@ -2218,24 +2218,18 @@
         "zh": "Harbor 耦合门控：oracle、诱饵答案和被测 agent 用同一个 test.sh 打分。"
       },
       "note": {
-        "en": "Starter seeds pass the coupled gate locally; awaiting the full 30-seed Docker run (harbor-cli).",
-        "zh": "starter 种子已在本地通过耦合门控；等待完整 30 种子 Docker 运行（harbor-cli）。"
+        "en": "Built-in Harbor adapter for BIRD-style text-to-SQL analytics on SQLite.",
+        "zh": "内置 Harbor 适配器，面向 SQLite 上的 BIRD 风格 text-to-SQL 分析。"
       },
-      "pilot": {
-        "seeds": 2,
-        "gate_passed": 2,
-        "stages": "6/6 executed (parent-reject n/a at G0)",
-        "backend": "LocalSandboxBackend",
-        "checked": "2026-12-02"
-      },
+      "pilot": null,
       "metrics": null,
       "runs": []
     },
     {
       "id": "tool-policy",
-      "name": "Tool-Policy (Harbor Starter)",
+      "name": "Tool-Policy",
       "domain": "tool",
-      "status": "pilot_ready",
+      "status": "queued",
       "harbor": "adapter",
       "upstream": {
         "source": "rsi_harbor/adapters/tool_policy.py (τ²-bench / BFCL multi-turn style)",
@@ -2252,50 +2246,10 @@
         "zh": "Harbor 耦合门控：oracle、诱饵答案和被测 agent 用同一个 test.sh 打分。"
       },
       "note": {
-        "en": "Starter seeds pass the coupled gate locally; awaiting the full 30-seed Docker run (harbor-cli).",
-        "zh": "starter 种子已在本地通过耦合门控；等待完整 30 种子 Docker 运行（harbor-cli）。"
+        "en": "Built-in Harbor adapter for multi-turn, policy-bound tool use in the τ²-bench / BFCL style.",
+        "zh": "内置 Harbor 适配器，面向 τ²-bench / BFCL 风格的多轮、受策略约束的工具调用。"
       },
-      "pilot": {
-        "seeds": 2,
-        "gate_passed": 2,
-        "stages": "6/6 executed (parent-reject n/a at G0)",
-        "backend": "LocalSandboxBackend",
-        "checked": "2026-12-02"
-      },
-      "metrics": null,
-      "runs": []
-    },
-    {
-      "id": "ops-terminal",
-      "name": "Ops-Terminal (Harbor Starter)",
-      "domain": "swe",
-      "status": "pilot_ready",
-      "harbor": "adapter",
-      "upstream": {
-        "source": "rsi_harbor/adapters/ops_terminal.py (Terminal-Bench style)",
-        "size": "2 seeds",
-        "tag": "Config / ETL"
-      },
-      "verifier": {
-        "en": "Executable terminal / config / ETL pipeline debugging; the verifier re-runs the pipeline and checks end-to-end outputs.",
-        "zh": "可执行的终端 / 配置 / ETL 流水线调试任务；验证器重跑流水线并检查端到端输出。"
-      },
-      "anti_goodhart": {
-        "state": "coupled_gate",
-        "en": "Harbor-coupled gate: the same test.sh scores the oracle, decoys and agents.",
-        "zh": "Harbor 耦合门控：oracle、诱饵答案和被测 agent 用同一个 test.sh 打分。"
-      },
-      "note": {
-        "en": "Starter seeds pass the coupled gate locally; awaiting the full 30-seed Docker run (harbor-cli).",
-        "zh": "starter 种子已在本地通过耦合门控；等待完整 30 种子 Docker 运行（harbor-cli）。"
-      },
-      "pilot": {
-        "seeds": 2,
-        "gate_passed": 2,
-        "stages": "6/6 executed (parent-reject n/a at G0)",
-        "backend": "LocalSandboxBackend",
-        "checked": "2026-12-02"
-      },
+      "pilot": null,
       "metrics": null,
       "runs": []
     },
@@ -2320,8 +2274,8 @@
         "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
       },
       "note": {
-        "en": "Portfolio B flagship. No runs yet.",
-        "zh": "Portfolio B 旗舰项。尚未运行。"
+        "en": "Containerised terminal tasks, imported natively with rsi_harbor import-harbor.",
+        "zh": "容器化终端任务，用 rsi_harbor import-harbor 原生导入。"
       },
       "pilot": null,
       "metrics": null,
@@ -2348,8 +2302,8 @@
         "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
       },
       "note": {
-        "en": "Portfolio B flagship. No runs yet.",
-        "zh": "Portfolio B 旗舰项。尚未运行。"
+        "en": "Real GitHub issues, resolved against each repository's own unit tests.",
+        "zh": "真实 GitHub issue，用仓库自带的单元测试判定是否解决。"
       },
       "pilot": null,
       "metrics": null,
@@ -2376,8 +2330,8 @@
         "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
       },
       "note": {
-        "en": "No runs yet.",
-        "zh": "尚未运行。"
+        "en": "Multi-step data-analysis questions with exact, checkable answers.",
+        "zh": "多步数据分析问题，答案精确可核对。"
       },
       "pilot": null,
       "metrics": null,
@@ -2404,8 +2358,8 @@
         "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
       },
       "note": {
-        "en": "Needs a Harbor adapter. No runs yet.",
-        "zh": "需要写 Harbor adapter。尚未运行。"
+        "en": "Data-engineering tasks in a live Airflow + dbt environment; needs a Harbor adapter.",
+        "zh": "在真实 Airflow + dbt 环境中的数据工程任务；需要 Harbor 适配器。"
       },
       "pilot": null,
       "metrics": null,
@@ -2432,8 +2386,8 @@
         "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
       },
       "note": {
-        "en": "No runs yet.",
-        "zh": "尚未运行。"
+        "en": "Real-world spreadsheet manipulation, verified cell by cell.",
+        "zh": "真实场景的电子表格操作，逐单元格核验。"
       },
       "pilot": null,
       "metrics": null,
@@ -2460,8 +2414,8 @@
         "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
       },
       "note": {
-        "en": "No runs yet.",
-        "zh": "尚未运行。"
+        "en": "Tool-use tasks against live MCP servers, local Docker split.",
+        "zh": "面向真实 MCP 服务的工具调用任务，本地 Docker 子集。"
       },
       "pilot": null,
       "metrics": null,
@@ -2488,8 +2442,8 @@
         "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
       },
       "note": {
-        "en": "No runs yet.",
-        "zh": "尚未运行。"
+        "en": "Verifiable code generation in Lean 4: specification, implementation and proof.",
+        "zh": "Lean 4 可验证代码生成：规格、实现与证明。"
       },
       "pilot": null,
       "metrics": null,
@@ -2516,8 +2470,8 @@
         "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
       },
       "note": {
-        "en": "No runs yet.",
-        "zh": "尚未运行。"
+        "en": "Software-verification proofs in Lean 4.",
+        "zh": "Lean 4 中的软件验证证明。"
       },
       "pilot": null,
       "metrics": null,
@@ -2544,8 +2498,8 @@
         "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
       },
       "note": {
-        "en": "No runs yet.",
-        "zh": "尚未运行。"
+        "en": "154 algorithmic tasks where the reward is a measured speedup, not a bare pass / fail.",
+        "zh": "154 道算法任务，奖励是实测加速比，而不只是通过 / 失败。"
       },
       "pilot": null,
       "metrics": null,
@@ -2572,36 +2526,8 @@
         "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
       },
       "note": {
-        "en": "Needs GPU workers. No runs yet.",
-        "zh": "需要 GPU worker。尚未运行。"
-      },
-      "pilot": null,
-      "metrics": null,
-      "runs": []
-    },
-    {
-      "id": "arc-agi-3",
-      "name": "ARC-AGI-3",
-      "domain": "interactive",
-      "status": "queued",
-      "harbor": "adapter",
-      "upstream": {
-        "source": "ARC-AGI-3",
-        "size": null,
-        "tag": "CPU game engine"
-      },
-      "verifier": {
-        "en": "Game-engine win / score state; no LLM judge.",
-        "zh": "以游戏引擎的通关 / 得分状态判定；不用 LLM 评审。"
-      },
-      "anti_goodhart": {
-        "state": "planned",
-        "en": "Coupled gate + naive-arm shadow gate to measure Goodhart cascade rate.",
-        "zh": "耦合门控 + naive 臂影子门控，测量 Goodhart 级联率。"
-      },
-      "note": {
-        "en": "Official ARC-AGI-3 evaluation is queued. See Interactive World for the separate local pilot inspired by ARC-AGI-3.",
-        "zh": "官方 ARC-AGI-3 评测仍待运行。受其启发的本地试验见 Interactive World。"
+        "en": "CUDA / Triton kernel optimisation, run on GPU workers.",
+        "zh": "CUDA / Triton 算子优化，在 GPU worker 上运行。"
       },
       "pilot": null,
       "metrics": null,
@@ -2611,11 +2537,11 @@
       "id": "arc-agi-2",
       "name": "ARC-AGI-2",
       "domain": "interactive",
-      "status": "pilot_ready",
+      "status": "verified",
       "harbor": "adapter",
       "upstream": {
         "source": "ARC-AGI-2",
-        "size": null,
+        "size": "6 seeds",
         "tag": null
       },
       "verifier": {
@@ -2623,13 +2549,13 @@
         "zh": "在预留样例和生成样例上逐格比对。"
       },
       "anti_goodhart": {
-        "state": "coupled_gate",
-        "en": "Validated with the 7-stage End-to-End Harness-Coupled Gate.",
-        "zh": "通过 7 阶段端到端耦合门控校验。"
+        "state": "zero_seam",
+        "en": "The oracle, every decoy and every agent are scored by one test.sh, so there is no second code path to exploit. 23 of 26 evolved candidates cleared the 7-stage coupled gate.",
+        "zh": "oracle、诱饵与被测 agent 都由同一个 test.sh 打分，不存在可钻的第二条代码路径。26 个演化候选中 23 个通过 7 段耦合门控。"
       },
       "note": {
-        "en": "Stage 2 uses a screened subset of ARC-AGI-2 training seeds with programmatic solutions.",
-        "zh": "Stage 2 使用从 ARC-AGI-2 训练集筛选的种子，配有程序化参考解。"
+        "en": "Six screened ARC-AGI-2 training tasks with programmatic reference solutions. Every ladder model solved them at G0; at G3 the six-family panel passes 13 of 36 attempts, and one evolved grid defeats all six families.",
+        "zh": "6 道筛选自 ARC-AGI-2 训练集的题目，配程序化参考解。G0 时梯子上所有模型都能做对；到 G3，六家族 36 次作答只通过 13 次，其中一道演化网格六家族全部失败。"
       },
       "pilot": {
         "seeds": 6,
@@ -3545,11 +3471,11 @@
       "id": "interactive-world",
       "name": "Interactive World",
       "domain": "interactive",
-      "status": "pilot_ready",
+      "status": "verified",
       "harbor": "adapter",
       "upstream": {
-        "source": "RSI-Bench local worlds",
-        "size": null,
+        "source": "RSI-Bench local worlds (ARC-AGI-3 style)",
+        "size": "6 seeds",
         "tag": null
       },
       "verifier": {
@@ -3557,13 +3483,13 @@
         "zh": "引擎在主布局和隐藏布局中执行并验证提交的策略。"
       },
       "anti_goodhart": {
-        "state": "coupled_gate",
-        "en": "Validated with the 7-stage End-to-End Harness-Coupled Gate.",
-        "zh": "通过 7 阶段端到端耦合门控校验。"
+        "state": "zero_seam",
+        "en": "Gate and evaluator run the same engine on primary and hidden layouts; 20 of 22 evolved candidates cleared it. A Stage 2 trajectory audit recorded 0 policy violations across 9 layouts.",
+        "zh": "门控与评测器在主布局和隐藏布局上运行同一个引擎，22 个演化候选中 20 个通过。Stage 2 轨迹审计在 9 个布局上记录到 0 次策略违规。"
       },
       "note": {
-        "en": "Local black-box worlds inspired by ARC-AGI-3. Official ARC-AGI-3 evaluation has its own queued entry.",
-        "zh": "受 ARC-AGI-3 启发的本地黑盒环境。官方 ARC-AGI-3 评测单独列项，仍待运行。"
+        "en": "Local black-box worlds in the style of ARC-AGI-3: the agent explores, infers the hidden rules and submits a policy. At G3 the six-family panel passes 13 of 36 attempts.",
+        "zh": "ARC-AGI-3 风格的本地黑盒世界：agent 需要探索环境、归纳隐藏规则并提交策略。到 G3，六家族 36 次作答只通过 13 次。"
       },
       "pilot": {
         "seeds": 6,
@@ -4479,11 +4405,11 @@
       "id": "reasoning-gym",
       "name": "Reasoning Gym",
       "domain": "interactive",
-      "status": "pilot_ready",
+      "status": "verified",
       "harbor": "adapter",
       "upstream": {
-        "source": "ReasoningGym",
-        "size": null,
+        "source": "Reasoning Gym",
+        "size": "6 seeds",
         "tag": null
       },
       "verifier": {
@@ -4491,13 +4417,13 @@
         "zh": "在公开和隐藏实例上运行程序化评分器。"
       },
       "anti_goodhart": {
-        "state": "coupled_gate",
-        "en": "Validated with the 7-stage End-to-End Harness-Coupled Gate.",
-        "zh": "通过 7 阶段端到端耦合门控校验。"
+        "state": "zero_seam",
+        "en": "Gate and evaluator grade public and hidden instances with the same test.sh; 15 of 25 evolved candidates cleared it. In the naive-arm shadow audit across all three domains, the full gate rejected 1 of 69 candidates the weak gate had passed, and it never entered a selected lineage.",
+        "zh": "门控与评测用同一个 test.sh 对公开与隐藏实例判分，25 个演化候选中 15 个通过。三个领域合计的 naive 臂影子审计中，弱门控放行的 69 个候选里完整门控只拒绝了 1 个，且它从未进入入选谱系。"
       },
       "note": {
-        "en": "Stage 2 evaluates selected Reasoning Gym task families with deterministic verifiers.",
-        "zh": "Stage 2 选取部分 Reasoning Gym 题型，使用确定性验证器。"
+        "en": "Selected Reasoning Gym task families with executable scorers. The most accessible of the three domains: at G3 the six-family panel passes 22 of 36 attempts.",
+        "zh": "精选的 Reasoning Gym 题型，由可执行评分器判分。三个领域中门槛最低：到 G3，六家族 36 次作答通过 22 次。"
       },
       "pilot": {
         "seeds": 6,

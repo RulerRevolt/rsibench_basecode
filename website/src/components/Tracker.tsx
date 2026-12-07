@@ -1,8 +1,9 @@
 import { Fragment, useMemo, useState } from "react";
 import { useLang } from "../i18n";
-import type { Benchmark, RunRecord, Status } from "../data/types";
+import type { Benchmark, RunRecord } from "../data/types";
 import {
   STATUS_ORDER,
+  TIERS,
   fixed,
   gateYield,
   pct,
@@ -13,10 +14,12 @@ import {
   shortModel,
   signed,
   slopeLift,
+  tierOf,
+  type Tier,
 } from "../lib/data";
-import { domainById } from "../lib/domains";
+import { DOMAINS, domainById } from "../lib/domains";
 import { href } from "../lib/router";
-import { Chevron, SearchIcon, SortIcon, StatusGlyph } from "./Icons";
+import { ArrowRight, Chevron, SearchIcon, SortIcon, StatusGlyph } from "./Icons";
 import { Rich } from "./Rich";
 import { useTipHandlers } from "./Tooltip";
 
@@ -39,7 +42,7 @@ function haystack(b: Benchmark): string {
 export function Tracker() {
   const { t, l } = useLang();
   const [domain, setDomain] = useState<string>("all");
-  const [status, setStatus] = useState<Status | "all">("all");
+  const [tier, setTier] = useState<Tier | "all">("all");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortState>(null);
   // `?open=rsi-code,bird-sql` deep-links expanded rows.
@@ -53,7 +56,7 @@ export function Tracker() {
 
   const rows = useMemo(() => {
     const filtered = all.filter(
-      (b) => (domain === "all" || b.domain === domain) && (status === "all" || b.status === status) && matchesQuery(b),
+      (b) => (domain === "all" || b.domain === domain) && (tier === "all" || tierOf(b.status) === tier) && matchesQuery(b),
     );
     const base = [...filtered].sort((a, b) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status));
     if (!sort) return base;
@@ -66,12 +69,12 @@ export function Tracker() {
       if (vb == null) return -1;
       return sort.dir === "asc" ? va - vb : vb - va;
     });
-  }, [all, domain, status, q, sort]);
+  }, [all, domain, tier, q, sort]);
 
   const domainCount = (id: string) =>
-    all.filter((b) => (id === "all" || b.domain === id) && (status === "all" || b.status === status) && matchesQuery(b)).length;
-  const statusCount = (s: Status | "all") =>
-    all.filter((b) => (domain === "all" || b.domain === domain) && (s === "all" || b.status === s) && matchesQuery(b)).length;
+    all.filter((b) => (id === "all" || b.domain === id) && (tier === "all" || tierOf(b.status) === tier) && matchesQuery(b)).length;
+  const tierCount = (k: Tier | "all") =>
+    all.filter((b) => (domain === "all" || b.domain === domain) && (k === "all" || tierOf(b.status) === k) && matchesQuery(b)).length;
 
   const toggleSort = (key: SortKey) =>
     setSort((cur) => (!cur || cur.key !== key ? { key, dir: "desc" } : cur.dir === "desc" ? { key, dir: "asc" } : null));
@@ -85,7 +88,7 @@ export function Tracker() {
     });
   const reset = () => {
     setDomain("all");
-    setStatus("all");
+    setTier("all");
     setQuery("");
     setSort(null);
   };
@@ -113,7 +116,7 @@ export function Tracker() {
               {t("tracker.domain")}
             </span>
             <div className="tabs" role="tablist" aria-labelledby="domain-label">
-              {["all", ...registry.domains.map((d) => d.id)].map((id) => (
+              {["all", ...DOMAINS.map((d) => d.id)].map((id) => (
                 <button
                   key={id}
                   type="button"
@@ -131,11 +134,11 @@ export function Tracker() {
           <div className="filter-row stacked">
             <span className="filter-label">{t("tracker.status")}</span>
             <div className="filter-controls">
-            {(["all", ...STATUS_ORDER] as const).map((s) => (
-              <button key={s} type="button" className="pill" aria-pressed={status === s} onClick={() => setStatus(s)}>
-                {s !== "all" && <StatusGlyph status={s} width={12} height={12} />}
-                {s === "all" ? t("tracker.all") : t(`filter.${s}`)}
-                <span className="count">{statusCount(s)}</span>
+            {(["all", ...TIERS] as const).map((k) => (
+              <button key={k} type="button" className={`pill tier-${k}`} aria-pressed={tier === k} onClick={() => setTier(k)}>
+                {k !== "all" && <StatusGlyph tier={k} width={12} height={12} />}
+                {k === "all" ? t("tracker.all") : t(`tier.${k}`)}
+                <span className="count">{tierCount(k)}</span>
               </button>
             ))}
             <label className="search">
@@ -202,12 +205,14 @@ export function Tracker() {
 function Row({ b, isOpen, onToggle, domainLabel }: { b: Benchmark; isOpen: boolean; onToggle: () => void; domainLabel: string }) {
   const { t } = useLang();
   const dom = domainById(b.domain);
-  const m = b.metrics;
+  const tier = tierOf(b.status);
+  // Only evaluated rows carry numbers; the rest stay quiet.
+  const m = tier === "evaluated" ? b.metrics : null;
   const tip = useTipHandlers();
-  const empty = b.status === "pilot_ready" ? <span className="awaiting">{t("row.awaiting")}</span> : <span className="dash">—</span>;
+  const empty = <span className="dash">—</span>;
 
   return (
-    <tr className={`row${isOpen ? " open" : ""}`} onClick={onToggle}>
+    <tr className={`row${isOpen ? " open" : ""}${tier === "unrun" ? " muted" : ""}`} onClick={onToggle}>
       <td>
         <div className="bench-cell">
           <button
@@ -235,9 +240,9 @@ function Row({ b, isOpen, onToggle, domainLabel }: { b: Benchmark; isOpen: boole
       </td>
       <td data-label={t("col.status")}>
         <div className="status-stack">
-          <span className={`status ${b.status}`}>
-            <StatusGlyph status={b.status} />
-            {t(`status.${b.status}`)}
+          <span className={`status ${tier}`}>
+            <StatusGlyph tier={tier} />
+            {t(`tier.${tier}`)}
           </span>
           {dom ? (
             <a
@@ -298,10 +303,10 @@ function Row({ b, isOpen, onToggle, domainLabel }: { b: Benchmark; isOpen: boole
             <span className="val">{signed(m.slope_lift)}</span>
           </div>
         ) : (
-          <span className="dash">—</span>
+          empty
         )}
       </td>
-      <td data-label={t("col.gate")} className={m || b.pilot ? undefined : "no-data"}>
+      <td data-label={t("col.gate")} className={m ? undefined : "no-data"}>
         {m && m.gate_yield != null ? (
           <div className="metric">
             <GateMeter value={m.gate_yield} />
@@ -309,10 +314,8 @@ function Row({ b, isOpen, onToggle, domainLabel }: { b: Benchmark; isOpen: boole
               {m.gate_passes}/{m.gate_candidates} <span className="dim">· {pct(m.gate_yield)}</span>
             </span>
           </div>
-        ) : b.pilot ? (
-          <span className="pilot-chip">{t("row.pilot", { passed: b.pilot.gate_passed, seeds: b.pilot.seeds })}</span>
         ) : (
-          <span className="dash">—</span>
+          empty
         )}
       </td>
       <td data-label={t("col.latency")} className={m ? undefined : "no-data"}>
@@ -337,7 +340,7 @@ function Row({ b, isOpen, onToggle, domainLabel }: { b: Benchmark; isOpen: boole
             </span>
           </div>
         ) : (
-          <span className="dash">—</span>
+          empty
         )}
       </td>
     </tr>
@@ -386,6 +389,7 @@ function GateMeter({ value }: { value: number }) {
 
 function Detail({ b }: { b: Benchmark }) {
   const { t, l } = useLang();
+  const dom = domainById(b.domain);
   const headline = b.runs.find((r) => r.run_id === b.metrics?.run_id) ?? b.runs[b.runs.length - 1];
   const expRun = headline ? runById(headline.run_id) : undefined;
   const heldOut = headline?.held_out?.models.map((m) => m.model) ?? expRun?.held_out ?? [];
@@ -440,36 +444,23 @@ function Detail({ b }: { b: Benchmark }) {
         </p>
       </div>
 
-      {b.pilot && (
+      {b.runs.length > 0 ? (
         <div className="span-all">
-          <h4>{t("detail.pilotcheck")}</h4>
-          <dl>
-            <dt>seeds</dt>
-            <dd>
-              {b.pilot.gate_passed}/{b.pilot.seeds} PASS
-            </dd>
-            <dt>stages</dt>
-            <dd>{b.pilot.stages}</dd>
-            <dt>backend</dt>
-            <dd>{b.pilot.backend}</dd>
-            <dt>checked</dt>
-            <dd>{b.pilot.checked}</dd>
-          </dl>
-        </div>
-      )}
-
-      <div className="span-all">
-        <h4>{t("detail.runs")}</h4>
-        {b.runs.length ? (
+          <h4>{t("detail.runs")}</h4>
           <div className="runs-wrap">
             <RunsTable runs={b.runs} />
           </div>
-        ) : (
-          <p>
-            <Rich text={t("detail.nometrics")} />
-          </p>
-        )}
-      </div>
+        </div>
+      ) : (
+        dom && (
+          <div className="span-all">
+            <a className="text-link" href={href.domain(dom.meta.slug)}>
+              {t("detail.runlink")}
+              <ArrowRight />
+            </a>
+          </div>
+        )
+      )}
     </div>
   );
 }

@@ -23,7 +23,7 @@ export interface DomainMeta {
   thesis: Localized;
   verifier: Localized;
   harbor: Localized;
-  /** Short verifier-contract chip shown on cards when no run has been synced yet. */
+  /** Short verifier contract, shown on directions that have not been run yet. */
   contract: Localized;
   accent: string;
   wash: string;
@@ -77,16 +77,16 @@ export const DOMAIN_META: Record<string, DomainMeta> = {
       zh: "SWE 榜单饱和与泄漏最快。在容器里演化题目，标准持续抬高，单元测试始终是唯一的裁判。",
     },
     thesis: {
-      en: "Software engineering already ships with the most honest verifier there is: executable tests. RSI-Bench keeps that test as the single scorer and evolves the task around it, from config and ETL pipeline debugging to Terminal-Bench and SWE-bench repositories.",
-      zh: "软件工程自带最诚实的验证器：可执行的测试。RSI-Bench 把测试保留为唯一的打分器，只演化测试周围的题目，从配置与 ETL 流水线排错，一直到 Terminal-Bench 和 SWE-bench 的真实仓库。",
+      en: "Software engineering already ships with the most honest verifier there is: executable tests. RSI-Bench keeps that test as the single scorer and evolves the task around it, from Terminal-Bench sessions to real SWE-bench repositories.",
+      zh: "软件工程自带最诚实的验证器：可执行的测试。RSI-Bench 把测试保留为唯一的打分器，只演化测试周围的题目，从 Terminal-Bench 的终端会话到 SWE-bench 的真实仓库。",
     },
     verifier: {
       en: "Containerised test.sh · FAIL_TO_PASS / PASS_TO_PASS unit tests",
       zh: "容器内 test.sh · FAIL_TO_PASS / PASS_TO_PASS 单元测试",
     },
     harbor: {
-      en: "Terminal-Bench and SWE-bench are Harbor-native; the Ops-Terminal starter ships as a built-in adapter.",
-      zh: "Terminal-Bench 与 SWE-bench 是 Harbor 原生格式；Ops-Terminal 起步集以内置适配器提供。",
+      en: "Terminal-Bench and SWE-bench are Harbor-native: their tasks import directly.",
+      zh: "Terminal-Bench 与 SWE-bench 是 Harbor 原生格式，题目可直接导入。",
     },
     contract: { en: "Executable tests, no LLM judge", zh: "可执行测试，无 LLM 裁判" },
     accent: "#2F6F73",
@@ -115,16 +115,16 @@ export const DOMAIN_META: Record<string, DomainMeta> = {
       zh: "分析题的答案好核对，也好背。用变异数据库做验证，题目可以演化，答案依然精确。",
     },
     thesis: {
-      en: "Data work is judged by what the query or pipeline actually produces. The BIRD-SQL starter verifies against mutated SQLite databases, so a memorised answer cannot pass; DABstep, DE-Bench and SpreadsheetBench extend the same contract to multi-step analysis, Airflow + dbt pipelines and spreadsheets.",
-      zh: "数据工作看的是查询或管道真正产出了什么。BIRD-SQL 起步集在变异过的 SQLite 数据库上验证，背下来的答案过不了；DABstep、DE-Bench 和 SpreadsheetBench 把同一约定扩展到多步分析、Airflow + dbt 管道和电子表格。",
+      en: "Data work is judged by what the query or pipeline actually produces. BIRD-SQL verifies against mutated SQLite databases, so a memorised answer cannot pass; DABstep, DE-Bench and SpreadsheetBench extend the same contract to multi-step analysis, Airflow + dbt pipelines and spreadsheets.",
+      zh: "数据工作看的是查询或管道真正产出了什么。BIRD-SQL 在变异过的 SQLite 数据库上验证，背下来的答案过不了；DABstep、DE-Bench 和 SpreadsheetBench 把同一约定扩展到多步分析、Airflow + dbt 管道和电子表格。",
     },
     verifier: {
       en: "Executed-output comparison · mutation-DB checks · numeric reward.json",
       zh: "执行结果比对 · 变异数据库检查 · 数值型 reward.json",
     },
     harbor: {
-      en: "The BIRD-SQL starter runs on a built-in adapter; DABstep and SpreadsheetBench are Harbor-native; DE-Bench needs an adapter.",
-      zh: "BIRD-SQL 起步集走内置适配器；DABstep 与 SpreadsheetBench 是 Harbor 原生；DE-Bench 需要适配器。",
+      en: "BIRD-SQL runs on a built-in adapter; DABstep and SpreadsheetBench are Harbor-native; DE-Bench needs an adapter.",
+      zh: "BIRD-SQL 走内置适配器；DABstep 与 SpreadsheetBench 是 Harbor 原生；DE-Bench 需要适配器。",
     },
     contract: { en: "Executed-output match", zh: "执行结果比对" },
     accent: "#8A5A2B",
@@ -150,16 +150,16 @@ export const DOMAIN_META: Record<string, DomainMeta> = {
       zh: "调用工具的 agent 可能看着做对了，实际却违反了策略。检查最终状态而不是对话记录，演化出的题目才可信。",
     },
     thesis: {
-      en: "Tool-use tasks are graded by what the agent leaves behind: order, inventory and refund state, plus policy compliance. The Tool-Policy starter follows the τ²-bench / BFCL multi-turn style; MCPMark's local Docker split brings programmatic checks of MCP task state.",
-      zh: "工具调用题看 agent 最后留下了什么：订单、库存与退款状态，以及是否遵守策略。Tool-Policy 起步集沿用 τ²-bench / BFCL 的多轮风格；MCPMark 的本地 Docker 子集带来对 MCP 任务状态的程序化检查。",
+      en: "Tool-use tasks are graded by what the agent leaves behind: order, inventory and refund state, plus policy compliance. Tool-Policy follows the τ²-bench / BFCL multi-turn style; MCPMark's local Docker split brings programmatic checks of MCP task state.",
+      zh: "工具调用题看 agent 最后留下了什么：订单、库存与退款状态，以及是否遵守策略。Tool-Policy 沿用 τ²-bench / BFCL 的多轮风格；MCPMark 的本地 Docker 子集带来对 MCP 任务状态的程序化检查。",
     },
     verifier: {
       en: "Final-state + policy checks · programmatic task-state scripts",
       zh: "最终状态 + 策略检查 · 程序化任务状态脚本",
     },
     harbor: {
-      en: "The Tool-Policy starter runs on a built-in adapter; MCPMark needs an adapter for its local Docker split.",
-      zh: "Tool-Policy 起步集走内置适配器；MCPMark 的本地 Docker 子集需要适配器。",
+      en: "Tool-Policy runs on a built-in adapter; MCPMark needs an adapter for its local Docker split.",
+      zh: "Tool-Policy 走内置适配器；MCPMark 的本地 Docker 子集需要适配器。",
     },
     contract: { en: "Final-state verification", zh: "最终状态验证" },
     accent: "#6B4FA0",
@@ -247,17 +247,17 @@ export const DOMAIN_META: Record<string, DomainMeta> = {
       zh: "网格谜题、隐藏规则世界与可执行判分的推理任务。",
     },
     why: {
-      en: "The tasks test rule induction, exploration, and multi-step problem solving.",
-      zh: "这些任务考察规则归纳、探索和多步求解。",
+      en: "Rule induction, exploration and multi-step planning, scored only by exact grids, hidden layouts and executable checkers.",
+      zh: "规则归纳、探索与多步规划，只由精确网格、隐藏布局和可执行判分器打分。",
     },
     thesis: {
-      en: "Stage 2 covers ARC-AGI-2, Interactive World, and Reasoning Gym. Interactive World is a local pilot inspired by ARC-AGI-3. Official ARC-AGI-3 evaluation is tracked separately.",
-      zh: "Stage 2 涵盖 ARC-AGI-2、Interactive World 与 Reasoning Gym。Interactive World 是受 ARC-AGI-3 启发的本地试验。官方 ARC-AGI-3 评测单独列项。",
+      en: "Three locally evolvable domains: ARC-AGI-2 grid induction, Interactive World black-box environments in the style of ARC-AGI-3, and Reasoning Gym executable tasks. Together they ran five multi-generation experiments over 18 seeds, six per domain: the G0 → G3 RSI arm, static and naive ablations, a cross-family evolver swap and the Frontier-Break calibration, graded by a six-family model panel.",
+      zh: "三个可在本地演化的领域：ARC-AGI-2 网格归纳、ARC-AGI-3 风格的 Interactive World 黑盒环境，以及 Reasoning Gym 可执行推理题。三个领域共 18 个种子（每域 6 个），完整跑完五组多代实验：G0 → G3 的 RSI 主臂、static 与 naive 消融、跨家族 evolver 互换，以及 Frontier-Break 校准，由六个模型家族组成的评测面板判分。",
     },
     verifier: { en: "Exact grids, hidden layouts, and executable scorers", zh: "精确网格比对、隐藏布局与程序化评分" },
     harbor: {
-      en: "Each Stage 2 task family has a Harbor adapter and a deterministic verifier.",
-      zh: "Stage 2 的各类任务使用 Harbor 适配器和确定性验证器。",
+      en: "Each domain ships a Harbor adapter; one test.sh scores oracle, decoys and agents alike.",
+      zh: "每个领域都有 Harbor 适配器；oracle、诱饵与被测 agent 共用同一个 test.sh 打分。",
     },
     contract: { en: "Deterministic task scoring", zh: "确定性任务判分" },
     accent: "#A23E6B",

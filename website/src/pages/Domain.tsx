@@ -10,7 +10,7 @@ import { SectionHead } from "../components/Section";
 import { StatusPill } from "../components/StatusPill";
 import { RunsTable } from "../components/Tracker";
 import { TrajectoryChart } from "../components/TrajectoryChart";
-import { experiments, fixed, pct, registry, runById, secs, shortModel, signed } from "../lib/data";
+import { experiments, fixed, pct, registry, runById, secs, shortModel, signed, tierOf } from "../lib/data";
 import { DOMAINS, domainBySlug, domainStats, harborMix, type DomainView } from "../lib/domains";
 import { href } from "../lib/router";
 import { NotFound } from "./NotFound";
@@ -27,7 +27,7 @@ export function DomainPage({ slug }: { slug: string }) {
 
   const style = { "--accent": d.meta.accent, "--wash": d.meta.wash } as CSSProperties;
   const hasCoreEvidence = d.benches.some((b) => b.runs.some((r) => experiments.runs.some((e) => e.id === r.run_id)));
-  const unrun = d.benches.filter((b) => b.status !== "verified");
+  const unrun = d.benches.filter((b) => tierOf(b.status) === "unrun");
 
   return (
     <div className="domain-page" style={style}>
@@ -39,9 +39,9 @@ export function DomainPage({ slug }: { slug: string }) {
         <div className="wrap">
           <SectionHead id="dp-list" kicker={t("dp.list.kicker")} title={t("dp.list.title")} />
           <div className="bench-list">
-            {d.benches.map((b) => (
-              <BenchmarkCard key={b.id} b={b} openRunbook={b.id === unrun[0]?.id} />
-            ))}
+            {d.benches.map((b) =>
+              tierOf(b.status) === "evaluated" ? <BenchmarkCard key={b.id} b={b} /> : <UnrunCard key={b.id} b={b} />,
+            )}
           </div>
         </div>
       </section>
@@ -79,6 +79,7 @@ function DomainBar({ current }: { current: DomainView }) {
               key={x.id}
               href={href.domain(x.meta.slug)}
               aria-current={x.id === current.id ? "page" : undefined}
+              className={x.tier === "unrun" ? "unrun" : undefined}
               style={{ "--accent": x.meta.accent } as CSSProperties}
             >
               <i aria-hidden="true" />
@@ -106,7 +107,7 @@ function DomainHeader({ d }: { d: DomainView }) {
           <h1>{l(d.meta.title)}</h1>
           <p className="dp-tagline">{l(d.meta.tagline)}</p>
           <div className="dp-pills">
-            <StatusPill status={d.status} variant="domain" />
+            <StatusPill tier={d.tier} />
           </div>
           <p className="dp-thesis">{l(d.meta.thesis)}</p>
         </div>
@@ -128,7 +129,10 @@ function DomainHeader({ d }: { d: DomainView }) {
               <dd>
                 <span className="big">{d.benches.length}</span>
                 <span className="sub">
-                  {t("dp.mix", { verified: d.counts.verified, pilot: d.counts.pilot_ready, queued: d.counts.queued })}
+                  {(["evaluated", "unrun"] as const)
+                    .filter((k) => d.counts[k] > 0)
+                    .map((k) => t(`dp.mix.${k}`, { n: d.counts[k] }))
+                    .join(" · ")}
                 </span>
               </dd>
             </div>
@@ -144,29 +148,22 @@ function DomainHeader({ d }: { d: DomainView }) {
 }
 
 function Highlights({ d }: { d: DomainView }) {
-  const { t, l } = useLang();
+  const { t } = useLang();
   const s = domainStats(d);
-  const items: { value: string; label: string; sub: string }[] = [];
+  if (s.verified === 0) return null;
 
-  if (s.verified > 0) {
-    items.push(
-      { value: String(s.verified), label: t("dp.hl.tracks"), sub: t("dp.hl.tracks.sub", { runs: s.runIds.join(", ") }) },
-      { value: `${pct(s.satG0)} → ${pct(s.satFinalMax)}`, label: t("dp.hl.sat"), sub: t("dp.hl.sat.sub") },
-      { value: signed(s.slopeMean), label: t("dp.hl.slope"), sub: t("dp.hl.slope.sub") },
-      { value: `${s.gatePasses}/${s.gateCandidates}`, label: t("dp.hl.gate"), sub: t("dp.hl.gate.sub") },
-    );
-    if (s.peakLatency?.ratio != null)
-      items.push({
-        value: `${s.peakLatency.ratio.toFixed(1)}×`,
-        label: t("dp.hl.lat"),
-        sub: t("dp.hl.lat.sub", { model: shortModel(s.peakLatency.model), role: t(`detail.latencyRole.${s.peakLatency.role}`) }),
-      });
-  } else if (s.pilotSeeds > 0) {
-    items.push({ value: `${s.pilotPassed}/${s.pilotSeeds}`, label: t("dp.hl.seeds"), sub: t("dp.hl.seeds.sub", { backend: s.pilotBackend ?? "—" }) });
-    if (s.pilotStages) items.push({ value: s.pilotStages, label: t("dp.hl.stages"), sub: t("dp.hl.stages.sub") });
-  }
-  if (d.counts.queued > 0) items.push({ value: String(d.counts.queued), label: t("dp.hl.queued"), sub: t("dp.hl.queued.sub") });
-  if (s.verified === 0) items.push({ value: l(d.meta.contract), label: t("dp.hl.contract"), sub: l(d.meta.verifier) });
+  const items: { value: string; label: string; sub: string }[] = [
+    { value: String(s.verified), label: t("dp.hl.tracks"), sub: t("dp.hl.tracks.sub", { runs: s.runIds.join(", ") }) },
+    { value: `${pct(s.satG0)} → ${pct(s.satFinalMax)}`, label: t("dp.hl.sat"), sub: t("dp.hl.sat.sub") },
+    { value: signed(s.slopeMean), label: t("dp.hl.slope"), sub: t("dp.hl.slope.sub") },
+    { value: `${s.gatePasses}/${s.gateCandidates}`, label: t("dp.hl.gate"), sub: t("dp.hl.gate.sub") },
+  ];
+  if (s.peakLatency?.ratio != null)
+    items.push({
+      value: `${s.peakLatency.ratio.toFixed(1)}×`,
+      label: t("dp.hl.lat"),
+      sub: t("dp.hl.lat.sub", { model: shortModel(s.peakLatency.model), role: t(`detail.latencyRole.${s.peakLatency.role}`) }),
+    });
 
   return (
     <div className="wrap">
@@ -185,20 +182,19 @@ function Highlights({ d }: { d: DomainView }) {
 
 // ------------------------------------------------------------------ benchmark
 
-function BenchmarkCard({ b, openRunbook }: { b: Benchmark; openRunbook: boolean }) {
+function BenchmarkCard({ b }: { b: Benchmark }) {
   const { t, l } = useLang();
   const headline = b.runs.find((r) => r.run_id === b.metrics?.run_id) ?? b.runs[b.runs.length - 1];
   const exp = headline ? runById(headline.run_id) : undefined;
   const heldOut = headline?.held_out?.models.map((m) => m.model) ?? exp?.held_out ?? [];
-  const adapterNeeded = b.status === "queued" && b.harbor === "adapter";
 
   return (
-    <article className={`bench-card ${b.status}`} id={`bench-${b.id}`} data-reveal>
+    <article className="bench-card" id={`bench-${b.id}`} data-reveal>
       <header className="bc-head">
         <div>
           <h3>{b.name}</h3>
           <div className="bc-meta">
-            <StatusPill status={b.status} />
+            <StatusPill tier="evaluated" />
             <span className={`badge ${b.harbor}`}>{t(`harbor.${b.harbor}`)}</span>
             {b.upstream.size && <span className="tag">{b.upstream.size}</span>}
             {b.upstream.tag && <span className="tag">{b.upstream.tag}</span>}
@@ -245,14 +241,6 @@ function BenchmarkCard({ b, openRunbook }: { b: Benchmark; openRunbook: boolean 
             </dl>
           </div>
         )}
-        {b.pilot && (
-          <div>
-            <h4>{t("dp.pilot")}</h4>
-            <p className="mono">
-              {b.pilot.gate_passed}/{b.pilot.seeds} PASS · {b.pilot.stages} · {b.pilot.backend} · {b.pilot.checked}
-            </p>
-          </div>
-        )}
         <div className="span">
           <h4>{t("detail.note")}</h4>
           <p>
@@ -271,13 +259,47 @@ function BenchmarkCard({ b, openRunbook }: { b: Benchmark; openRunbook: boolean 
           </div>
         </details>
       )}
-      {b.status !== "verified" && (
-        <details className="bc-details" open={openRunbook}>
-          <summary>{t("dp.runbook")}</summary>
-          {adapterNeeded && <p className="bc-note">{t("dp.adapterNote")}</p>}
-          <CodeBlock code={runbook(b)} label={`${t("dp.runbook")}: ${b.name}`} />
-        </details>
-      )}
+    </article>
+  );
+}
+
+/** A benchmark with no published run: a quiet card, with the commands folded away. */
+function UnrunCard({ b }: { b: Benchmark }) {
+  const { t, l } = useLang();
+  const adapterNeeded = b.harbor === "adapter" && !/rsi_harbor\/adapters\//.test(b.upstream.source);
+
+  return (
+    <article className="bench-card muted" id={`bench-${b.id}`} data-reveal>
+      <header className="bc-head">
+        <div>
+          <h3>{b.name}</h3>
+          <div className="bc-meta">
+            <StatusPill tier="unrun" />
+            <span className={`badge ${b.harbor}`}>{t(`harbor.${b.harbor}`)}</span>
+            {b.upstream.size && <span className="tag">{b.upstream.size}</span>}
+            {b.upstream.tag && <span className="tag">{b.upstream.tag}</span>}
+          </div>
+        </div>
+      </header>
+      <div className="bc-body">
+        <div>
+          <h4>{t("detail.verifier")}</h4>
+          <p>
+            <Rich text={l(b.verifier)} />
+          </p>
+        </div>
+        <div>
+          <h4>{t("detail.note")}</h4>
+          <p>
+            <Rich text={l(b.note)} />
+          </p>
+        </div>
+      </div>
+      <details className="bc-details runbook">
+        <summary>{t("dp.runbook")}</summary>
+        {adapterNeeded && <p className="bc-note">{t("dp.adapterNote")}</p>}
+        <CodeBlock code={runbook(b)} label={`${t("dp.runbook")}: ${b.name}`} />
+      </details>
     </article>
   );
 }
@@ -286,20 +308,7 @@ function MetricRow({ b }: { b: Benchmark }) {
   const { t } = useLang();
   const m = b.metrics;
   const lastGen = b.runs.find((r) => r.run_id === m?.run_id)?.generations;
-
-  if (!m) {
-    return (
-      <div className="metric-row is-empty">
-        {[t("detail.sat"), t("col.slope"), t("col.gate"), t("col.latency")].map((label) => (
-          <div className="mt" key={label}>
-            <span className="mt-label">{label}</span>
-            <span className="mt-value">—</span>
-          </div>
-        ))}
-        <p className="metric-none">{t("dp.metrics.none")}</p>
-      </div>
-    );
-  }
+  if (!m) return null;
 
   const bar = (v: number | null, cls: string) => (
     <span className={`mt-bar ${cls}`}>
@@ -415,11 +424,9 @@ function RunDirection() {
           </div>
           <div className="run-callout-side">
             <div className="life-track">
-              <StatusPill status="queued" />
+              <StatusPill tier="unrun" />
               <span className="arrow">→</span>
-              <StatusPill status="pilot_ready" />
-              <span className="arrow">→</span>
-              <StatusPill status="verified" />
+              <StatusPill tier="evaluated" />
             </div>
             <a className="btn btn-primary" href={href.maintain}>
               {t("qs.guide")}
