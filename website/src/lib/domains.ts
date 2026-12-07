@@ -35,18 +35,14 @@ export function domainStats(d: DomainView) {
   const sat0 = m.map((x) => x.saturation_g0).filter((v): v is number => v != null);
   const satF = m.map((x) => x.saturation_final).filter((v): v is number => v != null);
   const lifts = m.map((x) => x.slope_lift).filter((v): v is number => v != null);
-  const lat = m.map((x) => x.latency).filter((l): l is NonNullable<typeof l> => !!l && l.ratio != null);
-  const peakLat = lat.reduce<(typeof lat)[number] | null>((a, l) => (!a || l.ratio! > a.ratio! ? l : a), null);
 
   return {
     verified: withMetrics.length,
-    runIds: [...new Set(m.map((x) => x.run_id))],
     satG0: mean(sat0),
     satFinalMax: satF.length ? Math.max(...satF) : null,
     slopeMean: mean(lifts),
     gatePasses: m.reduce((a, x) => a + x.gate_passes, 0),
     gateCandidates: m.reduce((a, x) => a + x.gate_candidates, 0),
-    peakLatency: peakLat,
   };
 }
 

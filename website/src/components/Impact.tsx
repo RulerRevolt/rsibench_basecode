@@ -1,40 +1,38 @@
 import { useLang } from "../i18n";
-import { computeImpact, fixed, pct, ratio, secs, shortModel, signed } from "../lib/data";
+import { pct, secs } from "../lib/data";
+import { computeImpact, latencyRatio, rate } from "../lib/models";
 import { href } from "../lib/router";
 
-/** Four monumental numbers, each recomputed from experiments.json on every build. */
+const pp = (v: number) => `${Math.round(v * 100)} pp`;
+
+/** Four plain-language numbers, pooled over every evaluated benchmark in benchmarks.json. */
 export function ImpactStrip({ linked = true }: { linked?: boolean }) {
   const { t } = useLang();
   const im = computeImpact();
   const items = [
-    im.saturation && {
-      key: "sat",
-      value: pct(im.saturation.final),
-      label: t("impact.sat"),
-      sub: t("impact.sat.sub", { run: im.saturation.run.id, g0: pct(im.saturation.g0) }),
+    im.weak && {
+      key: "weak",
+      value: pct(rate(im.weak.final)),
+      label: t("impact.weak"),
+      sub: t("impact.weak.sub", { g0: pct(rate(im.weak.g0)), n: im.benchmarks }),
     },
-    im.slope && {
-      key: "slope",
-      value: signed(im.slope.slope_final_clean),
-      label: t("impact.slope"),
-      sub: t("impact.slope.sub", { run: im.slope.id, g0: fixed(im.slope.slope_g0) }),
+    im.gap && {
+      key: "gap",
+      value: pp(im.gap.final),
+      label: t("impact.gap"),
+      sub: t("impact.gap.sub", { g0: pp(im.gap.g0) }),
     },
     im.gate && {
       key: "gate",
-      value: `${im.gate.run.gate.passes}/${im.gate.run.gate.candidates}`,
+      value: `${im.gate.passes}/${im.gate.candidates}`,
       label: t("impact.gate"),
-      sub: t("impact.gate.sub", { run: im.gate.run.id, seam: im.gate.seam }),
+      sub: t("impact.gate.sub", { pct: pct(im.gate.passes / im.gate.candidates) }),
     },
-    im.stress && {
-      key: "stress",
-      value: ratio(im.stress.g0_s, im.stress.final_s),
-      label: t("impact.stress"),
-      sub: t("impact.stress.sub", {
-        run: im.stress.run,
-        model: shortModel(im.stress.model),
-        g0: secs(im.stress.g0_s),
-        final: secs(im.stress.final_s),
-      }),
+    im.frontier && {
+      key: "time",
+      value: `${latencyRatio(im.frontier)!.toFixed(1)}×`,
+      label: t("impact.time"),
+      sub: t("impact.time.sub", { model: im.frontier.name, g0: secs(im.frontier.g0Lat), final: secs(im.frontier.finalLat) }),
     },
   ].filter((x): x is NonNullable<typeof x> => !!x);
 
@@ -51,7 +49,7 @@ export function ImpactStrip({ linked = true }: { linked?: boolean }) {
         return (
           <li key={it.key} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
             {linked ? (
-              <a className="impact-item" href={href.evidence}>
+              <a className="impact-item" href={href.leaderboard}>
                 {body}
               </a>
             ) : (

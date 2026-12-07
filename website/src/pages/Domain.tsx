@@ -8,10 +8,13 @@ import { ArrowLeft, ArrowRight } from "../components/Icons";
 import { Rich } from "../components/Rich";
 import { SectionHead } from "../components/Section";
 import { StatusPill } from "../components/StatusPill";
+import { ModelBars } from "../components/ModelBars";
+import { BenchTech, DomainTech } from "../components/TechMetrics";
 import { RunsTable } from "../components/Tracker";
 import { TrajectoryChart } from "../components/TrajectoryChart";
-import { experiments, fixed, pct, registry, runById, secs, shortModel, signed, tierOf } from "../lib/data";
-import { DOMAINS, domainBySlug, domainStats, harborMix, type DomainView } from "../lib/domains";
+import { experiments, pct, registry, runById, secs, tierOf } from "../lib/data";
+import { DOMAINS, domainBySlug, harborMix, type DomainView } from "../lib/domains";
+import { benchShifts, domainModels, headlineRun, latencyRatio, ppDelta, rate, type ModelShift } from "../lib/models";
 import { href } from "../lib/router";
 import { NotFound } from "./NotFound";
 
@@ -147,22 +150,39 @@ function DomainHeader({ d }: { d: DomainView }) {
   );
 }
 
+const shiftText = (x: ModelShift) => `${pct(rate(x.g0))} → ${pct(rate(x.final))}`;
+
+/** Model-first headline strip; the evolution metrics fold away underneath it. */
 function Highlights({ d }: { d: DomainView }) {
   const { t } = useLang();
-  const s = domainStats(d);
-  if (s.verified === 0) return null;
+  if (d.tier !== "evaluated") return null;
+  const { summary: s } = domainModels(d);
+  const items: { value: string; label: string; sub: string }[] = [];
 
-  const items: { value: string; label: string; sub: string }[] = [
-    { value: String(s.verified), label: t("dp.hl.tracks"), sub: t("dp.hl.tracks.sub", { runs: s.runIds.join(", ") }) },
-    { value: `${pct(s.satG0)} → ${pct(s.satFinalMax)}`, label: t("dp.hl.sat"), sub: t("dp.hl.sat.sub") },
-    { value: signed(s.slopeMean), label: t("dp.hl.slope"), sub: t("dp.hl.slope.sub") },
-    { value: `${s.gatePasses}/${s.gateCandidates}`, label: t("dp.hl.gate"), sub: t("dp.hl.gate.sub") },
-  ];
-  if (s.peakLatency?.ratio != null)
+  if (s.pooled)
     items.push({
-      value: `${s.peakLatency.ratio.toFixed(1)}×`,
-      label: t("dp.hl.lat"),
-      sub: t("dp.hl.lat.sub", { model: shortModel(s.peakLatency.model), role: t(`detail.latencyRole.${s.peakLatency.role}`) }),
+      value: `${pct(rate(s.pooled.g0))} → ${pct(rate(s.pooled.final))}`,
+      label: t("dp.hl.avg"),
+      sub: t("dp.hl.avg.sub", { n: s.count }),
+    });
+  if (s.largestDrop)
+    items.push({
+      value: ppDelta((rate(s.largestDrop.final) ?? 0) - (rate(s.largestDrop.g0) ?? 0)),
+      label: t("dp.hl.drop"),
+      sub: `${s.largestDrop.name} · ${shiftText(s.largestDrop)}`,
+    });
+  if (s.strongest) items.push({ value: shiftText(s.strongest), label: t("dp.hl.top"), sub: s.strongest.name });
+  items.push({
+    value: String(s.count),
+    label: t("dp.hl.models"),
+    sub: s.heldOut ? t("dp.hl.models.sub", { loop: s.inLoop, held: s.heldOut }) : t("dp.hl.models.loop"),
+  });
+  const ratio = latencyRatio(s.strongest);
+  if (s.strongest && ratio != null)
+    items.push({
+      value: `${ratio.toFixed(1)}×`,
+      label: t("dp.hl.time"),
+      sub: t("dp.hl.time.sub", { model: s.strongest.name, g0: secs(s.strongest.g0Lat), final: secs(s.strongest.finalLat) }),
     });
 
   return (
@@ -176,6 +196,13 @@ function Highlights({ d }: { d: DomainView }) {
           </li>
         ))}
       </ul>
+      <details className="dp-tech">
+        <summary>
+          {t("tech.dir.title")}
+          <span className="dp-tech-hint">{t("tech.dir.hint")}</span>
+        </summary>
+        <DomainTech d={d} />
+      </details>
     </div>
   );
 }
@@ -184,9 +211,10 @@ function Highlights({ d }: { d: DomainView }) {
 
 function BenchmarkCard({ b }: { b: Benchmark }) {
   const { t, l } = useLang();
-  const headline = b.runs.find((r) => r.run_id === b.metrics?.run_id) ?? b.runs[b.runs.length - 1];
+  const headline = headlineRun(b);
   const exp = headline ? runById(headline.run_id) : undefined;
-  const heldOut = headline?.held_out?.models.map((m) => m.model) ?? exp?.held_out ?? [];
+  const shifts = benchShifts(b);
+  const foot = [headline?.run_id, exp && `${t("detail.evolver")} ${exp.evolver}`].filter((x): x is string => !!x);
 
   return (
     <article className="bench-card" id={`bench-${b.id}`} data-reveal>
@@ -203,7 +231,11 @@ function BenchmarkCard({ b }: { b: Benchmark }) {
         <span className={`goodhart-state ${b.anti_goodhart.state}`}>{t(`goodhart.${b.anti_goodhart.state}`)}</span>
       </header>
 
-      <MetricRow b={b} />
+      {shifts.length > 0 ? (
+        <ModelBars shifts={shifts} gen={headline?.generations ?? "?"} foot={foot} />
+      ) : (
+        <BenchTech b={b} />
+      )}
 
       <div className="bc-body">
         <div>
@@ -222,26 +254,7 @@ function BenchmarkCard({ b }: { b: Benchmark }) {
           <h4>{t("detail.upstream")}</h4>
           <p>{b.upstream.source}</p>
         </div>
-        {headline && (
-          <div className="bc-models">
-            <h4>{t("dp.models")}</h4>
-            <dl>
-              {exp && (
-                <>
-                  <dt>{t("detail.evolver")}</dt>
-                  <dd>{exp.evolver}</dd>
-                </>
-              )}
-              <dt>{t("detail.weak")}</dt>
-              <dd>{headline.ladder.weak.join(", ") || "—"}</dd>
-              <dt>{t("detail.strong")}</dt>
-              <dd>{headline.ladder.strong.join(", ") || "—"}</dd>
-              <dt>{t("detail.heldout")}</dt>
-              <dd>{heldOut.length ? heldOut.join(", ") : "—"}</dd>
-            </dl>
-          </div>
-        )}
-        <div className="span">
+        <div>
           <h4>{t("detail.note")}</h4>
           <p>
             <Rich text={l(b.note)} />
@@ -249,16 +262,16 @@ function BenchmarkCard({ b }: { b: Benchmark }) {
         </div>
       </div>
 
-      {b.runs.length > 0 && (
-        <details className="bc-details">
-          <summary>
-            {t("dp.telemetry")} <span className="count">{b.runs.length}</span>
-          </summary>
-          <div className="runs-wrap">
-            <RunsTable runs={b.runs} />
-          </div>
-        </details>
-      )}
+      <details className="bc-details tech">
+        <summary>
+          {t("tech.title")} <span className="count">{b.runs.length}</span>
+        </summary>
+        {shifts.length > 0 && <BenchTech b={b} />}
+        <h4 className="bc-runs-title">{t("tech.runs")}</h4>
+        <div className="runs-wrap">
+          <RunsTable runs={b.runs} />
+        </div>
+      </details>
     </article>
   );
 }
@@ -301,61 +314,6 @@ function UnrunCard({ b }: { b: Benchmark }) {
         <CodeBlock code={runbook(b)} label={`${t("dp.runbook")}: ${b.name}`} />
       </details>
     </article>
-  );
-}
-
-function MetricRow({ b }: { b: Benchmark }) {
-  const { t } = useLang();
-  const m = b.metrics;
-  const lastGen = b.runs.find((r) => r.run_id === m?.run_id)?.generations;
-  if (!m) return null;
-
-  const bar = (v: number | null, cls: string) => (
-    <span className={`mt-bar ${cls}`}>
-      <i style={{ width: `${Math.max(v && v > 0 ? 3 : 0, Math.min(1, v ?? 0) * 100)}%` }} />
-    </span>
-  );
-
-  return (
-    <div className="metric-row">
-      <div className="mt">
-        <span className="mt-label">
-          {t("detail.sat")} · G0 → G{lastGen ?? "?"}
-        </span>
-        <span className="mt-value">
-          {pct(m.saturation_g0)} <span className="dim">→</span> {pct(m.saturation_final)}
-        </span>
-        <span className="mt-bars">
-          {bar(m.saturation_g0, "base")}
-          {bar(m.saturation_final, "rsi")}
-        </span>
-      </div>
-      <div className="mt">
-        <span className="mt-label">{t("col.slope")}</span>
-        <span className="mt-value">{signed(m.slope_lift)}</span>
-        <span className="mt-bars">{bar(m.slope_final, "rsi")}</span>
-        <span className="mt-sub">
-          {fixed(m.slope_g0)} → {fixed(m.slope_final)}
-        </span>
-      </div>
-      <div className="mt">
-        <span className="mt-label">{t("col.gate")}</span>
-        <span className="mt-value">
-          {m.gate_passes}/{m.gate_candidates}
-        </span>
-        <span className="mt-bars">{bar(m.gate_yield, "fixed")}</span>
-        <span className="mt-sub">{pct(m.gate_yield)}</span>
-      </div>
-      <div className="mt">
-        <span className="mt-label">{t("col.latency")}</span>
-        <span className="mt-value">{m.latency?.ratio != null ? `${m.latency.ratio.toFixed(1)}×` : "—"}</span>
-        {m.latency && (
-          <span className="mt-sub">
-            {secs(m.latency.g0_s)} → {secs(m.latency.final_s)} · {shortModel(m.latency.model)}
-          </span>
-        )}
-      </div>
-    </div>
   );
 }
 

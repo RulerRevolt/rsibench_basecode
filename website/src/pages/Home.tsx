@@ -5,12 +5,13 @@ import { Emblem } from "../components/Emblem";
 import { HeroRings, HeroVisual } from "../components/HeroVisual";
 import { ArrowDown, ArrowRight, ArrowUpRight, LoopIcon, ShieldIcon } from "../components/Icons";
 import { ImpactStrip } from "../components/Impact";
+import { ModelBars } from "../components/ModelBars";
 import { Rich } from "../components/Rich";
 import { SectionHead } from "../components/Section";
 import { StatusPill } from "../components/StatusPill";
-import type { Benchmark } from "../data/types";
-import { experiments, fixed, pct, runById, signed } from "../lib/data";
-import { DOMAINS, domainStats, type DomainView } from "../lib/domains";
+import { experiments, pct, runById } from "../lib/data";
+import { DOMAINS, type DomainView } from "../lib/domains";
+import { domainModels, rate } from "../lib/models";
 import { BLOG_URL, GITHUB_URL } from "../lib/links";
 import { href } from "../lib/router";
 
@@ -190,7 +191,7 @@ function Overview() {
         <div className="impact-block">
           <div className="impact-head" data-reveal>
             <p className="kicker">{t("impact.kicker")}</p>
-            <a className="text-link" href={href.evidence}>
+            <a className="text-link" href={href.leaderboard}>
               {t("impact.link")}
               <ArrowRight />
             </a>
@@ -297,19 +298,20 @@ function Directions() {
   );
 }
 
-const lastGen = (b: Benchmark | undefined) => b?.runs.find((r) => r.run_id === b.metrics?.run_id)?.generations ?? "";
-
 const shortName = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, "");
 
 function DomainCard({ d, flip, delay }: { d: DomainView; flip: boolean; delay: number }) {
   const { t, l } = useLang();
   const featured = d.tier === "evaluated";
   const style = { "--accent": d.meta.accent, "--wash": d.meta.wash } as CSSProperties;
-  const s = domainStats(d);
+  const dm = domainModels(d);
+  const { strongest, largestDrop } = dm.summary;
+  const shift = (x: typeof strongest) => (x ? `${pct(rate(x.g0))} → ${pct(rate(x.final))}` : "—");
   const highlights = [
-    { value: `${pct(s.satG0)} → ${pct(s.satFinalMax)}`, label: t("dir.hl.sat") },
-    { value: signed(s.slopeMean), label: t("dir.hl.slope") },
-    { value: `${s.gatePasses}/${s.gateCandidates}`, label: t("dir.hl.gate") },
+    ...(strongest ? [{ value: shift(strongest), label: t("dir.hl.top", { model: strongest.name }) }] : []),
+    ...(largestDrop && largestDrop.key !== strongest?.key
+      ? [{ value: shift(largestDrop), label: t("dir.hl.drop", { model: largestDrop.name }) }]
+      : []),
   ];
 
   return (
@@ -328,6 +330,7 @@ function DomainCard({ d, flip, delay }: { d: DomainView; flip: boolean; delay: n
           </div>
           <p className="dc-index">
             {String(d.index + 1).padStart(2, "0")} · {d.benches.length === 1 ? t("dir.benchmark") : t("dir.benchmarks", { n: d.benches.length })}
+            {featured && dm.summary.count > 0 && ` · ${t("dir.models", { n: dm.summary.count })}`}
           </p>
           <h3>{l(d.meta.title)}</h3>
           <p className="dc-why">{l(d.meta.why)}</p>
@@ -358,51 +361,12 @@ function DomainCard({ d, flip, delay }: { d: DomainView; flip: boolean; delay: n
             </span>
           </div>
         </div>
-        {featured && <TrackPreview d={d} />}
-      </a>
-    </div>
-  );
-}
-
-/** Featured card: one row per verified track, G0 → evolved saturation and slope. */
-function TrackPreview({ d }: { d: DomainView }) {
-  const { t } = useLang();
-  const rows = d.benches.filter((b) => b.status === "verified" && b.metrics);
-  return (
-    <div className="track-preview" aria-hidden="true">
-      <div className="tp-head">
-        <span />
-        <span>{t("detail.sat")} · G0 → G{lastGen(rows[0])}</span>
-        <span>{t("detail.slope")}</span>
-      </div>
-      {rows.map((b) => {
-        const m = b.metrics!;
-        return (
-          <div className="tp-row" key={b.id}>
-            <span className="tp-name">{b.name.replace(/^RSI-Bench\s+/, "")}</span>
-            <span className="tp-sat">
-              <span className="bar">
-                <i className="g0" style={{ width: `${(m.saturation_g0 ?? 0) * 100}%` }} />
-              </span>
-              <span className="bar">
-                <i className="fin" style={{ width: `${(m.saturation_final ?? 0) * 100}%` }} />
-              </span>
-              <em>
-                {pct(m.saturation_g0)} → {pct(m.saturation_final)}
-              </em>
-            </span>
-            <span className="tp-slope">
-              <span className="bar">
-                <i style={{ width: `${Math.max(0, Math.min(1, m.slope_final ?? 0)) * 100}%` }} />
-              </span>
-              <em>
-                {fixed(m.slope_g0)} → {fixed(m.slope_final)}
-              </em>
-            </span>
+        {featured && (
+          <div className="dc-preview">
+            <ModelBars shifts={dm.shifts} gen={dm.gen} foot={dm.runs} variant="preview" />
           </div>
-        );
-      })}
-      <p className="tp-foot">{[...new Set(rows.map((b) => b.metrics!.run_id))].join(" · ")}</p>
+        )}
+      </a>
     </div>
   );
 }

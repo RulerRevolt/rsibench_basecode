@@ -1,40 +1,34 @@
 import { Fragment, useMemo, useState } from "react";
 import { useLang } from "../i18n";
 import type { Benchmark, RunRecord } from "../data/types";
-import {
-  STATUS_ORDER,
-  TIERS,
-  fixed,
-  gateYield,
-  pct,
-  registry,
-  runById,
-  saturationDrop,
-  secs,
-  shortModel,
-  signed,
-  slopeLift,
-  tierOf,
-  type Tier,
-} from "../lib/data";
+import { STATUS_ORDER, TIERS, fixed, pct, registry, runById, secs, shortModel, tierOf, type Tier } from "../lib/data";
 import { DOMAINS, domainById } from "../lib/domains";
+import { benchShifts, dropOf, headlineRun, latencyRatio, ppDelta, rate, summarize, type ModelShift } from "../lib/models";
 import { href } from "../lib/router";
 import { ArrowRight, Chevron, SearchIcon, SortIcon, StatusGlyph } from "./Icons";
+import { ModelBars } from "./ModelBars";
 import { Rich } from "./Rich";
-import { useTipHandlers } from "./Tooltip";
+import { BenchTech } from "./TechMetrics";
 
-type SortKey = "sat" | "slope" | "gate";
+type SortKey = "top" | "drop" | "time";
 type SortState = { key: SortKey; dir: "asc" | "desc" } | null;
 
+/** The three model-first numbers of a row, from its headline run. */
+const rowStory = (b: Benchmark) => summarize(benchShifts(b));
+
 const SORTERS: Record<SortKey, (b: Benchmark) => number | null> = {
-  sat: saturationDrop,
-  slope: slopeLift,
-  gate: gateYield,
+  top: (b) => rate(rowStory(b).strongest?.final),
+  drop: (b) => {
+    const d = rowStory(b).largestDrop;
+    return d ? dropOf(d) : null;
+  },
+  time: (b) => latencyRatio(rowStory(b).strongest),
 };
 
 function haystack(b: Benchmark): string {
   const models = b.runs.flatMap((r) => [...r.ladder.weak, ...r.ladder.strong, ...(r.held_out?.models.map((m) => m.model) ?? [])]);
-  return [b.name, b.id, b.upstream.source, b.upstream.tag ?? "", b.verifier.en, b.verifier.zh, b.note.en, b.note.zh, ...models]
+  const names = benchShifts(b).map((s) => s.name);
+  return [b.name, b.id, b.upstream.source, b.upstream.tag ?? "", b.verifier.en, b.verifier.zh, b.note.en, b.note.zh, ...models, ...names]
     .join(" ")
     .toLowerCase();
 }
@@ -165,10 +159,9 @@ export function Tracker() {
                 <tr>
                   <th scope="col">{t("col.benchmark")}</th>
                   <th scope="col">{t("col.status")}</th>
-                  {sortHeader("sat", t("col.saturation"))}
-                  {sortHeader("slope", t("col.slope"))}
-                  {sortHeader("gate", t("col.gate"))}
-                  <th scope="col">{t("col.latency")}</th>
+                  {sortHeader("top", t("col.top"))}
+                  {sortHeader("drop", t("col.drop"))}
+                  {sortHeader("time", t("col.time"))}
                 </tr>
               </thead>
               <tbody>
@@ -177,7 +170,7 @@ export function Tracker() {
                     <Row b={b} isOpen={open.has(b.id)} onToggle={() => toggleRow(b.id)} domainLabel={domainLabel(b.domain)} />
                     {open.has(b.id) && (
                       <tr className="detail-row" id={`detail-${b.id}`}>
-                        <td colSpan={6}>
+                        <td colSpan={5}>
                           <Detail b={b} />
                         </td>
                       </tr>
@@ -207,8 +200,10 @@ function Row({ b, isOpen, onToggle, domainLabel }: { b: Benchmark; isOpen: boole
   const dom = domainById(b.domain);
   const tier = tierOf(b.status);
   // Only evaluated rows carry numbers; the rest stay quiet.
-  const m = tier === "evaluated" ? b.metrics : null;
-  const tip = useTipHandlers();
+  const story = rowStory(b);
+  const top = story.strongest;
+  const drop = story.largestDrop && story.largestDrop.key !== top?.key ? story.largestDrop : null;
+  const time = latencyRatio(top);
   const empty = <span className="dash">—</span>;
 
   return (
@@ -259,84 +254,20 @@ function Row({ b, isOpen, onToggle, domainLabel }: { b: Benchmark; isOpen: boole
           )}
         </div>
       </td>
-      <td data-label={t("col.saturation")} className={m ? undefined : "no-data"}>
-        {m && m.saturation_g0 != null && m.saturation_final != null ? (
-          <div
-            className="metric"
-            tabIndex={0}
-            {...tip(
-              <>
-                <b>{b.name}</b> · {m.run_id}
-                <div className="tt-row">
-                  <i className="sw" style={{ background: "var(--d-base)" }} /> G0 {pct(m.saturation_g0)}
-                </div>
-                <div className="tt-row">
-                  <i className="sw" style={{ background: "var(--d-rsi)" }} /> G{lastGen(b)} {pct(m.saturation_final)}
-                </div>
-              </>,
-            )}
-          >
-            <SatBars g0={m.saturation_g0} final={m.saturation_final} />
-            <span className="val">
-              {pct(m.saturation_g0)} <span className="dim">→</span> {pct(m.saturation_final)}
-            </span>
-          </div>
-        ) : (
-          empty
-        )}
+      <td data-label={t("col.top")} className={top ? undefined : "no-data"}>
+        {top ? <ShiftCell s={top} /> : empty}
       </td>
-      <td data-label={t("col.slope")} className={m ? undefined : "no-data"}>
-        {m && m.slope_lift != null ? (
-          <div
-            className="metric"
-            tabIndex={0}
-            {...tip(
-              <>
-                <b>{t("detail.slope")}</b> · {m.run_id}
-                <div className="tt-row">
-                  G0 {fixed(m.slope_g0)} → G{lastGen(b)} {fixed(m.slope_final)}
-                </div>
-              </>,
-            )}
-          >
-            <SlopeBar g0={m.slope_g0 ?? 0} final={m.slope_final ?? 0} />
-            <span className="val">{signed(m.slope_lift)}</span>
-          </div>
-        ) : (
-          empty
-        )}
+      <td data-label={t("col.drop")} className={drop ? undefined : "no-data"}>
+        {drop ? <ShiftCell s={drop} delta /> : empty}
       </td>
-      <td data-label={t("col.gate")} className={m ? undefined : "no-data"}>
-        {m && m.gate_yield != null ? (
-          <div className="metric">
-            <GateMeter value={m.gate_yield} />
+      <td data-label={t("col.time")} className={time != null ? undefined : "no-data"}>
+        {top && time != null ? (
+          <div className="metric stack">
             <span className="val">
-              {m.gate_passes}/{m.gate_candidates} <span className="dim">· {pct(m.gate_yield)}</span>
-            </span>
-          </div>
-        ) : (
-          empty
-        )}
-      </td>
-      <td data-label={t("col.latency")} className={m ? undefined : "no-data"}>
-        {m?.latency ? (
-          <div
-            className="metric stack"
-            tabIndex={0}
-            {...tip(
-              <>
-                <b>{shortModel(m.latency.model)}</b> · {t(`detail.latencyRole.${m.latency.role}`)}
-                <div className="tt-row">
-                  G0 {secs(m.latency.g0_s)} → G{lastGen(b)} {secs(m.latency.final_s)}
-                </div>
-              </>,
-            )}
-          >
-            <span className="val">
-              {secs(m.latency.g0_s)} <span className="dim">→</span> {secs(m.latency.final_s)}
+              {secs(top.g0Lat)} <span className="dim">→</span> {secs(top.finalLat)}
             </span>
             <span className="val sub">
-              {m.latency.ratio != null ? `${m.latency.ratio.toFixed(1)}×` : "—"} · {shortModel(m.latency.model)}
+              {time.toFixed(1)}× · {top.name}
             </span>
           </div>
         ) : (
@@ -347,41 +278,24 @@ function Row({ b, isOpen, onToggle, domainLabel }: { b: Benchmark; isOpen: boole
   );
 }
 
-const lastGen = (b: Benchmark) => b.runs.find((r) => r.run_id === b.metrics?.run_id)?.generations ?? "";
-
-// --------------------------------------------------------------- mini marks
-
-function SatBars({ g0, final }: { g0: number; final: number }) {
-  const W = 60;
+/** One model's G0 → evolved pass rate, as a tiny two-layer bar plus the numbers. */
+function ShiftCell({ s, delta = false }: { s: ModelShift; delta?: boolean }) {
+  const g0 = rate(s.g0);
+  const fin = rate(s.final);
   return (
-    <svg width={W} height={14} viewBox={`0 0 ${W} 14`} aria-hidden="true">
-      <rect x={0} y={1} width={W} height={4} rx={2} fill="var(--rule-soft)" />
-      {g0 > 0 && <rect x={0} y={1} width={Math.max(4, g0 * W)} height={4} rx={2} fill="var(--d-base)" />}
-      <rect x={0} y={9} width={W} height={4} rx={2} fill="var(--rule-soft)" />
-      {final > 0 && <rect x={0} y={9} width={Math.max(4, final * W)} height={4} rx={2} fill="var(--d-rsi)" />}
-    </svg>
-  );
-}
-
-function SlopeBar({ g0, final }: { g0: number; final: number }) {
-  const W = 60;
-  const x = (v: number) => Math.max(0, Math.min(1, v)) * W;
-  return (
-    <svg width={W} height={14} viewBox={`0 0 ${W} 14`} aria-hidden="true">
-      <rect x={0} y={5} width={W} height={4} rx={2} fill="var(--rule-soft)" />
-      {final > 0 && <rect x={0} y={5} width={Math.max(4, x(final))} height={4} rx={2} fill="var(--d-rsi)" />}
-      <rect x={Math.min(W - 2, x(g0))} y={1} width={2} height={12} rx={1} fill="var(--ink-3)" />
-    </svg>
-  );
-}
-
-function GateMeter({ value }: { value: number }) {
-  const W = 40;
-  return (
-    <svg width={W} height={6} viewBox={`0 0 ${W} 6`} aria-hidden="true">
-      <rect x={0} y={1} width={W} height={4} rx={2} fill="var(--emerald-wash)" />
-      {value > 0 && <rect x={0} y={1} width={Math.max(4, value * W)} height={4} rx={2} fill="var(--d-fixed)" />}
-    </svg>
+    <div className="metric stack">
+      <span className="shift-line">
+        <span className="mini-bar" aria-hidden="true">
+          <i className="g0" style={{ width: `${(g0 ?? 0) * 100}%` }} />
+          <i className="fin" style={{ width: `${(fin ?? 0) * 100}%` }} />
+        </span>
+        <span className="val">
+          {pct(g0)} <span className="dim">→</span> <b>{pct(fin)}</b>
+        </span>
+        {delta && <span className="drop-chip">{ppDelta(g0 == null || fin == null ? null : fin - g0)}</span>}
+      </span>
+      <span className="val sub">{s.name}</span>
+    </div>
   );
 }
 
@@ -390,33 +304,24 @@ function GateMeter({ value }: { value: number }) {
 function Detail({ b }: { b: Benchmark }) {
   const { t, l } = useLang();
   const dom = domainById(b.domain);
-  const headline = b.runs.find((r) => r.run_id === b.metrics?.run_id) ?? b.runs[b.runs.length - 1];
+  const headline = headlineRun(b);
   const expRun = headline ? runById(headline.run_id) : undefined;
-  const heldOut = headline?.held_out?.models.map((m) => m.model) ?? expRun?.held_out ?? [];
+  const shifts = benchShifts(b);
+  const foot = [headline?.run_id, expRun && `${t("detail.evolver")} ${expRun.evolver}`].filter((x): x is string => !!x);
 
   return (
     <div className="detail">
-      <div>
-        <h4>{t("detail.models")}</h4>
-        {headline ? (
-          <dl>
-            {expRun && (
-              <>
-                <dt>{t("detail.evolver")}</dt>
-                <dd>{expRun.evolver}</dd>
-              </>
-            )}
-            <dt>{t("detail.weak")}</dt>
-            <dd>{headline.ladder.weak.join(", ") || "—"}</dd>
-            <dt>{t("detail.strong")}</dt>
-            <dd>{headline.ladder.strong.join(", ") || "—"}</dd>
-            <dt>{t("detail.heldout")}</dt>
-            <dd>{heldOut.length ? heldOut.join(", ") : "—"}</dd>
-          </dl>
-        ) : (
-          <p>—</p>
-        )}
-      </div>
+      {shifts.length > 0 && (
+        <div className="span-all">
+          <ModelBars shifts={shifts} gen={headline?.generations ?? "?"} foot={foot} />
+        </div>
+      )}
+      {b.metrics && (
+        <div className="span-all">
+          <h4>{t("tech.dir.title")}</h4>
+          <BenchTech b={b} />
+        </div>
+      )}
       <div>
         <h4>{t("detail.verifier")}</h4>
         <p>
@@ -436,8 +341,7 @@ function Detail({ b }: { b: Benchmark }) {
           <Rich text={l(b.anti_goodhart)} />
         </p>
       </div>
-
-      <div className="span-all">
+      <div>
         <h4>{t("detail.note")}</h4>
         <p>
           <Rich text={l(b.note)} />
@@ -446,7 +350,7 @@ function Detail({ b }: { b: Benchmark }) {
 
       {b.runs.length > 0 ? (
         <div className="span-all">
-          <h4>{t("detail.runs")}</h4>
+          <h4>{t("tech.runs")}</h4>
           <div className="runs-wrap">
             <RunsTable runs={b.runs} />
           </div>
